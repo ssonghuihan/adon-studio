@@ -1207,10 +1207,25 @@ body {
 .mk-hq-sub { color: #CBD5E1 !important; }
 .mk-hero-quick .btn--primary { background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important; }
 .mk-hero-quick .btn--outline { background: transparent !important; border-color: rgba(255,255,255,.35) !important; color: #fff !important; }
-.mk-hero-stats { gap: 10px; }
-.mk-hero-stat {
+.mk-hero-stats { gap: 12px !important; border-top: 0 !important; }
+.mk-hero-stat,
+.mk-hero-stat + .mk-hero-stat,
+.mk-hero-stat:nth-child(odd),
+.mk-hero-stat:nth-child(even),
+.mk-hero-stat:nth-child(n+3) {
   background: rgba(255, 255, 255, .1) !important;
-  border: 1px solid rgba(255, 255, 255, .2) !important;
+  border: 1px solid rgba(255, 255, 255, .24) !important;
+  border-radius: 14px !important;
+  padding: 18px 14px !important;
+  text-align: center !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+@media (max-width: 640px) {
+  .mk-hq-actions { display: grid !important; grid-template-columns: 1fr 1fr; width: 100%; }
+  .mk-hq-actions .btn { width: 100%; justify-content: center; }
 }
 .mk-hero-stat b { color: #FACC15 !important; }
 .mk-hero-stat span { color: #E2E8F0 !important; }
