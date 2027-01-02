@@ -664,7 +664,8 @@ button,select,input,textarea{ font-family:inherit; }
   .mb-total span{ display:block; font-size:10.5px; color:var(--muted); line-height:1.3; }
   .mb-total span small{ color:var(--faint); }
   .mb-total b{ display:block; font-size:17px; font-weight:700; letter-spacing:-.03em; line-height:1.2; white-space:nowrap; }
-  .mb-actions{ display:flex; gap:6px; flex:none; }
+  .mb-actions{ display:flex; gap:5px; flex:none; }
+  .mb-actions .btn--sm{ padding:0 10px; font-size:12.5px; height:36px; }
   .toast{ bottom:84px; }
 }
 @media (max-width:900px){
@@ -2451,7 +2452,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
         <article class="mk-svc-card">
           <div class="mk-svc-top"><span class="mk-svc-num">03</span><span class="mk-svc-tag">카톡 상담</span></div>
           <h3>카톡·채팅 전용<br>간편 상담</h3>
-          <p>카카오톡 1:1 채팅 중심으로 빠르게 진행합니다. 시뮬레이터에서 만든 견적 요약을 그대로 붙여넣으면 가능 일정과 확정 견적을 5분 내 안내해 드립니다.</p>
+          <p>카카오톡 1:1 채팅 중심으로 빠르게 진행합니다. 시뮬레이터에서 만든 견적 요약을 그대로 붙여넣으면 가능 일정과 확정 견적을 영업일 기준 순차 안내해 드립니다.</p>
           <a class="mk-svc-link" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡으로 상담하기 <span class="arr">→</span></a>
         </article>
       </div>
@@ -3130,7 +3131,6 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <ul class="basket-list" id="basket-list"></ul>
             <div class="basket-empty" id="basket-empty">아직 담은 단지가 없습니다. 위에서 검색하고 <b>+ 담기</b>를 눌러 주세요.</div>
             <div class="basket-foot">
-              <button type="button" class="btn btn--primary btn--sm" data-action="checkout">💳 장바구니 결제 · 입금 신청</button>
               <button type="button" class="btn btn--outline btn--sm" id="custom-toggle" aria-expanded="false" aria-controls="custom-form">찾는 단지가 없으신가요? <b>&nbsp;직접 입력 추가</b></button>
               <button type="button" class="link-btn" id="basket-clear">바구니 비우기</button>
             </div>
@@ -3281,7 +3281,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
         </details>
         <details class="mk-faq-item">
           <summary><span class="mk-faq-q">Q8</span><span class="mk-faq-qtext">유선 상담도 가능한가요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">카카오톡 채널 1:1 채팅 중심으로 평일·주말 모두 접수 순서대로 5분 내 안내해 드리며, 필요 시 유선으로 연락드릴 수 있습니다.</div>
+          <div class="mk-faq-a">카카오톡 채널 1:1 채팅 중심으로 평일·주말 모두 접수 순서대로 영업일 기준 순차 안내해 드리며, 필요 시 유선으로 연락드릴 수 있습니다.</div>
         </details>
         <details class="mk-faq-item">
           <summary><span class="mk-faq-q">Q9</span><span class="mk-faq-qtext">상단 ‘시크릿 혜택’ 메뉴는 무엇인가요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -3308,7 +3308,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
     <div class="container inq-grid">
       <div class="inq-copy">
         <div class="eyebrow">카톡·채팅 상담</div>
-        <h2 class="inq-title">편하게, <span class="accent">카톡·채팅으로</span><br>5분 내 견적 안내</h2>
+        <h2 class="inq-title">편하게, <span class="accent">카톡·채팅으로</span><br>영업일 기준 견적 안내</h2>
         <p class="inq-lead">시뮬레이터에서 고른 단지·매체·기간·총액이 아래에 자동으로 채워집니다. ※ 참고 견적이에요. 카톡으로 보내주시면 실제 가능 단지 조회 후 확정 견적을 안내해 드립니다.</p>
         <ul class="inq-points">
           <li><b>카톡·채팅 중심 응대</b> — 카카오톡·채팅으로 우선 안내드리며 필요 시 유선 연락을 드릴 수 있습니다.</li>
@@ -3457,8 +3457,9 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
     <i class="mb-vat" id="mb-vat"></i>
   </div>
   <div class="mb-actions">
-    <a class="btn btn--outline btn--sm" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡 상담</a>
-    <button type="button" class="btn btn--primary btn--sm" id="mb-open" aria-expanded="false" aria-controls="quote-sheet">견적서 보기</button>
+    <a class="btn btn--outline btn--sm" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡</a>
+    <button type="button" class="btn btn--outline btn--sm" id="mb-open" aria-expanded="false" aria-controls="quote-sheet">견적서 보기</button>
+    <button type="button" class="btn btn--primary btn--sm" data-action="checkout">결제</button>
   </div>
 </div>
 
@@ -4664,7 +4665,21 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var supply = mediaCostSupply + mediaFeeSupply + addonCost;   // 합계(제외 기준)
     var vat = mediaCostVat + mediaFeeVat + addonVat;              // VAT 합계(이미 포함된 VAT 포함)
     var total = supply + vat;
-    var rewardPoints = Math.max(0, Math.floor(supply * 0.10));    // 적립 예정 포인트 (부가세 제외 금액의 10%)
+    var focusMon = 0, otherMon = 0;
+    state.basket.forEach(function (it) {
+      var qq = it.qty || 1;
+      (evOpts(it) || []).forEach(function (o, idx) {
+        if (!isEvOptSelected(it, idx, o)) return;
+        var mAmt = (+o.m || 0) * qq;
+        if (o.p === 'ev') focusMon += mAmt; else otherMon += mAmt;
+      });
+    });
+    var evTotMon = focusMon + otherMon;
+    var focusRatio = evTotMon > 0 ? (focusMon / evTotMon) : 0;
+    var mediaSupply = mediaCostSupply + mediaFeeSupply;
+    var focusSupply = Math.round(mediaSupply * focusRatio);
+    var otherSupply = Math.max(0, supply - focusSupply);
+    var rewardPoints = Math.max(0, Math.floor(focusSupply * 0.05 + otherSupply * 0.10));
     var cpm = exposure > 0 ? monthlySub / (exposure / 1000) : 0;
     var complexes = 0, households = 0, elevators = 0, evMonitors = 0, evUnlisted = 0;
     state.basket.forEach(function (it) {
@@ -5619,7 +5634,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       '<a class="btn btn--primary btn--block" href="' + esc(CFG.KAKAO_CHAT_URL || 'https://pf.kakao.com/_xoHMkX/chat') + '" target="_blank" rel="noopener">카카오톡으로 실제 진행 가능 단지 조회 · 확정 견적 문의</a>' +
       '<button type="button" class="btn btn--outline btn--block" data-action="inquire">문의폼으로 확정 견적 문의 (견적 자동 첨부)</button>' +
       '</div>' +
-      '<div class="qc-chatline">카톡·채팅으로 5분 내 견적 안내</div>' +
+      '<div class="qc-chatline">카톡·채팅으로 영업일 기준 견적 안내</div>' +
       '</div>' +
       '<div class="qc-foot">' +
       '<div class="qc-actions">' +
@@ -5824,7 +5839,6 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   }
   function openCheckoutModal() {
     var q = calcQuote();
-    if (!state.basket.length) { toast('먼저 단지를 장바구니에 담아 주세요'); return; }
     var compVal = ($('#inq-company') && $('#inq-company').value) || '';
     var contVal = ($('#inq-contact') && $('#inq-contact').value) || '';
     openModal('장바구니 결제 · 입금 신청',
@@ -5928,7 +5942,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       var mailto = 'mailto:' + (CFG.EMAIL || 'aflow.songhui@gmail.com') + '?subject=' + encodeURIComponent('[애드 온 스튜디오] 견적 상담 ' + quoteNo) + '&body=' + encodeURIComponent(summary);
       openModal('견적 요약 복사 · 카톡 보내기',
         '<p><b>견적 요약을 클립보드에 ' + (ok ? '복사했습니다' : '준비했습니다') + '.</b> 카카오톡 상담 채널이 연결되면 이 버튼으로 바로 채팅이 열립니다.</p>' +
-        '<p>지금은 아래 <b>견적 요약을 복사해</b> 카카오톡 채널 ‘애드 온 스튜디오’(또는 이메일)에 붙여넣어 보내주시면 <b>카톡·채팅으로 5분 내</b> 가능 일정과 확정 견적을 안내해 드립니다.</p>' +
+        '<p>지금은 아래 <b>견적 요약을 복사해</b> 카카오톡 채널 ‘애드 온 스튜디오’(또는 이메일)에 붙여넣어 보내주시면 <b>영업일 기준 카톡·채팅으로</b> 가능 일정과 확정 견적을 안내해 드립니다.</p>' +
         '<div class="modal-actions">' +
         '<a class="btn btn--primary btn--sm" href="' + mailto + '">이메일로 보내기</a>' +
         '<button type="button" class="btn btn--outline btn--sm" data-action="copy-again">견적 요약 다시 복사</button>' +
