@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>애드 온 스튜디오 — 아파트 영상광고(엘리베이터TV·IPTV) 견적 시뮬레이터 · 15초 AI 광고영상 제작</title>
-<meta name="description" content="전국 18,705개 아파트 단지에서 진행 가능한 영상 매체(엘리베이터TV·IPTV) 견적을 직접 계산하고, 15초 AI 광고영상 제작까지 한 곳에서. 상담은 카카오톡·채팅 전용.">
+<title>애드 온 스튜디오 — 아파트 엘리베이터TV 견적 시뮬레이터 · 15초 AI 광고영상 제작</title>
+<meta name="description" content="전국 18,705개 아파트 단지에서 진행 가능한 엘리베이터TV 견적을 직접 계산하고, 15초 AI 광고영상 제작까지 한 곳에서. 상담은 카카오톡·채팅 전용.">
 <meta name="theme-color" content="#0F172A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="애드 온 스튜디오 — 아파트 영상광고 송출 · 15초 AI 광고영상">
-<meta property="og:description" content="전국 18,705개 단지 데이터 기반 아파트 영상 매체(엘리베이터TV·IPTV) 견적 시뮬레이터. 15초 AI 광고영상 제작과 송출 상담을 한 곳에서.">
+<meta property="og:title" content="애드 온 스튜디오 — 아파트 엘리베이터TV 송출 · 15초 AI 광고영상">
+<meta property="og:description" content="전국 18,705개 단지 데이터 기반 아파트 엘리베이터TV 견적 시뮬레이터. 15초 AI 광고영상 제작과 송출 상담을 한 곳에서.">
 <meta property="og:image" content="https://ssonghuihan.github.io/adon-studio/assets/profile-640.png">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="assets/vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/MarkerCluster.Default.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"애드 온 스튜디오","alternateName":"에이플로우","legalName":"에이플로우","description":"아파트 영상 매체(엘리베이터TV·IPTV) 송출 견적과 15초 AI 광고영상 제작을 한 곳에서 제공하는 스튜디오. 상담은 카카오톡·채팅 전용입니다.","email":"aflow.songhui@gmail.com","address":{"@type":"PostalAddress","postalCode":"56001","streetAddress":"전북특별자치도 순창군 복흥면 화양로 285 1층","addressCountry":"KR"}}
+{"@context":"https://schema.org","@type":"Organization","name":"애드 온 스튜디오","alternateName":"에이플로우","legalName":"에이플로우","description":"아파트 엘리베이터TV 송출 견적과 15초 AI 광고영상 제작을 한 곳에서 제공하는 스튜디오. 상담은 카카오톡·채팅 전용입니다.","email":"aflow.songhui@gmail.com","address":{"@type":"PostalAddress","postalCode":"56001","streetAddress":"전북특별자치도 순창군 복흥면 화양로 285 1층","addressCountry":"KR"}}
 </script>
 <style id="sim-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1000,8 +1000,8 @@ button,select,input,textarea{ font-family:inherit; }
 .mk-svc-link:hover{ color:var(--accent-dark); }
 @media (max-width:900px){ .mk-svc-grid{ grid-template-columns:1fr; } }
 
-/* ── 영상 매체 2종 ── */
-.mk-media-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
+/* ── 영상 매체 (엘리베이터TV 집중) ── */
+.mk-media-grid{ display:grid; grid-template-columns:1fr; gap:16px; max-width:760px; margin:0 auto; }
 .mk-media-card{
   position:relative; display:flex; flex-direction:column;
   padding:24px 22px 22px;
@@ -1491,9 +1491,9 @@ button,select,input,textarea{ font-family:inherit; }
   <!-- ═══════════════════════ HERO ═══════════════════════ -->
   <section class="mk-hero">
     <div class="container">
-      <div class="mk-hero-eyebrow"><i></i>아파트 광고 · 15초 영상 제작 · 매체 송출 스튜디오</div>
-      <h1 class="mk-hero-title">아파트 광고 송출부터<br>15초 영상 제작까지,<br class="mk-br-m"> <span class="accent">한 곳에서.</span></h1>
-      <p class="mk-hero-lead">전국 18,705개 단지 데이터에서 우리 단지·예산에 맞는 3종 매체(엘리베이터TV·전단광고·IPTV) 견적을 먼저 확인하고, 사진 3~5장만으로 완성되는 15초 AI 광고영상 제작과 송출까지 한 번에 진행합니다.</p>
+      <div class="mk-hero-eyebrow"><i></i>아파트 엘리베이터TV · 15초 영상 제작 · 매체 송출 스튜디오</div>
+      <h1 class="mk-hero-title">아파트 엘리베이터TV 송출부터<br>15초 영상 제작까지,<br class="mk-br-m"> <span class="accent">한 곳에서.</span></h1>
+      <p class="mk-hero-lead">전국 18,705개 단지 데이터에서 우리 단지·예산에 맞는 엘리베이터TV 견적을 먼저 확인하고, 사진 3~5장만으로 완성되는 15초 AI 광고영상 제작과 송출까지 한 번에 진행합니다.</p>
 
       <div class="mk-hero-cta">
         <a class="btn btn--primary btn--lg" href="#simulator">견적 계산하기 <span class="arr">→</span></a>
@@ -1514,7 +1514,7 @@ button,select,input,textarea{ font-family:inherit; }
 
       <div class="mk-hero-stats">
         <div class="mk-hero-stat"><b id="fact-complex">18,705</b><span>전국 단지 데이터 기반</span></div>
-        <div class="mk-hero-stat"><b>3<span class="u">종</span></b><span>엘리베이터TV·전단광고(우편함·게시판)·IPTV</span></div>
+        <div class="mk-hero-stat"><b>6,326</b><span>엘리베이터TV 매칭 단지</span></div>
         <div class="mk-hero-stat"><b>4<span class="u">종</span></b><span>A·B·C·D 시안 비교</span></div>
         <div class="mk-hero-stat"><b>48<span class="u">시간</span></b><span>제작 기준 · 급행 24시간 옵션</span></div>
       </div>
@@ -1561,16 +1561,16 @@ button,select,input,textarea{ font-family:inherit; }
     </div>
   </section>
 
-  <!-- ═══════════════════════ 아파트 영상 매체 (엘리베이터TV · IPTV) ═══════════════════════ -->
+  <!-- ═══════════════════════ 아파트 엘리베이터TV 매체 안내 ═══════════════════════ -->
   <section class="mk-sec mk-sec--soft" id="media">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Media · 영상 매체</div>
-        <h2 class="mk-sec-title">아파트 단지 안, 어떤 화면으로 보이게 할까요?</h2>
-        <p class="mk-sec-lead">엘리베이터TV · IPTV — 지금 집중하는 아파트 영상 광고 매체입니다. 매체를 섞으면 같은 예산으로 더 자주 보이게 할 수 있습니다.</p>
+        <div class="eyebrow">Media · 엘리베이터TV</div>
+        <h2 class="mk-sec-title">아파트 단지 안, 매일 마주하는 엘리베이터TV</h2>
+        <p class="mk-sec-lead">승강기 내부·대기공간의 디지털 모니터에 15초 광고영상을 반복 송출합니다. 전국 6,326개 매칭 단지의 설치 대수와 단가를 바로 확인하세요.</p>
       </div>
 
-      <div class="mk-promo-banner"><b>시안 A·B·C·D 모두 108,900원 (VAT 포함)</b> · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 <b>영상 제작비 108,900원(VAT 포함) 무료!</b> <span>엘리베이터TV·IPTV 매체 집행 금액이 110만 원 이상(VAT 포함)이면 시뮬레이터 견적에서 자동 적용됩니다.</span></div>
+      <div class="mk-promo-banner"><b>시안 A·B·C·D 모두 108,900원 (VAT 포함)</b> · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 <b>영상 제작비 108,900원(VAT 포함) 무료!</b> <span>엘리베이터TV 매체 집행 금액이 110만 원 이상(VAT 포함)이면 시뮬레이터 견적에서 자동 적용됩니다.</span></div>
 
       <div class="mk-media-grid">
         <article class="mk-media-card">
@@ -1579,8 +1579,8 @@ button,select,input,textarea{ font-family:inherit; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M9 20h6M12 16v4"/><path d="M10.5 8.2v3.6l3.4-1.8z" fill="currentColor" stroke="none"/></svg>
           </div>
           <h3>엘리베이터TV</h3>
-          <div class="mk-media-where">승강기 모니터</div>
-          <p>승강기 내부·대기공간의 디지털 모니터. 15초 영상이 하루 90~108회 반복 송출됩니다.</p>
+          <div class="mk-media-where">승강기 내부 · 로비·대기공간 디지털 모니터</div>
+          <p>매일 <b>06:00~24:00 (18시간 운영)</b> 동안 15초 영상이 <b>일 90~100회 이상 송출 보장</b>됩니다(포커스미디어 일 90회↑ · 타운보드 일 100회). 소재는 <b>MP4(H.264) 1080×1920px</b> 기본 규격이며 송출일 기준 <b>D-3 소재 전달 · D-2 편성 마감</b>입니다.</p>
           <div class="mk-media-price">진행·운영비 포함 · VAT 포함<small>포커스미디어 4주(매주 월요일 시작~4째주 일요일 종료) · 타운보드 등 그 외 매체 1개월(시작일~익월 전일) · 최소 집행 30만원(매체사별)</small></div>
           <a class="mk-media-link" href="#simulator">이 매체로 견적 →</a>
         </article>
@@ -1597,7 +1597,7 @@ button,select,input,textarea{ font-family:inherit; }
           <a class="mk-media-link" href="#simulator">이 매체로 견적 →</a>
         </article>
 
-        <article class="mk-media-card">
+        <article class="mk-media-card" hidden>
           <span class="mk-media-idx">02</span>
           <div class="mk-media-ic">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/><path d="M8.3 9.3a5.2 5.2 0 0 1 7.4 0M10.1 11.4a2.7 2.7 0 0 1 3.8 0"/><circle cx="12" cy="13.5" r=".9" fill="currentColor" stroke="none"/></svg>
@@ -1888,7 +1888,7 @@ button,select,input,textarea{ font-family:inherit; }
       </div>
 
       <div class="mk-map-notice" role="note">
-        <span><b>참고 견적 안내</b> — 지도 위 핀·금액은 참고용이며, 단지별 관리사무소 규정·매체 운영 현황에 따라 진행 가능 여부·세부 조건이 달라 확정 견적은 문의가 필요합니다. IPTV는 법정동(동) 단위로만 집행할 수 있어 지도에 표시하지 않으며, 상담 시 안내합니다.</span>
+        <span><b>참고 견적 안내</b> — 지도 위 핀·금액은 참고용이며, 단지별 관리사무소 규정·매체 운영 현황에 따라 진행 가능 여부·세부 조건이 달라 확정 견적은 문의가 필요합니다.</span>
         <span class="mk-map-notice-links">
           <a href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">실제 진행 가능한 단지 조회 · 확정 견적 문의 (카톡)</a>
           <a href="#inquiry">문의폼</a>
@@ -1940,7 +1940,7 @@ button,select,input,textarea{ font-family:inherit; }
       <div class="mk-sec-head">
         <div class="eyebrow">Simulator · 견적 시뮬레이터</div>
         <h2 class="mk-sec-title">아파트를 고르면, <span class="accent">진행 가능한 광고</span>가 바로 열립니다</h2>
-        <p class="mk-sec-lead">전국 18,705개 단지에서 엘리베이터TV(매체사·설치 위치·모니터 대수·단가)와 IPTV 기준 단가를 단지별로 안내합니다. 단지명을 검색해 담고, 그 단지에서 진행 가능한 영상 매체(엘리베이터TV·IPTV)와 기간·영상 제작 옵션을 골라 참고 견적을 확인하세요. <b>모든 견적 금액은 진행·운영비 포함 · VAT 포함 금액으로 표시합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료!</b></p>
+        <p class="mk-sec-lead">전국 18,705개 단지 중 엘리베이터TV(매체사·설치 위치·모니터 대수·단가) 매칭 6,326개 단지를 안내합니다. 단지명을 검색해 담고, 기간·영상 제작 옵션을 골라 참고 견적을 확인하세요. <b>모든 견적 금액은 진행·운영비 포함 · VAT 포함 금액으로 표시합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료!</b></p>
       </div>
       <div class="mk-sim-notice" role="note">
         <div class="mk-sim-notice-main">
@@ -2116,7 +2116,7 @@ button,select,input,textarea{ font-family:inherit; }
 
       <div class="mk-promo-banner mk-promo-banner--products"><b>15초 기본 영상 A·B·C·D는 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료 제작!</b> <span>아래 스탠다드·프리미엄은 멀티포맷·시리즈 패키지 옵션입니다. 기본 15초 영상은 아래 베이직(108,900원 · VAT 포함) 주문 버튼으로 A·B·C·D 시안 중 골라 주세요.</span></div>
 
-      <p class="mk-pay-note" id="pay-note"><b>비대면 주문 · 입금 · 세금계산서 안내</b> — ① <b>영상 제작 · 엘리베이터TV</b>: 견적 확인 → 무통장 입금(계좌이체) 후 제작·송출 착수 (PG 심사 완료 후 카드 결제 순차 오픈). ② <b>IPTV</b>: 가견적 카톡 접수 → 법정동·예산 확인 → 입금 안내. <b>세금계산서 발행</b>이 필요한 경우 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·이메일)를 전달해 주시면 전자세금계산서를 발행해 드립니다.</p>
+      <p class="mk-pay-note" id="pay-note"><b>비대면 주문 · 입금 · 세금계산서 안내</b> — 견적 확인 후 <b>무통장 입금(계좌이체)</b>하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). <b>세금계산서 발행</b>이 필요한 경우 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 전자세금계산서를 발행해 드립니다.</p>
 
       <div class="mk-prod-grid">
         <article class="mk-prod-card">
@@ -2246,7 +2246,7 @@ button,select,input,textarea{ font-family:inherit; }
         <div class="mk-step">
           <span class="mk-step-n">4</span>
           <h3>입금 · 세금계산서 · 송출</h3>
-          <p><b>영상 제작 · 엘리베이터TV</b>는 견적 확인 후 무통장 입금(계좌이체)하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). <b>IPTV</b>는 가견적을 카톡으로 접수하면 법정동·예산 확인 후 입금 안내를 드립니다. 입금 후 사업자정보를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드리며, 매체 집행 금액 110만 원 이상(VAT 포함) 시 영상 제작비 108,900원(VAT 포함)은 자동 무료입니다.</p>
+          <p>견적 확인 후 <b>무통장 입금(계좌이체)</b>하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). 입금 후 사업자정보를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드리며, 매체 집행 금액 110만 원 이상(VAT 포함) 시 영상 제작비 108,900원(VAT 포함)은 자동 무료입니다. (송출일 기준 <b>D-3 소재 전달 · D-2 편성 마감</b>)</p>
         </div>
       </div>
     </div>
@@ -2262,16 +2262,16 @@ button,select,input,textarea{ font-family:inherit; }
       </div>
       <div class="mk-faq-list">
         <details class="mk-faq-item">
-          <summary><span class="mk-faq-q">Q1</span><span class="mk-faq-qtext">최소 집행 금액이 있나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">매체사·상품에 따라 다릅니다. 엘리베이터TV는 월 30만 원 전후부터(포커스미디어 4주 / 타운보드 등 그 외 1개월), IPTV는 최소 청약 2,000가구 이상(15초 완전시청 1회 VAT 포함 5.5~7.15원)으로 진행됩니다. 시뮬레이터에서 예상 금액을 먼저 확인해 보세요.</div>
+          <summary><span class="mk-faq-q">Q1</span><span class="mk-faq-qtext">최소 집행 금액과 송출 기준이 어떻게 되나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="mk-faq-a">엘리베이터TV는 매체사별 최소 월 30만 원 전후부터 진행되며, 매일 <b>06:00~24:00 (18시간 운영)</b> 동안 15초 영상이 <b>일 90~100회 이상</b> 송출됩니다(포커스미디어 일 90회↑ · 타운보드 일 100회). 포커스미디어는 <b>4주(매주 월요일 시작~4째주 일요일 종료)</b>, 타운보드 등 그 외 매체는 <b>1개월(시작일~익월 전일)</b> 기준입니다.</div>
         </details>
         <details class="mk-faq-item">
-          <summary><span class="mk-faq-q">Q2</span><span class="mk-faq-qtext">제작은 얼마나 걸리나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">베이직은 48시간 시안, 스탠다드는 48~72시간 시안, 프리미엄은 5~7영업일 기준입니다. 급행 24시간 옵션(+42,900원, VAT 포함)을 선택할 수 있습니다.</div>
+          <summary><span class="mk-faq-q">Q2</span><span class="mk-faq-qtext">제작은 얼마나 걸리고, 직접 보유한 영상도 송출할 수 있나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="mk-faq-a">베이직은 48시간 시안, 스탠다드는 48~72시간 시안, 프리미엄은 5~7영업일 기준이며 급행 24시간 옵션(+42,900원, VAT 포함)을 선택할 수 있습니다. 보유한 영상이 있으면 규격 변환(+31,900원, VAT 포함) 또는 공식 규격(<b>MP4 H.264 · 29.97/30fps · 1080×1920px 기본 · 15초 · 오디오 −6dB/음소거 가능 · 2.5GB 미만</b>)에 맞춰 <b>D-3 소재 전달 · D-2 편성 마감</b> 일정으로 송출됩니다.</div>
         </details>
         <details class="mk-faq-item">
           <summary><span class="mk-faq-q">Q3</span><span class="mk-faq-qtext">사진만 있어도 영상이 나오나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">네. 사진 3~5장과 문구 2줄만 주시면 15초 광고영상으로 제작해 드립니다. 이미 보유한 영상이 있으면 규격 변환(+31,900원, VAT 포함)으로 매체 규격에 맞출 수 있습니다.</div>
+          <div class="mk-faq-a">네. 사진 3~5장과 문구 2줄만 주시면 가독성 가이드(큰 타이틀·간결한 카피·고화질 중심)에 맞춰 15초 광고영상으로 제작해 드립니다.</div>
         </details>
         <details class="mk-faq-item">
           <summary><span class="mk-faq-q">Q4</span><span class="mk-faq-qtext">특정 단지만 골라서 집행할 수 있나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -2283,23 +2283,23 @@ button,select,input,textarea{ font-family:inherit; }
         </details>
         <details class="mk-faq-item">
           <summary><span class="mk-faq-q">Q6</span><span class="mk-faq-qtext">결제와 세금계산서 발행은 어떻게 하나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a"><b>비대면으로만 진행합니다.</b> 모든 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 완료 후 순차 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다. ① <b>영상 제작 · 엘리베이터TV</b>: 견적 확인 → 입금 후 제작·송출 착수. ② <b>IPTV</b>: 가견적 카톡 접수 → 법정동·예산 확인 → 입금 안내 순서로 진행됩니다.</div>
+          <div class="mk-faq-a"><b>비대면으로만 진행합니다.</b> 모든 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 완료 후 순차 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다.</div>
         </details>
         <details class="mk-faq-item">
-          <summary><span class="mk-faq-q">Q7</span><span class="mk-faq-qtext">전화로는 상담할 수 없나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="mk-faq-q">Q7</span><span class="mk-faq-qtext">송출이 제한되는 업종이나 심의 기준이 있나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="mk-faq-a">아파트 엘리베이터TV는 전 연령(어린이·청소년 포함)이 시청하는 매체이므로 <b>주류·일반 게임·대부업·국제결혼·고위험성 투자·과도한 노출/혐오·허위/과장</b> 광고는 송출이 제한되며, 의료광고는 의료광고 심의필증이 필요합니다. 모든 소재는 매체사 사전 심의(D-2) 후 송출됩니다.</div>
+        </details>
+        <details class="mk-faq-item">
+          <summary><span class="mk-faq-q">Q8</span><span class="mk-faq-qtext">전화로는 상담할 수 없나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="mk-faq-a">전화 상담은 운영하지 않습니다. 카카오톡 채널 1:1 채팅으로만 상담하며, 평일·주말 모두 접수 순서대로 5분 내 안내해 드립니다.</div>
         </details>
-        <details class="mk-faq-item">
-          <summary><span class="mk-faq-q">Q8</span><span class="mk-faq-qtext">시뮬레이터 견적만으로 바로 진행할 수 있나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">시뮬레이터에 표시되는 금액과 조건은 <b>참고 견적</b>입니다. 단지별 관리사무소 규정 및 매체 운영 현황에 따라 <b>진행 가능 여부(가능/불가 단지)</b>와 <b>세부 조건(접수비 유무, 직접부착 vs 관리소 부착, 촬영비 등)</b>이 서로 다릅니다. 시뮬레이터에서 대략적인 견적을 확인한 뒤, <b>카카오톡 1:1 채팅 또는 문의폼</b>으로 <b>실제 진행 가능한 단지 조회 및 확정 견적 문의</b>를 남겨 주시면 확인해 안내해 드립니다.</div>
-        </details>
-        <details class="mk-faq-item">
+        <details class="mk-faq-item" hidden>
           <summary><span class="mk-faq-q">Q9</span><span class="mk-faq-qtext">견적 금액에 포함된 진행·운영비는 어떻게 적용되나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">시뮬레이터와 견적서의 매체 금액은 매체별 기준 단가에 <b>진행·운영비를 포함</b>해 <b>하나의 통합 금액(VAT 포함)</b>으로 안내합니다. 게시판 전단은 단지 조건에 따라 접수비·부착비·촬영비 등 추가 비용이 별도로 발생할 수 있습니다.</div>
+          <div class="mk-faq-a">시뮬레이터와 견적서의 매체 금액은 매체별 기준 단가에 <b>진행·운영비를 포함</b>해 <b>하나의 통합 금액(VAT 포함)</b>으로 안내합니다.</div>
         </details>
-        <details class="mk-faq-item">
+        <details class="mk-faq-item" hidden>
           <summary><span class="mk-faq-q">Q10</span><span class="mk-faq-qtext">게시판 전단은 추가 비용이 있나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">게시판 전단은 기본 광고비 외에 단지 조건에 따라 추가 비용가 별도로 발생할 수 있습니다. <b>접수비</b>는 0원 또는 22,000원(방문·선착순 접수 단지, 일부 단지는 다른 금액 가능), <b>부착비</b>는 직접부착 단지 2,200원 × 전단지 수(관리소 부착 0원), <b>촬영비</b>는 직접부착 시 사진 제공 무료(0원) · 관리소 부착 시 서류 제공 0원 / 사진 촬영 16,500원(단지당 고정) / 세부 사진 촬영 2,200원 × 전단지 수입니다. 기간 연장 시 광고비만 배수로 증가하고 접수비·부착비·촬영비는 고정입니다. 정확한 전단지 수·접수비 여부는 상담 시 최종 확정됩니다.</div>
+          <div class="mk-faq-a">게시판 전단 안내입니다.</div>
         </details>
       </div>
     </div>
@@ -3114,16 +3114,16 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   ];
   var SAMPLE_P = { ev_tv: 0.22, board: 0.86, mirror: 0.58, banner: 0.60, iptv: 0.90, flyer: 0.70 };
 
-  /* 고객 노출 매체 2종(영상광고 전용): 엘리베이터TV · IPTV */
-  var MEDIA_ORDER = ['ev_tv', 'iptv'];
+  /* 고객 노출 매체 (엘리베이터TV 집중) */
+  var MEDIA_ORDER = ['ev_tv'];
   /* 구조만 유지하고 화면·견적에서 숨기는 매체 (추후 재노출 가능) */
-  var MEDIA_HIDDEN = ['flyer', 'board', 'mirror', 'banner'];
+  var MEDIA_HIDDEN = ['iptv', 'flyer', 'board', 'mirror', 'banner'];
   var MEDIA = {
     ev_tv: {
       name: '엘리베이터TV', icon: 'tv', freq: 4.0, minSpend: 300000,
       desc: '매체별 설치 위치·모니터 대수·단가 안내',
       qtyLabel: '모니터', unit: '대',
-      basisNote: '진행·운영비 포함 · VAT 포함 · 포커스미디어 4주(매주 월요일 시작~4째주 일요일 종료) · 타운보드 등 그 외 매체 1개월(시작일~익월 전일) · 최소 집행 30만원(매체사별) · 강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능',
+      basisNote: '진행·운영비 포함 · VAT 포함 · 매일 06:00~24:00 (일 90~100회↑) · 포커스미디어 4주(매주 월요일 시작~4째주 일요일 종료) · 타운보드 등 그 외 매체 1개월(시작일~익월 전일) · 최소 집행 30만원(매체사별) · 강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능',
       priceText: function (c) { return c && c.avgPrice ? fmtWon(evWithMarkup(c.avgPrice)) + '원/대 (VAT 포함)' : '지역별 진행·운영비 포함 · VAT 포함'; }
     },
     board: {
@@ -3148,6 +3148,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       basisNote: '공개 지정게시대 단가 참고 월 150,000원 기준'
     },
     iptv: {
+      hidden: true,
       name: 'IPTV', icon: 'iptv', freq: 1.0, minSpend: 0,
       desc: '법정동(동) 단위 지역 타기팅 15초 — 선택 단지가 속한 법정동 기준(단지 지정 불가)',
       qtyLabel: '타깃 세대', unit: '세대',
@@ -3216,7 +3217,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   var state = {
     sido: -1, sgg: -1, q: '', limit: 12,
     basket: [],
-    selected: { ev_tv: true, board: false, mirror: false, banner: false, iptv: true, flyer: false },
+    selected: { ev_tv: true, board: false, mirror: false, banner: false, iptv: false, flyer: false },
     touched: {},
     evPick: {},
     qty: { ev_tv: null, board: null, mirror: null, banner: null, iptv: null },
@@ -4316,7 +4317,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       (q.promoDisc > 0 ? '<div class="qc-promo-row"><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
       '<div class="grand"><span>최종 예상 총액 <small>VAT 포함</small></span><b>' + fmt(q.total) + '원</b></div>' +
       '</div>' +
-      '<p class="qc-note"><b>참고 견적 안내</b> — 표시 금액과 조건은 <b>참고 견적</b>이며, 모든 금액은 <b>진행·운영비 포함 · VAT 포함</b> 금액입니다. 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 영상 매체·IPTV는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료(−108,900원)가 자동 적용됩니다.<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다. 강남·서초·송파 타운보드S는 구 단위 패키지 상담 후 진행합니다.</p>' +
+      '<p class="qc-note"><b>참고 견적 안내</b> — 표시 금액과 조건은 <b>참고 견적</b>이며, 모든 금액은 <b>진행·운영비 포함 · VAT 포함</b> 금액입니다. 매일 <b>06:00~24:00 (18시간 운영 · 일 90~100회↑)</b> 송출되며, 포커스미디어는 <b>4주(매주 월요일 시작~4째주 일요일 종료)</b>, 타운보드 등 그 외 매체는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다(소재 마감 D-3~D-2 영업일). 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료(−108,900원)가 자동 적용됩니다.<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다. 강남·서초·송파 타운보드S는 구 단위 패키지 상담 후 진행합니다.</p>' +
       '<div class="qc-consult">' +
       '<div class="qc-consult-h">실제 진행 가능한 단지 조회 · 확정 견적 문의</div>' +
       '<p>시뮬레이터 견적은 <b>참고 견적</b>입니다. 실제 진행 가능 여부(가능/불가 단지)와 세부 조건은 단지별로 달라, 상담으로 확인한 뒤 확정 견적을 안내해 드립니다.</p>' +
@@ -4432,7 +4433,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       (q.addonList > 0 ? '<div><span>③ 영상 제작 · 옵션 (VAT 포함)</span><b>' + fmt(q.addonListIncl) + '원</b></div>' : '') +
       (q.promoDisc > 0 ? '<div><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
       '<div class="grand"><span>최종 예상 총액 (VAT 포함)</span><b>' + fmt(q.total) + '원</b></div></div>' +
-      '<div class="pd-note">※ 본 견적은 매체별 기준 단가를 바탕으로 계산한 <b>참고 견적(예상 견적)</b>입니다. 표시 금액은 모두 <b>진행·운영비 포함 · VAT 포함</b> 금액으로 안내합니다. 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 영상 매체·IPTV는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)가 적용됩니다. 실제 설치 여부, 최소 집행 금액(엘리베이터TV 매체사별 30만원 · IPTV 최소 2,000가구), 최종 확정 단가는 상담 시 안내됩니다. 엘리베이터TV는 매체사·설치 위치·모니터 대수·단가 기준(강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능), IPTV는 법정동 단위 15초 완전시청 1회 일반 5.5원 · 준과청약 6.6원 · 과청약 7.15원(VAT 포함) 기준입니다.<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다.</div>' +
+      '<div class="pd-note">※ 본 견적은 매체별 기준 단가를 바탕으로 계산한 <b>참고 견적(예상 견적)</b>입니다. 표시 금액은 모두 <b>진행·운영비 포함 · VAT 포함</b> 금액으로 안내합니다. 매일 <b>06:00~24:00 (18시간 운영 · 일 90~100회↑)</b> 송출되며, 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 매체는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다(소재 마감 D-3~D-2 영업일). 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)가 적용됩니다. 실제 설치 여부, 최소 집행 금액(엘리베이터TV 매체사별 30만원), 최종 확정 단가는 상담 시 안내됩니다(강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능).<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다.</div>' +
       '<div class="pd-foot"><span>애드 온 스튜디오 · 에이플로우 (사업자등록번호 708-16-02554 · 통신판매업 2026-전북순창-22호)</span><span>전화 상담 미운영 · 카톡/채팅 전용 · ' + esc(CFG.EMAIL || 'aflow.songhui@gmail.com') + '</span></div>' +
       '</div>';
   }
@@ -4441,7 +4442,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   function buildSummary() {
     var q = calcQuote();
     var lines = [];
-    lines.push('[애드 온 스튜디오 · 아파트 영상광고 견적 요약]');
+    lines.push('[애드 온 스튜디오 · 아파트 엘리베이터TV 견적 요약]');
     lines.push('견적번호 ' + quoteNo + ' · ' + dateStr);
     lines.push('');
     lines.push('■ 선택 단지 (' + q.complexes + '곳 · ' + fmt(q.households) + '세대 · EV 모니터 ' + fmt(q.evMonitors) + '대 · ' + EVT_ASOF + ')');
@@ -4478,7 +4479,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     lines.push('');
     lines.push('■ 최종 예상 총액 (VAT 포함): ' + fmt(q.total) + '원');
     lines.push('');
-    lines.push('※ 본 견적은 참고 견적입니다. 포커스미디어는 4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준으로, 타운보드 등 그 외 영상 매체·IPTV는 1개월(시작일~익월 전일) 기준으로 산정합니다.');
+    lines.push('※ 본 견적은 참고 견적입니다. 매일 06:00~24:00 (일 90~100회↑) 송출되며, 포커스미디어는 4주(매주 월요일 시작~4째주 일요일 종료), 타운보드 등 그 외 매체는 1개월(시작일~익월 전일) 기준으로 산정합니다(소재 마감 D-3~D-2 영업일).');
     lines.push('※ 매체 송출료는 매체별 기준 단가를 바탕으로 계산한 진행·운영비 포함 금액입니다. 표시 금액은 모두 VAT 포함 금액입니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)입니다. 실제 가능 여부와 최종 확정 단가는 상담 시 안내됩니다.');
     lines.push('※ 입금 · 세금계산서 안내 — 결제는 무통장 입금(계좌이체)으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 전자세금계산서를 발행해 드립니다.');
     lines.push('문의: 카카오톡·채팅 상담 · ' + (CFG.EMAIL || 'aflow.songhui@gmail.com'));
