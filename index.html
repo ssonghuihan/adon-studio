@@ -587,6 +587,20 @@ button,select,input,textarea{ font-family:inherit; }
 .icon-btn{ width:32px; height:32px; border:1px solid var(--line); border-radius:9px; background:#fff; cursor:pointer; font-size:13px; color:var(--ink-2); }
 .icon-btn:hover{ border-color:var(--ink-2); }
 
+.ev-pick{ display:inline-flex; align-items:center; gap:5px; cursor:pointer; font-weight:700; color:var(--ink); }
+.ev-pick input{ width:15px; height:15px; accent-color:var(--accent); cursor:pointer; margin:0; }
+.ev-row.is-unchecked{ opacity:.52; }
+.ev-panel-tip{ margin:0 0 8px; font-size:11.5px; color:var(--muted); }
+.qty-box.is-locked{ display:inline-flex; align-items:baseline; gap:3px; padding:5px 10px; border:1px solid var(--line); border-radius:8px; background:var(--bg-soft); font-size:13px; color:var(--ink); }
+.qty-lock-note{ margin-left:auto; font-size:11px; color:var(--faint); }
+.qc-reward{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:6px; padding:8px 10px; border-radius:9px; background:#EFF6FF; border:1px solid #BFDBFE; font-size:12px; color:#1E3A8A; }
+.qc-reward span{ font-weight:600; }
+.qc-reward small{ font-weight:500; color:#3B82F6; margin-left:4px; }
+.qc-reward b{ font-size:13.5px; font-weight:800; color:#1D4ED8; white-space:nowrap; }
+.pd-reward{ display:flex; justify-content:space-between; align-items:center; margin-top:6px; padding:6px 10px; border-radius:6px; background:#EFF6FF; border:1px solid #BFDBFE; font-size:11px; color:#1E3A8A; }
+.pd-reward b{ font-size:12px; font-weight:800; color:#1D4ED8; }
+.mb-reward{ display:inline-block; margin-left:6px; padding:2px 7px; border-radius:999px; background:#EFF6FF; color:#1D4ED8; font-size:11px; font-weight:700; vertical-align:middle; }
+
 /* ── 모달 · 토스트 ── */
 .modal-backdrop{ position:fixed; inset:0; z-index:220; background:rgba(15,23,42,.55); display:flex; align-items:center; justify-content:center; padding:20px; }
 .modal{ width:min(560px, 100%); max-height:88vh; overflow-y:auto; background:#fff; border-radius:16px; box-shadow:0 24px 64px -20px rgba(15,23,42,.5); }
@@ -3044,8 +3058,13 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     return base || (mt.n || o.p);
   }
   function evPer(o) { return (EVP[o.p] && EVP[o.p].per) || '월'; }
-  function evOptMon(it) { var o = evOpts(it) || []; var s = 0; o.forEach(function (x) { if (!x.x) s += (+x.m || 0); }); return s; }
-  function evOptCnt(it) { var o = evOpts(it) || []; var s = 0; o.forEach(function (x) { if (!x.x) s += (+x.c || 0); }); return s; }
+  function isEvOptSelected(it, idx, o) {
+    if (!o || o.x) return false;
+    var map = (it && it.id && state && state.evPick) ? state.evPick[it.id] : null;
+    return !map || map[idx] !== false;
+  }
+  function evOptMon(it) { var o = evOpts(it) || []; var s = 0; o.forEach(function (x, idx) { if (isEvOptSelected(it, idx, x)) s += (+x.m || 0); }); return s; }
+  function evOptCnt(it) { var o = evOpts(it) || []; var s = 0; o.forEach(function (x, idx) { if (isEvOptSelected(it, idx, x)) s += (+x.c || 0); }); return s; }
   function evMonitorsFor(it) { if (it && it.custom) return effElev(it); if (EVT) return evOptCnt(it); return effElev(it); }
   function evCostFor(it) { if (it && it.custom) return effElev(it) * evPriceOfItem(it); if (EVT) return evOptMon(it); return effElev(it) * evPriceOfItem(it); }
   function evIsUnlisted(it) { return !!(EVT && it && !it.custom && !evRaw(it)); }
@@ -3195,8 +3214,9 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   var state = {
     sido: -1, sgg: -1, q: '', limit: 12,
     basket: [],
-    selected: { ev_tv: true, board: false, mirror: false, banner: false, iptv: true, flyer: true },
+    selected: { ev_tv: true, board: false, mirror: false, banner: false, iptv: true, flyer: false },
     touched: {},
+    evPick: {},
     qty: { ev_tv: null, board: null, mirror: null, banner: null, iptv: null },
     period: 3,
     flyer: { method: 'jiro', copies: null, rounds: null, print: true },
@@ -3570,6 +3590,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var supply = mediaCostSupply + mediaFeeSupply + addonCost;   // 합계(제외 기준)
     var vat = mediaCostVat + mediaFeeVat + addonVat;              // VAT 합계(이미 포함된 VAT 포함)
     var total = supply + vat;
+    var rewardPoints = Math.max(0, Math.floor(supply * 0.10));    // 적립 예정 포인트 (부가세 제외 금액의 10%)
     var cpm = exposure > 0 ? monthlySub / (exposure / 1000) : 0;
     var complexes = 0, households = 0, elevators = 0, evMonitors = 0, evUnlisted = 0;
     state.basket.forEach(function (it) {
@@ -3588,7 +3609,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       opts: opts, optionsCost: optionsCost, optionsCostIncl: optionsCostIncl,
       promoEligible: promoEligible, promoDisc: promoDisc, promoIncl: promoIncl, promoRemain: promoRemain, promoRemainIncl: inclVat(promoRemain), promoMin: FREE_VIDEO_MIN, promoPrice: FREE_VIDEO_PRICE, promoPriceIncl: inclVat(FREE_VIDEO_PRICE),
       addonList: addonList, addonCost: addonCost, addonListIncl: addonListIncl, addonIncl: addonIncl, addonVat: addonVat,
-      supply: supply, vat: vat, total: total,
+      supply: supply, vat: vat, total: total, rewardPoints: rewardPoints,
       complexes: complexes, households: households, elevators: elevators, evMonitors: evMonitors, evUnlisted: evUnlisted
     };
   }
@@ -3705,7 +3726,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   }
   function evDetailHtml() {
     if (!EVT || state.basket.length === 0) return '';
-    var rows = [];
+    var rows = [], hasMulti = false;
     state.basket.forEach(function (it) {
       var q = it.qty || 1;
       if (it.custom) {
@@ -3717,24 +3738,32 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
         rows.push('<div class="ev-row ev-row--off"><div class="ev-row-h"><b>' + esc(it.name) + '</b><span class="ev-badge ev-badge--off">미설치/상담 확인</span></div><div class="ev-row-d">미설치/상담 확인 — 이 단지의 엘리베이터TV 설치 정보가 확인되지 않았습니다.</div></div>');
         return;
       }
-      opts.forEach(function (o) {
+      var usableCount = opts.filter(function (x) { return !x.x; }).length;
+      if (usableCount >= 2) hasMulti = true;
+      opts.forEach(function (o, idx) {
         var mt = EVP[o.p] || {};
+        var sel = isEvOptSelected(it, idx, o);
         var badges = '';
         if (o.x) badges += '<span class="ev-badge ev-badge--red">강남·서초·송파 구 단위 패키지 전용</span>';
+        else if (!sel) badges += '<span class="ev-badge ev-badge--off">선택 해제</span>';
         if (!o.o) badges += '<span class="ev-badge ev-badge--warn">T.O 확인필요</span>';
         var priceTxt;
         if (o.x) priceTxt = '<b class="ev-noind">개별 단지 판매 불가</b> — 강남·서초·송파 구 단위 패키지로만 판매(상담 문의)';
         else if (o.u > 0) priceTxt = fmt(o.c) + '대 × ' + fmt(evUnitIncl(o)) + '원/대·' + evPer(o) + ' = <b>' + fmt(evMonthlyIncl(o) * q) + '원/' + evPer(o) + '</b> <span class="ev-vat">VAT 포함</span>';
         else if (o.m > 0) priceTxt = fmt(o.c) + '대 · 단지 제안가 <b>' + fmt(evMonthlyIncl(o) * q) + '원/' + evPer(o) + '</b> <span class="ev-vat">VAT 포함</span>';
         else priceTxt = fmt(o.c) + '대 · 단가 상담 확인';
-        rows.push('<div class="ev-row' + (o.x ? ' ev-row--warn' : '') + '">' +
-          '<div class="ev-row-h"><b>' + esc(it.name) + (q > 1 ? ' × ' + q : '') + '</b> <span class="ev-co">' + esc(mt.n || o.p) + '</span> <span class="ev-where">' + esc(evLocLabel(o)) + '</span>' + badges + '</div>' +
+        var titleHtml = (!o.x && usableCount >= 2)
+          ? '<label class="ev-pick"><input type="checkbox" data-ev-pick="1" data-id="' + esc(it.id) + '" data-opt="' + idx + '"' + (sel ? ' checked' : '') + '><span>' + esc(it.name) + (q > 1 ? ' × ' + q : '') + '</span></label>'
+          : '<b>' + esc(it.name) + (q > 1 ? ' × ' + q : '') + '</b>';
+        rows.push('<div class="ev-row' + (o.x ? ' ev-row--warn' : (!sel ? ' is-unchecked' : '')) + '">' +
+          '<div class="ev-row-h">' + titleHtml + ' <span class="ev-co">' + esc(mt.n || o.p) + '</span> <span class="ev-where">' + esc(evLocLabel(o)) + '</span>' + badges + '</div>' +
           '<div class="ev-row-d">' + priceTxt + (o.n ? ' · <span class="ev-note">' + esc(o.n) + '</span>' : '') + '</div>' +
           (o.x ? '<div class="ev-row-act"><a class="btn btn--outline btn--sm" href="' + esc(CFG.KAKAO_CHAT_URL || 'https://pf.kakao.com/_xoHMkX/chat') + '" target="_blank" rel="noopener">구 단위 패키지 문의 →</a></div>' : '') +
           '</div>');
       });
     });
-    return '<div class="ev-panel" aria-label="엘리베이터TV 단지별 설치 모니터"><div class="ev-panel-title">단지별 엘리베이터TV 설치 모니터 <small>' + esc(EVT_ASOF) + ' · 매체사별 최소 집행 월 30만원 · VAT 포함</small></div>' + rows.join('') + '</div>';
+    var tip = hasMulti ? '<p class="ev-panel-tip">매체가 2개 이상인 단지는 원하는 매체만 체크해 선택할 수 있습니다.</p>' : '';
+    return '<div class="ev-panel" aria-label="엘리베이터TV 단지별 설치 모니터"><div class="ev-panel-title">단지별 엘리베이터TV 설치 모니터 <small>' + esc(EVT_ASOF) + ' · 매체사별 최소 집행 30만원 · VAT 포함</small></div>' + tip + rows.join('') + '</div>';
   }
 
   function evQuoteLine(it) {
@@ -3742,13 +3771,14 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var opts = evOpts(it);
     if (!opts || !opts.length) return [it.name + ' — 미설치/상담 확인'];
     var out = [];
-    opts.forEach(function (o) {
+    opts.forEach(function (o, idx) {
       var mt = EVP[o.p] || {};
       var where = evLocLabel(o);
       if (o.x) {
         out.push(it.name + ' — ' + (mt.n || o.p) + ' ' + fmt(o.c) + '대 · ' + where + ': 강남·서초·송파 구 단위 패키지만 가능(개별 단지 판매 불가) · 상담 확인');
         return;
       }
+      if (!isEvOptSelected(it, idx, o)) return;
       var price = o.u > 0 ? (fmt(o.c) + '대 × ' + fmt(evUnitIncl(o)) + '원/대·' + evPer(o) + ' = ' + fmt(evMonthlyIncl(o)) + '원/' + evPer(o) + ' (VAT 포함)')
         : (o.m > 0 ? (fmt(o.c) + '대 · 제안가 ' + fmt(evMonthlyIncl(o)) + '원/' + evPer(o) + ' (VAT 포함)') : (fmt(o.c) + '대 · 단가 상담 확인'));
       out.push(it.name + ' — ' + (mt.n || o.p) + ' · ' + where + ' · ' + price + (o.n ? ' (' + o.n + ')' : ''));
@@ -3987,9 +4017,9 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
             '<span style="margin-left:auto;font-size:11px;color:var(--faint)">세부 설정은 아래 전단광고 패널에서</span></div>';
         } else {
           ctrlHtml = '<div class="mcard-ctrl">' +
-            '<label for="mq-' + key + '">' + m.qtyLabel + '</label>' +
-            '<span class="qty-box"><input id="mq-' + key + '" type="number" min="0" step="1" inputmode="numeric" value="' + c.qty + '" data-qty="' + key + '" aria-label="' + esc(m.name) + ' ' + m.qtyLabel + '"><span class="unit">' + m.unit + '</span></span>' +
-            '<button type="button" class="auto-btn" data-action="auto-qty" data-key="' + key + '"' + (c.isAuto ? ' disabled' : '') + '>자동 ' + fmt(c.auto) + m.unit + '</button>' +
+            '<label>' + m.qtyLabel + '</label>' +
+            '<span class="qty-box is-locked"><b>' + fmt(c.qty) + '</b><span class="unit">' + m.unit + '</span></span>' +
+            '<span class="qty-lock-note">선택 단지 기준 자동 산정</span>' +
             '</div>';
         }
         var ct = mediaCostText(key, c);
@@ -4283,6 +4313,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       (q.addonList > 0 ? '<div><span>③ 영상 제작 · 옵션 <small>VAT 포함</small></span><b>' + fmt(q.addonListIncl) + '원</b></div>' : '') +
       (q.promoDisc > 0 ? '<div class="qc-promo-row"><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
       '<div class="grand"><span>최종 예상 총액 <small>VAT 포함</small></span><b>' + fmt(q.total) + '원</b></div>' +
+      '<div class="qc-reward"><span>적립 예정 포인트 <small>부가세 제외 ' + fmt(q.supply) + '원의 10%</small></span><b>+' + fmt(q.rewardPoints) + ' P</b></div>' +
       '</div>' +
       '<p class="qc-note"><b>참고 견적 안내</b> — 표시 금액과 조건은 <b>참고 견적</b>이며, 모든 금액은 <b>진행·운영비 포함 · VAT 포함</b> 금액입니다. 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 영상 매체·IPTV는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료(−108,900원)가 자동 적용됩니다.<br><b>비대면 주문 동선</b> — ① <b>영상 제작 · 엘리베이터TV</b>: 견적 확인 → 선결제 후 제작·송출 착수 (현재 무통장 즉시 · PG 심사 후 카드 오픈). ② <b>IPTV</b>: 가견적 카톡 접수 → 법정동·예산 확인 → 비대면 결제링크 발송. 강남·서초·송파 타운보드S는 구 단위 패키지 상담 후 결제합니다.</p>' +
       '<div class="qc-consult">' +
@@ -4309,7 +4340,8 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     $('#quote-desktop').innerHTML = html;
     $('#quote-mobile').innerHTML = html;
     $('#mb-total').textContent = fmt(q.total) + '원';
-    var mbv = document.getElementById('mb-vat'); if (mbv) mbv.textContent = '';
+    var mbv = document.getElementById('mb-vat');
+    if (mbv) mbv.innerHTML = q.rewardPoints > 0 ? '<span class="mb-reward">+' + fmt(q.rewardPoints) + 'P 적립</span>' : '';
     renderPrintSheet(q);
     updateVideoPromo(q);
     return q;
@@ -4336,8 +4368,9 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
         var opts = evOpts(it);
         if (it.custom) { evs += '<tr><td>' + esc(it.name) + '</td><td>—</td><td>직접 입력 · 상담 확인</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>상담 확인</td></tr>'; return; }
         if (!opts || !opts.length) { evs += '<tr><td>' + esc(it.name) + '</td><td>—</td><td>미설치/상담 확인</td><td class="num">—</td><td class="num">—</td><td class="num">—</td><td>미설치/상담 확인</td></tr>'; return; }
-        opts.forEach(function (o) {
+        opts.forEach(function (o, idx) {
           var mt = EVP[o.p] || {};
+          if (!o.x && !isEvOptSelected(it, idx, o)) return;
           var remark = [];
           if (o.x) remark.push('강남·서초·송파 구 단위 패키지 전용(개별 판매 불가)');
           if (!o.o) remark.push('T.O 확인필요');
@@ -4397,7 +4430,8 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       '<div class="pd-total"><div><span>매체 비용 합계 (진행·운영비 포함 · VAT 포함)</span><b>' + fmt(q.mediaCostIncl + q.mediaFeeIncl) + '원</b></div>' +
       (q.addonList > 0 ? '<div><span>③ 영상 제작 · 옵션 (VAT 포함)</span><b>' + fmt(q.addonListIncl) + '원</b></div>' : '') +
       (q.promoDisc > 0 ? '<div><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
-      '<div class="grand"><span>최종 예상 총액 (VAT 포함)</span><b>' + fmt(q.total) + '원</b></div></div>' +
+      '<div class="grand"><span>최종 예상 총액 (VAT 포함)</span><b>' + fmt(q.total) + '원</b></div>' +
+      '<div class="pd-reward"><span>적립 예정 포인트 (부가세 제외 ' + fmt(q.supply) + '원의 10%)</span><b>+' + fmt(q.rewardPoints) + ' P</b></div></div>' +
       '<div class="pd-note">※ 본 견적은 매체별 기준 단가를 바탕으로 계산한 <b>참고 견적(예상 견적)</b>입니다. 표시 금액은 모두 <b>진행·운영비 포함 · VAT 포함</b> 금액으로 안내합니다. 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 영상 매체·IPTV는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)가 적용됩니다. 실제 설치 여부, 최소 집행 금액(엘리베이터TV 매체사별 30만원 · IPTV 최소 2,000가구), 최종 확정 단가는 상담 시 안내됩니다. 엘리베이터TV는 매체사·설치 위치·모니터 대수·단가 기준(강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능), IPTV는 법정동 단위 15초 완전시청 1회 일반 5.5원 · 준과청약 6.6원 · 과청약 7.15원(VAT 포함) 기준입니다.<br><b>비대면 주문 동선</b> — ① 영상 제작 · 엘리베이터TV: 견적 확인 → 선결제 후 제작·송출 착수 (현재 무통장 즉시 · PG 심사 후 카드 오픈). ② IPTV: 가견적 카톡 접수 → 법정동·예산 확인 → 비대면 결제링크 발송.</div>' +
       '<div class="pd-foot"><span>애드 온 스튜디오 · 에이플로우 (사업자등록번호 708-16-02554 · 통신판매업 2026-전북순창-22호)</span><span>전화 상담 미운영 · 카톡/채팅 전용 · ' + esc(CFG.EMAIL || 'aflow.songhui@gmail.com') + '</span></div>' +
       '</div>';
@@ -4443,6 +4477,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     if (q.promoDisc > 0) lines.push('■ 프로모션 할인: 매체 집행 금액 110만 원 이상(VAT 포함) 집행 — 영상 제작비 무료 −' + fmt(q.promoIncl) + '원 (VAT 포함)');
     lines.push('');
     lines.push('■ 최종 예상 총액 (VAT 포함): ' + fmt(q.total) + '원');
+    lines.push('■ 적립 예정 포인트: +' + fmt(q.rewardPoints) + ' P (부가세 제외 ' + fmt(q.supply) + '원의 10%)');
     lines.push('');
     lines.push('※ 본 견적은 참고 견적입니다. 포커스미디어는 4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준으로, 타운보드 등 그 외 영상 매체·IPTV는 1개월(시작일~익월 전일) 기준으로 산정합니다.');
     lines.push('※ 매체 송출료는 매체별 기준 단가를 바탕으로 계산한 진행·운영비 포함 금액입니다. 표시 금액은 모두 VAT 포함 금액입니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)입니다. 실제 가능 여부와 최종 확정 단가는 상담 시 안내됩니다.');
@@ -4674,6 +4709,15 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       e.preventDefault(); toggleMedia(card);
     });
     grid.addEventListener('change', function (e) {
+      var evp = e.target.closest('[data-ev-pick]');
+      if (evp) {
+        var cid = evp.getAttribute('data-id');
+        var optIdx = +evp.getAttribute('data-opt');
+        if (!state.evPick[cid]) state.evPick[cid] = {};
+        state.evPick[cid][optIdx] = !!evp.checked;
+        renderMedia(); refreshQuote();
+        return;
+      }
       var inp = e.target.closest('[data-qty]'); if (!inp) return;
       var key = inp.getAttribute('data-qty');
       var v = Math.max(0, Math.round(+inp.value || 0));
