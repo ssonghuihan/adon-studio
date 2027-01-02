@@ -12,7 +12,7 @@
 <meta property="og:image" content="https://ssonghuihan.github.io/adon-studio/assets/profile-640.png">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
-<meta property="og:image:alt" content="AD ON STUDIO 로고">
+<meta property="og:image:alt" content="애드 온 스튜디오 로고">
 <meta property="og:url" content="https://ssonghuihan.github.io/adon-studio/">
 <meta property="og:site_name" content="애드 온 스튜디오">
 <meta name="twitter:card" content="summary">
@@ -1486,7 +1486,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   }
   .mk-mobile-menu.is-open{ visibility:visible; opacity:1; pointer-events:auto; }
 }
-@media (min-width:1081px){ .mk-mobile-menu{ display:none !important; } }
+@media (min-width:1081px){ .mk-mobile-menu, .mk-nav-toggle{ display:none !important; } }
 @media (max-width:640px){
   .mk-hdr-copy{ display:none; }
   .header-actions{ gap:6px; }
@@ -2062,10 +2062,6 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
     </nav>
 
     <div class="header-actions">
-      <button class="btn btn--outline btn--sm mk-hdr-copy" type="button" data-action="copy-quote" aria-label="견적서 복사">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg>
-        <span class="hdr-label">견적서 복사</span>
-      </button>
       <a class="btn btn--primary btn--sm" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-8 8H4l2.2-3.3A8 8 0 1 1 21 12z"/></svg>
         카카오톡 상담
@@ -2156,7 +2152,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
       </div>
 
       <div class="mk-hero-stats">
-        <div class="mk-hero-stat"><b id="fact-complex">18,705</b><span>전국 단지 (지도 좌표 18,519곳)</span></div>
+        <div class="mk-hero-stat"><b id="fact-complex">18,705</b><span>전국 18,705개 단지 데이터</span></div>
         <div class="mk-hero-stat"><b>6,326</b><span>엘리베이터TV 매칭 단지</span></div>
         <div class="mk-hero-stat"><b>4<span class="u">종</span></b><span>A·B·C·D 15초 시안 비교</span></div>
         <div class="mk-hero-stat"><b>48<span class="u">시간</span></b><span>제작 기준 · 급행 24시간 옵션</span></div>
@@ -2169,21 +2165,21 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec" id="services">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Services</div>
+        <div class="eyebrow">서비스 안내</div>
         <h2 class="mk-sec-title">필요한 만큼만, 세 가지 모듈로 진행합니다</h2>
         <p class="mk-sec-lead">매체 송출 견적만, 15초 영상만, 또는 카톡으로 빠르게 상담만 — 각각 따로 시작할 수 있습니다.</p>
       </div>
 
       <div class="mk-svc-grid">
         <article class="mk-svc-card">
-          <div class="mk-svc-top"><span class="mk-svc-num">01</span><span class="mk-svc-tag">Media Simulator</span></div>
+          <div class="mk-svc-top"><span class="mk-svc-num">01</span><span class="mk-svc-tag">매체 시뮬레이터</span></div>
           <h3>아파트 영상 매체<br>송출 견적 시뮬레이터</h3>
           <p>전국 18,705개 단지 중 원하는 아파트를 검색해 담으면, 그 단지에서 진행 가능한 매체만 활성화됩니다. 기간·수량·제작 옵션까지 골라 예상 월 노출과 1,000회당 비용(CPM), 견적서를 바로 확인하세요.</p>
           <a class="mk-svc-link" href="#simulator">견적 계산하기 <span class="arr">→</span></a>
         </article>
 
         <article class="mk-svc-card">
-          <div class="mk-svc-top"><span class="mk-svc-num">02</span><span class="mk-svc-tag">Video Production</span></div>
+          <div class="mk-svc-top"><span class="mk-svc-num">02</span><span class="mk-svc-tag">영상 제작</span></div>
           <h3>15초 AI 광고영상<br>제작 단품 3종</h3>
           <div class="mk-svc-price">
             <span>베이직 <b>108,900원</b></span>
@@ -2196,7 +2192,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
         </article>
 
         <article class="mk-svc-card">
-          <div class="mk-svc-top"><span class="mk-svc-num">03</span><span class="mk-svc-tag">Kakao Consulting</span></div>
+          <div class="mk-svc-top"><span class="mk-svc-num">03</span><span class="mk-svc-tag">카톡 상담</span></div>
           <h3>카톡·채팅 전용<br>간편 상담</h3>
           <p>카카오톡 1:1 채팅 중심으로 빠르게 진행합니다. 시뮬레이터에서 만든 견적 요약을 그대로 붙여넣으면 가능 일정과 확정 견적을 5분 내 안내해 드립니다.</p>
           <a class="mk-svc-link" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡으로 상담하기 <span class="arr">→</span></a>
@@ -2209,7 +2205,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec mk-sec--soft" id="media">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Media · 엘리베이터TV</div>
+        <div class="eyebrow">엘리베이터TV</div>
         <h2 class="mk-sec-title">아파트 단지 안, 매일 마주하는 엘리베이터TV</h2>
         <p class="mk-sec-lead">승강기 내부·대기공간의 디지털 모니터에 15초 광고영상을 반복 송출합니다. 전국 6,326개 매칭 단지의 설치 대수와 단가를 바로 확인하세요.</p>
       </div>
@@ -2254,7 +2250,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
         </article>
       </div>
 
-      <p class="mk-sec-note">※ 위 단가는 매체별 기준 단가를 적용한 참고 단가이며, <b>모두 진행·운영비 포함 · VAT 포함 금액</b>으로 표시합니다. 실제 단가·가능 단지·최소 집행 금액은 운영사 정책에 따라 달라지며 상담 시 확정됩니다. 엘리베이터TV는 단지별로 <b>매체사(타운보드 S·L · 포커스미디어 ELEVATOR TV · 미디어믿 · HT POST · 오피스비즈TV · PRIME OFFICE/LIVING) · 설치 위치(승강기 내부 / 로비·공용부 / 대기공간) · 모니터 대수 · 단가</b>를 안내하며, <b>포커스미디어는 4주(매주 월요일 시작·4째주 일요일 종료), 타운보드 등 그 외 매체는 1개월(시작일~익월 전일) 기준</b>입니다.</p>
+      <p class="mk-sec-note">※ 참고 견적이에요. 모든 금액은 진행·운영비 및 VAT 포함 기준이며, 실제 가능 여부와 최종 단가는 상담 시 확정됩니다.</p>
     </div>
   </section>
 
@@ -2262,7 +2258,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec mk-sec--soft" id="process">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Process · 진행 절차</div>
+        <div class="eyebrow">진행 절차</div>
         <h2 class="mk-sec-title">문의 → 단지·시안 선택 → 제작 → 송출</h2>
         <p class="mk-sec-lead">네 단계면 끝납니다. 처음에는 업종과 지역만 알려 주셔도 됩니다.</p>
       </div>
@@ -2303,7 +2299,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec mk-sec--soft" id="industry-strategy">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Industry Strategy · 업종별 맞춤 전략</div>
+        <div class="eyebrow">업종별 맞춤 전략</div>
         <h2 class="mk-sec-title">우리 업종은 <span class="accent">어떤 문구</span>가 잘 먹힐까요?</h2>
         <p class="mk-sec-lead">업종마다 입주민이 반응하는 핵심 메시지가 다릅니다. 업종을 눌러 추천 구성과 어울리는 시안을 확인하세요.</p>
       </div>
@@ -2323,7 +2319,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec" id="designs">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Designs · 영상 시안 4종</div>
+        <div class="eyebrow">영상 시안 4종</div>
         <h2 class="mk-sec-title">같은 「미소담 치과」, 4가지 느낌으로 비교해 고르세요</h2>
         <p class="mk-sec-lead">스타일만 다르게 만든 15초 광고영상 4종입니다. 카드의 재생 영역을 클릭하면 그때 시안 영상이 로드됩니다(평소에는 불러오지 않아 페이지가 가볍습니다).</p>
       </div>
@@ -2335,16 +2331,16 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <h3>한눈에 정보 전달</h3>
             <div class="mk-design-style">흰 배경 · 큰 자막 · 아이콘 · 하단 정보 패널</div>
           </div>
-          <button type="button" class="mk-design-video" data-action="design" data-design="A" aria-label="A안 15초 시안 영상 미리보기">
+          <button type="button" class="mk-design-video" data-action="design" data-design="A" aria-label="A 시안 15초 영상 재생">
             <span class="mk-dv-letter" aria-hidden="true">A</span>
             <span class="mk-dv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-            <span class="mk-dv-label">15초 시안 보기 · A안</span>
+            <span class="mk-dv-label">A 시안 15초 영상 재생</span>
             <span class="mk-dv-note">클릭하면 영상이 로드됩니다</span>
           </button>
           <div class="mk-design-body">
             <p>진료시간·위치·혜택을 한눈에 보여주는 기본형. 모든 업종, 첫 광고에 추천합니다.</p>
             <div class="mk-design-price"><b>108,900원</b><small>VAT 포함</small></div>
-            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">A안으로 주문하기 →</a></div>
+            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">베이직 주문하기 (시안은 상담 때 골라요) →</a></div>
           </div>
         </article>
 
@@ -2354,16 +2350,16 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <h3>따뜻한 공간 · 예약 QR</h3>
             <div class="mk-design-style">따뜻한 톤 · 인물 중심 스토리 · QR · 스톤 텍스트</div>
           </div>
-          <button type="button" class="mk-design-video" data-action="design" data-design="B" aria-label="B안 15초 시안 영상 미리보기">
+          <button type="button" class="mk-design-video" data-action="design" data-design="B" aria-label="B 시안 15초 영상 재생">
             <span class="mk-dv-letter" aria-hidden="true">B</span>
             <span class="mk-dv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-            <span class="mk-dv-label">15초 시안 보기 · B안</span>
+            <span class="mk-dv-label">B 시안 15초 영상 재생</span>
             <span class="mk-dv-note">클릭하면 영상이 로드됩니다</span>
           </button>
           <div class="mk-design-body">
             <p>공간·인물 스토리와 예약 QR을 함께 담은 신뢰형. 병원·뷰티·카페·학원에 추천합니다.</p>
             <div class="mk-design-price"><b>108,900원</b><small>VAT 포함</small></div>
-            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">B안으로 주문하기 →</a></div>
+            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">베이직 주문하기 (시안은 상담 때 골라요) →</a></div>
           </div>
         </article>
 
@@ -2373,16 +2369,16 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <h3>큰 숫자 · 이벤트 강조</h3>
             <div class="mk-design-style">고채도 색 · 모션 그래픽 · 큰 할인 숫자</div>
           </div>
-          <button type="button" class="mk-design-video" data-action="design" data-design="C" aria-label="C안 15초 시안 영상 미리보기">
+          <button type="button" class="mk-design-video" data-action="design" data-design="C" aria-label="C 시안 15초 영상 재생">
             <span class="mk-dv-letter" aria-hidden="true">C</span>
             <span class="mk-dv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-            <span class="mk-dv-label">15초 시안 보기 · C안</span>
+            <span class="mk-dv-label">C 시안 15초 영상 재생</span>
             <span class="mk-dv-note">클릭하면 영상이 로드됩니다</span>
           </button>
           <div class="mk-design-body">
             <p>할인·이벤트·오픈 소식을 강하게 알리는 전단형. 오픈·프로모션·시즌 행사에 추천합니다.</p>
             <div class="mk-design-price"><b>108,900원</b><small>VAT 포함</small></div>
-            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">C안으로 주문하기 →</a></div>
+            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">베이직 주문하기 (시안은 상담 때 골라요) →</a></div>
           </div>
         </article>
 
@@ -2392,16 +2388,16 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <h3>고급 인테리어 · 느린 무브먼트</h3>
             <div class="mk-design-style">어두운 톤 · 고급 인테리어 · 시네마틱 카메라</div>
           </div>
-          <button type="button" class="mk-design-video" data-action="design" data-design="D" aria-label="D안 15초 시안 영상 미리보기">
+          <button type="button" class="mk-design-video" data-action="design" data-design="D" aria-label="D 시안 15초 영상 재생">
             <span class="mk-dv-letter" aria-hidden="true">D</span>
             <span class="mk-dv-play" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor"/></svg></span>
-            <span class="mk-dv-label">15초 시안 보기 · D안</span>
+            <span class="mk-dv-label">D 시안 15초 영상 재생</span>
             <span class="mk-dv-note">클릭하면 영상이 로드됩니다</span>
           </button>
           <div class="mk-design-body">
             <p>브랜드 분위기를 살린 프리미엄형. 프리미엄 병원·인테리어·브랜드에 추천합니다.</p>
             <div class="mk-design-price"><b>108,900원</b><small>VAT 포함</small></div>
-            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">D안으로 주문하기 →</a></div>
+            <div class="mk-design-cta"><a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--dark btn--sm btn--block">베이직 주문하기 (시안은 상담 때 골라요) →</a></div>
           </div>
         </article>
       </div>
@@ -2414,7 +2410,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec mk-sec--soft" id="flyer-designs" hidden>
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Flyer Designs · 전단 시안 4종</div>
+        <div class="eyebrow">전단 시안 4종</div>
         <h2 class="mk-sec-title">같은 전단도, <span class="accent">업종에 맞게</span> 네 가지로 먼저 비교하세요</h2>
         <p class="mk-sec-lead">우편함(지로형·봉투형)과 게시판(A4 단면) 규격에 맞춘 애드 온 스튜디오 오리지널 <b>실사형 시안</b>입니다. 실사 사진·한글 조판·우편함 원근 목업을 합성해 실제 전단에 가깝게 만들었습니다. 상호·전화번호·가격·주소는 모두 예시이며, 실제 제작은 업종과 혜택에 맞춰 새로 디자인합니다. 이미지를 누르면 크게 볼 수 있습니다.</p>
       </div>
@@ -2587,7 +2583,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec" id="products">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Products · 영상 제작 상품</div>
+        <div class="eyebrow">영상 제작 상품</div>
         <h2 class="mk-sec-title">15초 AI 광고영상, 세 가지 등급으로</h2>
         <p class="mk-sec-lead">모든 상품은 사진 3~5장과 문구만으로 제작됩니다. 필요한 옵션만 골라 더할 수 있습니다.</p>
       </div>
@@ -2699,7 +2695,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
         </div>
       </div>
 
-      <p class="mk-sec-note">※ 주문·결제하기 버튼은 카페24 「애드 온 스튜디오」 공식 상품 상세·결제 페이지로 연결됩니다(무통장 입금 즉시 가능, 카드결제 PG 심사 중). 표시 가격은 모두 <b>VAT 포함 금액</b>입니다. <b>시안 A·B·C·D 4종은 모두 108,900원(VAT 포함)</b>이며 4개 시안 카드의 주문 버튼도 모두 베이직 결제 페이지로 연결됩니다. 스탠다드(멀티포맷 · VAT 포함 273,900원)와 프리미엄(시리즈 패키지 · VAT 포함 539,000원)은 추가 옵션 상품입니다. <b>매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 영상 제작비 108,900원(VAT 포함) 무료(−108,900원)가 시뮬레이터 견적에 자동 적용됩니다.</b></p>
+      <p class="mk-sec-note">※ 주문·결제하기 버튼은 카페24 「애드 온 스튜디오」 공식 상품 상세·결제 페이지로 연결됩니다(무통장 입금 즉시 가능, 카드결제 PG 심사 중). 표시 가격은 모두 <b>VAT 포함 금액</b>입니다. <b>시안 A·B·C·D 4종은 모두 108,900원(VAT 포함)</b>이며 4개 시안 카드의 주문 버튼도 모두 베이직 결제 페이지로 연결됩니다. 스탠다드(멀티포맷 · VAT 포함 273,900원)와 프리미엄(시리즈 패키지 · VAT 포함 539,000원)은 제작 상품입니다. <b>매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 영상 제작비 108,900원(VAT 포함) 무료(−108,900원)가 시뮬레이터 견적에 자동 적용됩니다.</b></p>
     </div>
   </section>
     <div class="flow-pager no-print">
@@ -2715,13 +2711,13 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec" id="map">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Map · 전국 단지 지도</div>
+        <div class="eyebrow">전국 단지 지도</div>
         <h2 class="mk-sec-title">지도에서 <span class="accent">우리 동네 단지</span>를 눌러 바로 확인하세요</h2>
-        <p class="mk-sec-lead">전국 <b id="map-fact">18,519</b>개 단지의 위치와 엘리베이터TV 매체 정보를 무료 지도 위에 표시했습니다. 지역·단지명으로 찾거나 매체별로 걸러 보고, 핀을 누르면 <b>진행·운영비 포함 · VAT 포함 참고 견적</b>을 확인해 바로 시뮬레이터에 담을 수 있습니다.</p>
+        <p class="mk-sec-lead">전국 <b id="map-fact">18,705</b>개 단지의 위치와 엘리베이터TV 매체 정보를 무료 지도 위에 표시했습니다. 지역·단지명으로 찾거나 매체별로 걸러 보고, 핀을 누르면 <b>진행·운영비 포함 · VAT 포함 참고 견적</b>을 확인해 바로 시뮬레이터에 담을 수 있습니다.</p>
       </div>
 
       <div class="mk-map-notice" role="note">
-        <span><b>참고 견적 안내</b> — 지도 위 핀·금액은 참고용이며, 단지별 관리사무소 규정·매체 운영 현황에 따라 진행 가능 여부·세부 조건이 달라 확정 견적은 문의가 필요합니다.</span>
+        <span>※ 참고 견적이에요. 실제 진행 가능 여부와 최종 단가는 상담 시 확정됩니다.</span>
         <span class="mk-map-notice-links">
           <a href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">실제 진행 가능한 단지 조회 · 확정 견적 문의 (카톡)</a>
           <a href="#inquiry">문의폼</a>
@@ -2763,7 +2759,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
           <p class="map-side-note">목록에서 단지를 누르면 지도에서 위치를 열어 드립니다. 핀을 직접 눌러도 됩니다.</p>
         </aside>
       </div>
-      <p class="map-foot-note">※ 지도 데이터: © OpenStreetMap contributors · 단지 위치는 공개 지도 좌표 기준이며 실제 출입구와 다를 수 있습니다. 표시 금액은 모두 VAT 포함 · 진행·운영비 포함 참고 견적입니다.</p>
+      <p class="map-foot-note">※ 지도 데이터: © OpenStreetMap contributors · 표시 금액은 참고 견적이에요(VAT 포함).</p>
     </div>
   </section>
     <div class="flow-pager no-print">
@@ -2779,14 +2775,13 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec mk-sec--soft mk-sim-sec" id="simulator">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">Simulator · 견적 시뮬레이터</div>
+        <div class="eyebrow">견적 시뮬레이터</div>
         <h2 class="mk-sec-title">아파트를 고르면, <span class="accent">진행 가능한 광고</span>가 바로 열립니다</h2>
         <p class="mk-sec-lead">전국 18,705개 단지 중 엘리베이터TV(매체사·설치 위치·모니터 대수·단가) 매칭 6,326개 단지를 안내합니다. 단지명을 검색해 담고, 기간·영상 제작 옵션을 골라 참고 견적을 확인하세요. <b>모든 견적 금액은 진행·운영비 포함 · VAT 포함 금액으로 표시합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료!</b></p>
       </div>
       <div class="mk-sim-notice" role="note">
         <div class="mk-sim-notice-main">
-          <b>참고 견적 안내</b> — 시뮬레이터에 표시되는 금액과 조건은 <b>참고 견적</b>입니다. 단지별 관리사무소 규정 및 매체 운영 현황에 따라 <b>진행 가능 여부(가능/불가 단지)</b>와 <b>세부 조건(접수비 유무, 직접부착 vs 관리소 부착, 촬영비 등)</b>이 서로 다릅니다.
-          시뮬레이터에서 대략적인 견적을 확인한 뒤, <b>실제 진행 가능한 단지 조회 및 확정 견적 문의</b>로 이어서 안내받으세요.
+          ※ 참고 견적이에요. 실제 진행 가능한 단지 여부와 확정 단가는 아래 견적 확인 후 카톡으로 안내받으세요.
         </div>
         <div class="mk-sim-notice-cta">
           <a class="btn btn--primary btn--sm" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">실제 진행 가능한 단지 조회 · 확정 견적 문의 (카톡)</a>
@@ -2963,7 +2958,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="mk-sec" id="faq">
     <div class="container">
       <div class="mk-sec-head">
-        <div class="eyebrow">FAQ · 자주 묻는 질문</div>
+        <div class="eyebrow">자주 묻는 질문</div>
         <h2 class="mk-sec-title">자주 묻는 질문</h2>
         <p class="mk-sec-lead">더 궁금한 점은 카카오톡 1:1 채팅 또는 아래 상담 폼으로 편하게 물어보세요. 카카오톡·채팅 중심으로 우선 안내드리며 필요 시 유선 연락도 가능합니다.</p>
       </div>
@@ -3000,8 +2995,16 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
           <summary><span class="mk-faq-q">Q8</span><span class="mk-faq-qtext">유선 상담도 가능한가요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="mk-faq-a">카카오톡 채널 1:1 채팅 중심으로 평일·주말 모두 접수 순서대로 5분 내 안내해 드리며, 필요 시 유선으로 연락드릴 수 있습니다.</div>
         </details>
+        <details class="mk-faq-item">
+          <summary><span class="mk-faq-q">Q9</span><span class="mk-faq-qtext">상단 ‘시크릿 혜택’ 메뉴는 무엇인가요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="mk-faq-a">계약 확정 고객님께 제공되는 비공개 리워드·포인트 확인 전용 페이지입니다(로그인 후 이용 가능, 상세 혜택은 상담 시 안내).</div>
+        </details>
+        <details class="mk-faq-item">
+          <summary><span class="mk-faq-q">Q10</span><span class="mk-faq-qtext">시뮬레이터 견적은 왜 참고 견적인가요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="mk-faq-a">본 사이트의 견적은 매체별 기준 단가(진행·운영비 포함 · VAT 포함)로 계산한 참고 견적이며, 단지별 관리사무소 규정 및 매체 운영 현황·재고(T.O)에 따라 실제 진행 가능 여부와 최종 확정 단가는 상담 시 확정됩니다.</div>
+        </details>
         <details class="mk-faq-item" hidden>
-          <summary><span class="mk-faq-q">Q9</span><span class="mk-faq-qtext">견적 금액에 포함된 진행·운영비는 어떻게 적용되나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <summary><span class="mk-faq-q">Q11</span><span class="mk-faq-qtext">견적 금액에 포함된 진행·운영비는 어떻게 적용되나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
           <div class="mk-faq-a">시뮬레이터와 견적서의 매체 금액은 매체별 기준 단가에 <b>진행·운영비를 포함</b>해 <b>하나의 통합 금액(VAT 포함)</b>으로 안내합니다.</div>
         </details>
         <details class="mk-faq-item" hidden>
@@ -3016,9 +3019,9 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   <section class="inquiry" id="inquiry">
     <div class="container inq-grid">
       <div class="inq-copy">
-        <div class="eyebrow">CHAT CONSULTING · 카톡·채팅 전용</div>
+        <div class="eyebrow">카톡·채팅 상담</div>
         <h2 class="inq-title">편하게, <span class="accent">카톡·채팅으로</span><br>5분 내 견적 안내</h2>
-        <p class="inq-lead">시뮬레이터에서 고른 단지·매체·기간·옵션·총액이 아래 상담 내용에 자동으로 채워집니다. 시뮬레이터 금액은 참고 견적이며, 연락처와 간단한 내용만 남겨 주시면 <b>실제 진행 가능한 단지 조회</b>와 함께 채팅으로 가능 일정과 <b>확정 견적</b>을 안내해 드립니다.</p>
+        <p class="inq-lead">시뮬레이터에서 고른 단지·매체·기간·총액이 아래에 자동으로 채워집니다. ※ 참고 견적이에요. 카톡으로 보내주시면 실제 가능 단지 조회 후 확정 견적을 안내해 드립니다.</p>
         <ul class="inq-points">
           <li><b>카톡·채팅 중심 응대</b> — 카카오톡·채팅으로 우선 안내드리며 필요 시 유선 연락을 드릴 수 있습니다.</li>
           <li><b>견적서 자동 정리</b> — 선택한 단지·매체·기간·총액이 그대로 전달됩니다.</li>
@@ -3045,7 +3048,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <input type="text" id="inq-company" placeholder="예: 미소담 치과">
           </label>
           <label class="field">
-            <span>담당자 · 연락처 <em>*</em></span>
+            <span>담당자 · 연락처 <em>*필수</em></span>
             <input type="text" id="inq-contact" placeholder="카톡 ID / 이메일 / 연락처" required>
           </label>
         </div>
@@ -3054,7 +3057,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
           <input type="text" id="inq-industry" placeholder="예: 치과 · 서울 송파구">
         </label>
         <label class="field">
-          <span>상담 내용 <em>*</em></span>
+          <span>상담 내용 <em>*필수</em></span>
           <textarea id="inq-message" rows="9" placeholder="시뮬레이터에서 ‘채팅 상담 신청’을 누르면 선택한 단지·매체·기간·총액이 자동으로 입력됩니다." required></textarea>
         </label>
         <div class="if-filled" id="inq-filled" hidden>
@@ -3066,7 +3069,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
           <span>상담을 위해 입력한 내용이 담당자에게 전달되는 것에 동의합니다. (카톡·채팅으로 우선 안내드리며 필요 시 유선 연락드릴 수 있습니다.)</span>
         </label>
         <div class="if-actions">
-          <button type="submit" class="btn btn--primary btn--block btn--lg">채팅 상담 신청 접수</button>
+          <button type="submit" class="btn btn--primary btn--block btn--lg">내용 복사하고 카톡으로 보내기</button>
         </div>
         <p class="if-note">※ 접수 버튼을 누르면 상담 내용이 안전하게 저장되며, 동시에 견적 요약이 복사되어 <b>카카오톡 1:1 채팅</b>이나 <b>이메일</b>로도 바로 전달하실 수 있습니다.</p>
         <p class="if-msg" id="inq-msg" role="alert" hidden></p>
@@ -3076,7 +3079,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           </div>
           <h4>상담 신청 내용이 준비되었습니다</h4>
-          <p>아래 <b>견적 요약</b>을 복사한 뒤 카카오톡 채널 1:1 채팅 또는 이메일로 보내주시면 접수됩니다. 카톡·채팅으로 5분 내 안내해 드립니다.</p>
+          <p><b>복사됐어요. 카카오톡 채팅창에 붙여 넣어 보내 주세요.</b> (필요 시 아래 이메일 보내기 버튼도 이용하실 수 있습니다.)</p>
           <div class="ifs-actions">
             <button type="button" class="btn btn--primary" data-action="kakao">견적 요약 복사 · 카톡 보내기</button>
             <a class="btn btn--outline" id="ifs-mail" href="mailto:aflow.songhui@gmail.com">이메일로 보내기</a>
@@ -3118,7 +3121,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <span class="brand-sub">AD ON STUDIO</span>
           </span>
         </a>
-        <p>아파트 광고 매체 3종(엘리베이터TV·전단광고·IPTV) 송출 견적과 15초 영상 제작을 한 곳에서. 상담은 카톡·채팅으로만 진행합니다.</p>
+        <p>아파트 엘리베이터TV 송출 견적과 15초 영상 제작을 한 곳에서. 상담은 카톡·채팅 중심으로 진행합니다.</p>
       </div>
       <div class="mk-foot-cols">
         <div class="mk-foot-col">
@@ -3145,16 +3148,15 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
     </div>
     <div class="footer-biz">
       <span><b>상호</b> 에이플로우</span>
-      <span><b>운영</b> 에이플로우 · 애드 온 스튜디오</span>
+      <span><b>운영</b> 애드 온 스튜디오</span>
       <span><b>사업자등록번호</b> 708-16-02554</span>
       <span><b>통신판매업 신고</b> 2026-전북순창-22호</span>
       <span><b>사업장 주소</b> 56001 전북특별자치도 순창군 복흥면 화양로 285 1층</span>
-      <span><b>대표 전화</b> 1551-0541 <small>(카톡·채팅 중심 응대)</small></span>
       <span><b>이메일</b> <a href="mailto:aflow.songhui@gmail.com">aflow.songhui@gmail.com</a></span>
     </div>
     <div class="footer-bottom">
-      <span>© 2026 애드 온 스튜디오 · 에이플로우. All rights reserved.</span>
-      <span>본 사이트의 견적은 매체별 기준 단가를 참고한 <b>참고 견적(예상 금액)</b>이며, 모든 금액은 VAT 포함 금액으로 표시합니다. 단지별 관리사무소 규정 및 매체 운영 현황에 따라 진행 가능 여부와 세부 조건이 다를 수 있으며, 실제 설치 여부와 최종 단가는 상담 시 확정됩니다.</span>
+      <span>© 2026 애드 온 스튜디오. All rights reserved.</span>
+      <span>※ 참고 견적이에요. 모든 금액은 VAT 포함이며 실제 가능 여부와 최종 단가는 상담 시 확정됩니다.</span>
     </div>
   </div>
 </footer>
@@ -3206,7 +3208,7 @@ window.__SIM_CONFIG__ = {
   AD_MARKUP_RATE: 0.30,
   EMAIL: "aflow.songhui@gmail.com",
   BRAND: "애드 온 스튜디오",
-  TEL_LEGAL: "1551-0541"
+  TEL_LEGAL: ""
 };
 window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044,"evActive":0,"evEnded":0,"flyerReal":0,"fallback":true,"baseSource":"예시 4개 단지"},"sidos":["서울"],"sggs":[[0,"송파구"],[0,"서대문구"]],"rows":[["잠실리센츠",0,"잠실동",5563,119,2008,5],["헬리오시티아파트",0,"가락동",9510,183,2018,0],["잠실엘스아파트",0,"잠실동",5678,117,2008,0],["DMC래미안e편한세상",1,"북가좌동",3293,96,2012,5]]};
 </script>
@@ -3502,7 +3504,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
         var AD = parseFlyers(ADRAW);
         var EVT = EVRAW && EVRAW.d ? EVRAW : null;
         S.INFO = S.ROWS.map(function (_r, i) { return computeInfo(i, AD, EVT); });
-        var fact = $('#map-fact'); if (fact) fact.textContent = fmt(S.HAVECOUNT);
+        var fact = $('#map-fact'); if (fact && S.ROWS && S.ROWS.length) fact.textContent = fmt(S.ROWS.length);
         initMap();
       })
       .catch(function () {
@@ -5135,7 +5137,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       : '<div class="pd-promo">매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 영상 제작비 ' + fmt(q.promoPriceIncl) + '원(VAT 포함) 무료 (현재 ' + fmt(q.promoRemainIncl) + '원 남음)</div>';
 
     $('#print-sheet').innerHTML = '<div class="print-doc">' +
-      '<div class="pd-head"><div class="pd-brand"><b>애드 온 스튜디오</b><span>AD ON STUDIO · 아파트 광고 견적서</span></div>' +
+      '<div class="pd-head"><div class="pd-brand"><b>애드 온 스튜디오</b><span>아파트 엘리베이터TV · 영상 제작 견적서</span></div>' +
       '<div class="pd-meta"><h1>견 적 서</h1><div>견적번호 ' + esc(quoteNo) + '</div><div>작성일 ' + esc(dateStr) + '</div></div></div>' +
       '<div class="pd-client"><div><b>고객</b> ' + esc(company || '—') + ' / ' + esc(contact || '—') + '</div><div><b>업종·지역</b> ' + esc(industry || '—') + '</div>' +
       '<div><b>집행 기간</b> ' + q.months + '개월 (' + (q.dRate ? Math.round(q.dRate * 100) + '% 할인' : '할인 없음') + ')</div></div>' +
@@ -5149,7 +5151,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       (q.promoDisc > 0 ? '<div><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
       '<div class="grand"><span>최종 예상 총액 (VAT 포함)</span><b>' + fmt(q.total) + '원</b></div></div>' +
       '<div class="pd-note">※ 본 견적은 매체별 기준 단가를 바탕으로 계산한 <b>참고 견적(예상 견적)</b>입니다. 표시 금액은 모두 <b>진행·운영비 포함 · VAT 포함</b> 금액으로 안내합니다. 매일 <b>06:00~24:00 (18시간 운영 · 일 90~100회↑)</b> 송출되며, 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 매체는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다(소재 마감 D-3~D-2 영업일). 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)가 적용됩니다. 실제 설치 여부, 최소 집행 금액(엘리베이터TV 매체사별 30만원), 최종 확정 단가는 상담 시 안내됩니다(강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능).<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다.</div>' +
-      '<div class="pd-foot"><span>애드 온 스튜디오 · 에이플로우 (사업자등록번호 708-16-02554 · 통신판매업 2026-전북순창-22호)</span><span>카톡·채팅 중심 응대 · ' + esc(CFG.EMAIL || 'aflow.songhui@gmail.com') + '</span></div>' +
+      '<div class="pd-foot"><span>상호: 에이플로우 · 운영: 애드 온 스튜디오 (사업자등록번호 708-16-02554 · 통신판매업 2026-전북순창-22호)</span><span>카톡·채팅 중심 응대 · ' + esc(CFG.EMAIL || 'aflow.songhui@gmail.com') + '</span></div>' +
       '</div>';
   }
 
@@ -5300,7 +5302,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       $('#inq-success').hidden = false;
       $$('#inquiry-form .if-msg').forEach(function (el) { el.hidden = true; });
       copyText(summary);
-      toast('상담 신청 내용을 준비했습니다 · 견적 요약을 복사했습니다');
+      toast('복사됐어요. 카카오톡 채팅창에 붙여 넣어 보내 주세요.');
     });
     $('#inq-refill').addEventListener('click', function () { $('#inq-message').value = buildSummary(); toast('최신 견적으로 다시 불러왔습니다'); });
     $('#inq-reset').addEventListener('click', function () {
@@ -5531,7 +5533,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
             var url = 'https://drive.google.com/file/d/' + ds.id + '/preview';
             openModal('참고 시안 ' + ds.title,
               '<p>예시 시안입니다. 실제 제작은 업종·단지·매체 규격에 맞춰 진행됩니다.</p>' +
-              '<div class="video-frame"><iframe src="' + url + '" title="참고 시안 ' + ds.key + '안" loading="lazy" allow="autoplay"></iframe></div>' +
+              '<div class="video-frame"><iframe src="' + url + '" title="' + ds.key + ' 시안 15초 영상 미리보기" loading="lazy" allow="autoplay"></iframe></div>' +
               '<div class="modal-actions"><a class="btn btn--outline btn--sm" href="https://drive.google.com/file/d/' + ds.id + '/view" target="_blank" rel="noopener">새 창에서 열기</a></div>',
               'modal--video');
           }
