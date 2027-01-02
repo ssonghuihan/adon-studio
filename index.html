@@ -1635,6 +1635,33 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
 .prod-flow-item span { font-size: 12px; color: #334155; line-height: 1.45; display: block; }
 @media (max-width: 820px) { .prod-flow-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
+
+.result-item.is-checkrow.has-multi { flex-direction: column; align-items: stretch; gap: 8px; }
+.rc-top-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; width: 100%; }
+.rc-subopts {
+  display: flex; flex-direction: column; gap: 6px;
+  padding-left: 28px;
+}
+.rc-subopt {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border-radius: 9px;
+  border: 1.5px solid #E2E8F0; background: #F8FAFC;
+  cursor: pointer; transition: all .14s ease; text-align: left; width: 100%;
+}
+.rc-subopt:hover { border-color: #2563EB; background: #FFFFFF; }
+.rc-subopt.is-on { border-color: #1D4ED8; background: #EFF6FF; }
+.rc-subopt-l { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.rc-subopt-chk {
+  flex: none; width: 16px; height: 16px; border-radius: 4px;
+  border: 1.8px solid #94A3B8; background: #FFFFFF;
+  display: inline-grid; place-items: center; font-size: 11px; font-weight: 900; color: #FFFFFF;
+}
+.rc-subopt.is-on .rc-subopt-chk { background: #1D4ED8; border-color: #1D4ED8; }
+.rc-subopt-name { font-size: 12.5px; font-weight: 800; color: #0F172A; }
+.rc-subopt-meta { font-size: 11px; color: #64748B; }
+.rc-subopt-r { text-align: right; flex: none; font-size: 12.5px; font-weight: 800; color: #1D4ED8; }
+.rc-subopt-r small { display: block; font-size: 10.5px; font-weight: 600; color: #64748B; }
+
 </style>
 <style id="marketing-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -4991,35 +5018,71 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
         g.items.forEach(function (idx) {
           var r = ROWS[idx];
           var it = { rowIdx: idx, name: r[0], sggIdx: r[1], dong: r[2], hh: r[3], custom: false, flags: r[6] };
-          var on = !!inBasket[idx];
-          var opts = (evOpts(it) || []).filter(function (o) { return !o.x; });
+          var basketIt = null;
+          state.basket.forEach(function (b) { if (b.rowIdx === idx) basketIt = b; });
+          var on = !!basketIt;
+          var allOpts = evOpts(it) || [];
+          var usable = [];
+          allOpts.forEach(function (o, optIdx) { if (!o.x) usable.push({ o: o, idx: optIdx }); });
           var mon = 0, unitP = 0, perTxt = '월';
           var badges = [];
-          opts.forEach(function (o) {
+          usable.forEach(function (u) {
+            var o = u.o;
             mon += (+o.c || 0);
             var mt = EVP[o.p] || {};
             if (mt.n && badges.indexOf(mt.n) === -1) badges.push(mt.n);
             if (!unitP && o.u) unitP = evUnitIncl(o);
             if (o.p === 'ev') perTxt = '4주';
           });
-          var totalMonPrice = opts.reduce(function (acc, o) { return acc + evMonthlyIncl(o); }, 0);
+          var totalMonPrice = usable.reduce(function (acc, u) { return acc + evMonthlyIncl(u.o); }, 0);
           var distBadge = (state.near && state.nearDists && state.nearDists[idx] != null)
             ? '<span class="rc-badge rc-badge--dist">📍 ' + simFmtDist(state.nearDists[idx]) + '</span>' : '';
-          outHtml.push('<li class="result-item is-checkrow' + (on ? ' is-in' : '') + '" data-row="' + idx + '" tabindex="0" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
-            '<div class="rc-left">' +
-              '<span class="rc-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
-              '<div class="rc-info">' +
-                '<div class="rc-name">' + esc(r[0]) + '</div>' +
-                '<div class="rc-sub">모니터 ' + fmt(mon || evMonitorsFor(it)) + '대 · ' + fmt(r[3]) + '세대</div>' +
-                '<div class="rc-badges">' + distBadge + badges.map(function (bn) { return '<span class="rc-badge">' + esc(bn) + '</span>'; }).join('') + '</div>' +
+          if (usable.length >= 2) {
+            var subHtml = usable.map(function (u) {
+              var o = u.o, mt = EVP[o.p] || {};
+              var optOn = !!(basketIt && isEvOptSelected(basketIt, u.idx, o));
+              var mPrice = o.m ? fmt(evMonthlyIncl(o)) + '원' : '상담 확인';
+              var uPrice = o.u ? '대당 ' + fmt(evUnitIncl(o)) + '원' : '';
+              return '<button type="button" class="rc-subopt' + (optOn ? ' is-on' : '') + '" data-row-opt="' + idx + ':' + u.idx + '" aria-pressed="' + (optOn ? 'true' : 'false') + '">' +
+                '<span class="rc-subopt-l">' +
+                  '<span class="rc-subopt-chk" aria-hidden="true">' + (optOn ? '✓' : '') + '</span>' +
+                  '<span><div class="rc-subopt-name">' + esc(mt.n || o.p) + (mt.co && mt.co !== mt.n ? ' (' + esc(mt.co) + ')' : '') + '</div>' +
+                  '<div class="rc-subopt-meta">' + esc(evLocLabel(o)) + ' · 모니터 ' + fmt(o.c) + '대' + (uPrice ? ' · ' + uPrice : '') + '</div></span>' +
+                '</span>' +
+                '<span class="rc-subopt-r">' + mPrice + '<small>' + evPer(o) + ' · VAT 포함</small></span>' +
+              '</button>';
+            }).join('');
+            outHtml.push('<li class="result-item is-checkrow has-multi' + (on ? ' is-in' : '') + '" data-row="' + idx + '">' +
+              '<div class="rc-top-row" tabindex="0" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
+                '<div class="rc-left">' +
+                  '<span class="rc-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+                  '<div class="rc-info">' +
+                    '<div class="rc-name">' + esc(r[0]) + ' <span class="rc-badge">' + usable.length + '개 매체 선택 가능</span></div>' +
+                    '<div class="rc-sub">전체 모니터 ' + fmt(mon) + '대 · ' + fmt(r[3]) + '세대</div>' +
+                    (distBadge ? '<div class="rc-badges">' + distBadge + '</div>' : '') +
+                  '</div>' +
+                '</div>' +
+                '<div class="rc-right"><div class="rc-dong">' + esc(r[2] || sgName(r[1])) + '</div></div>' +
               '</div>' +
-            '</div>' +
-            '<div class="rc-right">' +
-              '<div class="rc-dong">' + esc(r[2] || sgName(r[1])) + '</div>' +
-              (unitP ? '<div class="rc-unit">대당 ' + fmt(unitP) + '원</div>' : '') +
-              '<div class="rc-price">' + (totalMonPrice > 0 ? fmt(totalMonPrice) + '원<small>' + perTxt + ' · VAT 포함</small>' : '상담 확인') + '</div>' +
-            '</div>' +
-          '</li>');
+              '<div class="rc-subopts">' + subHtml + '</div>' +
+            '</li>');
+          } else {
+            outHtml.push('<li class="result-item is-checkrow' + (on ? ' is-in' : '') + '" data-row="' + idx + '" tabindex="0" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
+              '<div class="rc-left">' +
+                '<span class="rc-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+                '<div class="rc-info">' +
+                  '<div class="rc-name">' + esc(r[0]) + '</div>' +
+                  '<div class="rc-sub">모니터 ' + fmt(mon || evMonitorsFor(it)) + '대 · ' + fmt(r[3]) + '세대</div>' +
+                  '<div class="rc-badges">' + distBadge + badges.map(function (bn) { return '<span class="rc-badge">' + esc(bn) + '</span>'; }).join('') + '</div>' +
+                '</div>' +
+              '</div>' +
+              '<div class="rc-right">' +
+                '<div class="rc-dong">' + esc(r[2] || sgName(r[1])) + '</div>' +
+                (unitP ? '<div class="rc-unit">대당 ' + fmt(unitP) + '원</div>' : '') +
+                '<div class="rc-price">' + (totalMonPrice > 0 ? fmt(totalMonPrice) + '원<small>' + perTxt + ' · VAT 포함</small>' : '상담 확인') + '</div>' +
+              '</div>' +
+            '</li>');
+          }
         });
       });
       list.innerHTML = outHtml.join('');
@@ -5834,6 +5897,36 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     }
     // 검색 결과 담기 / 동 전체 담기
     $('#result-list').addEventListener('click', function (e) {
+      var subBtn = e.target.closest('[data-row-opt]');
+      if (subBtn) {
+        e.stopPropagation();
+        var parts = subBtn.getAttribute('data-row-opt').split(':');
+        var rIdx = +parts[0], optIdx = +parts[1];
+        var found = -1;
+        for (var i = 0; i < state.basket.length; i++) { if (state.basket[i].rowIdx === rIdx) { found = i; break; } }
+        var allOpts = evRaw({ rowIdx: rIdx, custom: false, flags: ROWS[rIdx][6] }) || [];
+        if (found < 0) {
+          if (state.basket.length >= 30) { toast('단지는 최대 30곳까지 담을 수 있습니다'); return; }
+          var item = makeItem(rIdx);
+          state.basket.push(item);
+          var mp = {};
+          allOpts.forEach(function (o, oi) { if (!o.x) mp[oi] = (oi === optIdx); });
+          state.evPick[item.id] = mp;
+        } else {
+          var bItem = state.basket[found];
+          var mp2 = state.evPick[bItem.id] || {};
+          var cur = mp2[optIdx] !== false;
+          mp2[optIdx] = !cur;
+          state.evPick[bItem.id] = mp2;
+          var anyOn = allOpts.some(function (o, oi) { return !o.x && mp2[oi] !== false; });
+          if (!anyOn) {
+            delete state.evPick[bItem.id];
+            state.basket.splice(found, 1);
+          }
+        }
+        onBasketChanged();
+        return;
+      }
       var dongBtn = e.target.closest('[data-dong-idxs]');
       if (dongBtn) {
         var idxs = dongBtn.getAttribute('data-dong-idxs').split(',').map(Number);
