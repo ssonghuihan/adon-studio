@@ -1662,6 +1662,41 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
 .rc-subopt-r { text-align: right; flex: none; font-size: 12.5px; font-weight: 800; color: #1D4ED8; }
 .rc-subopt-r small { display: block; font-size: 10.5px; font-weight: 600; color: #64748B; }
 
+
+/* ═══════════════════════ 장바구니 결제 · 입금 신청 모달 ═══════════════════════ */
+.co-methods { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+.co-method {
+  padding: 10px 12px; border-radius: 10px; border: 2px solid #1D4ED8; background: #EFF6FF;
+  text-align: left; font-size: 12.5px; font-weight: 800; color: #1D4ED8; cursor: pointer;
+}
+.co-method.is-soon {
+  border-color: #E2E8F0; background: #F8FAFC; color: #94A3B8; cursor: not-allowed;
+}
+.co-method small { display: block; font-size: 11px; font-weight: 600; margin-top: 2px; }
+.co-bank-box {
+  padding: 12px 14px; border-radius: 12px;
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%);
+  color: #FFFFFF; margin-bottom: 12px;
+}
+.co-bank-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.co-bank-acc { font-size: 15.5px; font-weight: 800; color: #FACC15; letter-spacing: -.01em; }
+.co-bank-sub { font-size: 12px; color: #DBEAFE; margin-top: 3px; }
+.co-copy-acc {
+  padding: 5px 10px; border-radius: 8px; border: 1px solid rgba(250,204,21,.6);
+  background: rgba(250,204,21,.16); color: #FACC15; font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.co-form { display: flex; flex-direction: column; gap: 9px; }
+.co-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.co-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 700; color: #334155; }
+.co-form input {
+  height: 38px; padding: 0 10px; border-radius: 9px; border: 1.5px solid #CBD5E1; font-size: 13px; color: #0F172A;
+}
+.co-secret-box {
+  padding: 9px 11px; border-radius: 9px; background: #EFF6FF; border: 1px solid #BFDBFE;
+  font-size: 12px; color: #1E3A8A; line-height: 1.5;
+}
+@media (max-width: 520px) { .co-methods, .co-grid { grid-template-columns: 1fr; } }
+
 </style>
 <style id="marketing-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -3095,6 +3130,7 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <ul class="basket-list" id="basket-list"></ul>
             <div class="basket-empty" id="basket-empty">아직 담은 단지가 없습니다. 위에서 검색하고 <b>+ 담기</b>를 눌러 주세요.</div>
             <div class="basket-foot">
+              <button type="button" class="btn btn--primary btn--sm" data-action="checkout">💳 장바구니 결제 · 입금 신청</button>
               <button type="button" class="btn btn--outline btn--sm" id="custom-toggle" aria-expanded="false" aria-controls="custom-form">찾는 단지가 없으신가요? <b>&nbsp;직접 입력 추가</b></button>
               <button type="button" class="link-btn" id="basket-clear">바구니 비우기</button>
             </div>
@@ -5494,8 +5530,8 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   }
   function renderDesigns() {
     $('#design-row').innerHTML = DESIGNS.map(function (d) {
-      return '<button type="button" class="design-btn" data-action="design" data-design="' + d.key + '"><span class="db-badge">' + d.key + '</span>' +
-        '<span><b>' + esc(d.title) + '</b><span>' + esc(d.sub) + '</span></span></button>';
+      return '<button type="button" class="design-btn" data-action="design" data-design="' + d.key + '"><span class="db-badge">▶ ' + d.key + '</span>' +
+        '<span><b>' + esc(d.title) + ' 시청</b><span>' + esc(d.sub) + '</span></span></button>';
     }).join('');
   }
 
@@ -5587,7 +5623,8 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       '</div>' +
       '<div class="qc-foot">' +
       '<div class="qc-actions">' +
-      '<button type="button" class="btn btn--primary btn--block" data-action="kakao">견적 요약 복사 · 카톡 보내기</button>' +
+      '<button type="button" class="btn btn--primary btn--block" data-action="checkout">💳 장바구니 결제 · 입금 신청</button>' +
+      '<button type="button" class="btn btn--outline btn--block" data-action="kakao">견적 요약 복사 · 카톡 보내기</button>' +
       '<div class="qc-actions-row">' +
       '<button type="button" class="btn btn--outline" data-action="print">견적서 인쇄 (PDF)</button>' +
       '<button type="button" class="btn btn--outline" data-action="inquire">채팅 상담 신청</button>' +
@@ -5785,6 +5822,98 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     $('#modal-body').innerHTML = '';
     document.body.style.overflow = '';
   }
+  function openCheckoutModal() {
+    var q = calcQuote();
+    if (!state.basket.length) { toast('먼저 단지를 장바구니에 담아 주세요'); return; }
+    var compVal = ($('#inq-company') && $('#inq-company').value) || '';
+    var contVal = ($('#inq-contact') && $('#inq-contact').value) || '';
+    openModal('장바구니 결제 · 입금 신청',
+      '<div class="co-methods">' +
+        '<button type="button" class="co-method" aria-pressed="true">🏦 무통장 입금 (계좌이체)<small>입금 후 전자세금계산서 발행</small></button>' +
+        '<button type="button" class="co-method is-soon" disabled>💳 신용·체크카드 결제<small>PG 심사 완료 후 오픈 예정</small></button>' +
+      '</div>' +
+      '<div class="co-bank-box">' +
+        '<div class="co-bank-row">' +
+          '<div><div style="font-size:11.5px;color:#DBEAFE">입금 계좌 안내 · 결제 예정 금액 <b>' + fmt(q.total) + '원 (VAT 포함)</b></div>' +
+          '<div class="co-bank-acc">신한은행 110-628-590123 · 예금주: 에이플로우</div></div>' +
+          '<button type="button" class="co-copy-acc" id="co-copy-acc">계좌 복사</button>' +
+        '</div>' +
+        '<div class="co-bank-sub">※ 매체사 재고(T.O) 확인이 필요한 경우 상담 확인 후 입금하셔도 됩니다(선입금 시 불가 단지 차액 환불).</div>' +
+      '</div>' +
+      '<form class="co-form" id="co-form" novalidate>' +
+        '<div class="co-grid">' +
+          '<label>상호 · 사업자명 *필수<input type="text" id="co-company" value="' + esc(compVal) + '" placeholder="예: 미소담 치과" required></label>' +
+          '<label>사업자등록번호 (선택)<input type="text" id="co-bizno" placeholder="000-00-00000"></label>' +
+        '</div>' +
+        '<div class="co-grid">' +
+          '<label>담당자 · 연락처 *필수<input type="text" id="co-contact" value="' + esc(contVal) + '" placeholder="카톡 ID / 휴대폰" required></label>' +
+          '<label>세금계산서·포인트 이메일 *필수<input type="email" id="co-email" placeholder="tax@company.com" required></label>' +
+        '</div>' +
+        '<label>입금자명 (사업자명과 다를 경우)<input type="text" id="co-depositor" placeholder="예: 홍길동"></label>' +
+        '<div class="co-secret-box">🔒 <b>시크릿 혜택</b> — 입금 확인 및 계약 확정 시 입력하신 사업자 계정(이메일)으로 비공개 시크릿 포인트가 적립됩니다.</div>' +
+        '<p class="if-msg" id="co-err" hidden></p>' +
+        '<button type="submit" class="btn btn--primary btn--block" id="co-submit">주문번호 발급 · 입금 신청 완료</button>' +
+      '</form>' +
+      '<div id="co-done" hidden style="display:flex;flex-direction:column;gap:10px">' +
+        '<div style="padding:14px;border-radius:12px;background:#ECFDF5;border:1px solid #A7F3D0;color:#065F46;font-size:13px;line-height:1.6">' +
+          '<b style="font-size:14.5px;display:block;margin-bottom:4px">✅ 주문 신청이 완료되었습니다 (내용 복사됨)</b>' +
+          '<div>주문번호: <b id="co-order-no"></b></div>' +
+          '<div>입금 계좌: <b>신한은행 110-628-590123 (예금주: 에이플로우)</b> · 금액: <b>' + fmt(q.total) + '원</b></div>' +
+          '<div style="margin-top:4px;font-size:12px">카카오톡 채팅창에 복사된 주문 내역을 붙여넣어 주시면 입금·재고 확인 후 바로 송출·적립을 진행합니다.</div>' +
+        '</div>' +
+        '<div class="modal-actions">' +
+          '<a class="btn btn--primary btn--sm" href="' + esc(CFG.KAKAO_CHAT_URL || 'https://pf.kakao.com/_xoHMkX/chat') + '" target="_blank" rel="noopener">카카오톡으로 입금/주문 확인 보내기</a>' +
+          '<a class="btn btn--outline btn--sm" href="points.html" target="_blank" rel="noopener">시크릿 혜택 포털 열기</a>' +
+        '</div>' +
+      '</div>');
+
+    var copyAccBtn = document.getElementById('co-copy-acc');
+    if (copyAccBtn) copyAccBtn.addEventListener('click', function () {
+      copyText('110628590123').then(function () { toast('신한은행 110-628-590123 (에이플로우) 계좌번호를 복사했습니다'); });
+    });
+    var coForm = document.getElementById('co-form');
+    if (coForm) coForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var comp = ($('#co-company').value || '').trim();
+      var biz = ($('#co-bizno').value || '').trim();
+      var cont = ($('#co-contact').value || '').trim();
+      var email = ($('#co-email').value || '').trim();
+      var dep = ($('#co-depositor').value || '').trim();
+      var err = $('#co-err');
+      if (!comp || !cont || !email) {
+        err.textContent = '상호, 연락처, 세금계산서 수신 이메일을 입력해 주세요.';
+        err.hidden = false;
+        return;
+      }
+      err.hidden = true;
+      var orderNo = 'AD-' + dateStr.replace(/-/g, '') + '-' + String(Math.floor(1000 + Math.random() * 9000));
+      var orderText = '[애드 온 스튜디오 · 장바구니 입금/주문 신청]\n' +
+        '주문번호: ' + orderNo + '\n' +
+        '상호: ' + comp + (biz ? ' (사업자번호: ' + biz + ')' : '') + '\n' +
+        '연락처: ' + cont + '\n' +
+        '세금계산서/시크릿포인트 이메일: ' + email + '\n' +
+        (dep ? '입금자명: ' + dep + '\n' : '') +
+        '입금계좌: 신한은행 110-628-590123 (에이플로우)\n' +
+        '결제예정금액(VAT포함): ' + fmt(q.total) + '원\n\n' +
+        buildSummary();
+
+      if (window.AOAuthDB && window.AOAuthDB.submitQuickInquiry) {
+        window.AOAuthDB.submitQuickInquiry({
+          region: '주문/입금신청',
+          industry: comp.slice(0, 60),
+          budget_band: q.total < 1000000 ? 'under_100' : (q.total < 3000000 ? '100_300' : (q.total < 5000000 ? '300_500' : '500_1000')),
+          contact: cont + ' / ' + email,
+          memo: orderText.slice(0, 980)
+        }).catch(function () { /* 클립보드·카톡 폴백 유지 */ });
+      }
+      copyText(orderText);
+      $('#co-order-no').textContent = orderNo;
+      coForm.hidden = true;
+      $('#co-done').hidden = false;
+      toast('주문번호 ' + orderNo + ' 발급 · 주문 내역이 복사되었습니다');
+    });
+  }
+
   function openKakaoFlow() {
     var summary = buildSummary();
     // 팝업 차단을 피하기 위해 클릭 이벤트 안에서 채팅 창을 한 번만 엽니다.
@@ -6102,6 +6231,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
           copyText(buildSummary()).then(function (ok) { toast(ok ? '견적 요약을 클립보드에 복사했습니다' : '복사에 실패했습니다 — 견적서 영역을 길게 눌러 복사해 주세요'); });
           return;
         }
+        if (act === 'checkout') { openCheckoutModal(); return; }
         if (act === 'kakao') { openKakaoFlow(); return; }
         if (act === 'copy-again') { copyText(lastCopied || buildSummary()).then(function (ok) { toast(ok ? '견적 요약을 다시 복사했습니다' : '복사에 실패했습니다'); }); return; }
         if (act === 'goto-inquiry') { closeModal(); applyQuoteToInquiry(); return; }
