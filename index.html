@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>애드 온 스튜디오 — 아파트 3종 매체(엘리베이터TV·전단광고·IPTV) 견적 시뮬레이터 · 15초 AI 광고영상 제작</title>
-<meta name="description" content="전국 18,705개 아파트 단지에서 진행 가능한 3종 매체(엘리베이터TV·전단광고·IPTV) 견적을 직접 계산하고, 15초 AI 광고영상 제작까지 한 곳에서. 상담은 카카오톡·채팅 전용.">
+<title>애드 온 스튜디오 — 아파트 영상광고(엘리베이터TV·IPTV) 견적 시뮬레이터 · 15초 AI 광고영상 제작</title>
+<meta name="description" content="전국 18,705개 아파트 단지에서 진행 가능한 영상 매체(엘리베이터TV·IPTV) 견적을 직접 계산하고, 15초 AI 광고영상 제작까지 한 곳에서. 상담은 카카오톡·채팅 전용.">
 <meta name="theme-color" content="#0F172A">
 <meta property="og:type" content="website">
-<meta property="og:title" content="애드 온 스튜디오 — 아파트 광고 송출 · 15초 AI 광고영상">
-<meta property="og:description" content="전국 18,705개 단지 데이터 기반 3종 매체(엘리베이터TV·전단광고·IPTV) 견적 시뮬레이터. 15초 AI 광고영상은 카페24 공식 결제창에서 바로 주문, 매체 송출·전단광고는 카톡으로 견적 확정.">
+<meta property="og:title" content="애드 온 스튜디오 — 아파트 영상광고 송출 · 15초 AI 광고영상">
+<meta property="og:description" content="전국 18,705개 단지 데이터 기반 아파트 영상 매체(엘리베이터TV·IPTV) 견적 시뮬레이터. 15초 AI 광고영상 제작과 송출 상담을 한 곳에서.">
 <meta property="og:image" content="https://ssonghuihan.github.io/adon-studio/assets/profile-640.png">
 <meta property="og:image:width" content="640">
 <meta property="og:image:height" content="640">
@@ -22,7 +22,7 @@
 <link rel="stylesheet" href="assets/vendor/leaflet/MarkerCluster.css">
 <link rel="stylesheet" href="assets/vendor/leaflet/MarkerCluster.Default.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Organization","name":"애드 온 스튜디오","alternateName":"에이플로우","legalName":"에이플로우","description":"아파트 3종 매체(엘리베이터TV·전단광고·IPTV) 송출 견적과 15초 AI 광고영상 제작을 한 곳에서 제공하는 스튜디오. 상담은 카카오톡·채팅 전용입니다.","email":"aflow.songhui@gmail.com","address":{"@type":"PostalAddress","postalCode":"56001","streetAddress":"전북특별자치도 순창군 복흥면 화양로 285 1층","addressCountry":"KR"}}
+{"@context":"https://schema.org","@type":"Organization","name":"애드 온 스튜디오","alternateName":"에이플로우","legalName":"에이플로우","description":"아파트 영상 매체(엘리베이터TV·IPTV) 송출 견적과 15초 AI 광고영상 제작을 한 곳에서 제공하는 스튜디오. 상담은 카카오톡·채팅 전용입니다.","email":"aflow.songhui@gmail.com","address":{"@type":"PostalAddress","postalCode":"56001","streetAddress":"전북특별자치도 순창군 복흥면 화양로 285 1층","addressCountry":"KR"}}
 </script>
 <style id="sim-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -986,8 +986,8 @@ button,select,input,textarea{ font-family:inherit; }
 .mk-svc-link:hover{ color:var(--accent-dark); }
 @media (max-width:900px){ .mk-svc-grid{ grid-template-columns:1fr; } }
 
-/* ── 매체 6종 ── */
-.mk-media-grid{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:16px; }
+/* ── 영상 매체 2종 ── */
+.mk-media-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:16px; }
 .mk-media-card{
   position:relative; display:flex; flex-direction:column;
   padding:24px 22px 22px;
@@ -1517,7 +1517,7 @@ button,select,input,textarea{ font-family:inherit; }
       <div class="mk-svc-grid">
         <article class="mk-svc-card">
           <div class="mk-svc-top"><span class="mk-svc-num">01</span><span class="mk-svc-tag">Media Simulator</span></div>
-          <h3>아파트 3종 매체<br>송출 견적 시뮬레이터</h3>
+          <h3>아파트 영상 매체<br>송출 견적 시뮬레이터</h3>
           <p>전국 18,705개 단지 중 원하는 아파트를 검색해 담으면, 그 단지에서 진행 가능한 매체만 활성화됩니다. 기간·수량·제작 옵션까지 골라 예상 월 노출과 1,000회당 비용(CPM), 견적서를 바로 확인하세요.</p>
           <a class="mk-svc-link" href="#simulator">견적 계산하기 <span class="arr">→</span></a>
         </article>
@@ -1924,7 +1924,7 @@ button,select,input,textarea{ font-family:inherit; }
       <div class="mk-sec-head">
         <div class="eyebrow">Simulator · 견적 시뮬레이터</div>
         <h2 class="mk-sec-title">아파트를 고르면, <span class="accent">진행 가능한 광고</span>가 바로 열립니다</h2>
-        <p class="mk-sec-lead">전국 18,705개 단지에서 엘리베이터TV(매체사·설치 위치·모니터 대수·단가)와 전단광고(우편함·게시판) 기준 단가를 단지별로 안내합니다. 단지명을 검색해 담고, 그 단지에서 진행 가능한 3종 매체(엘리베이터TV·전단광고·IPTV)와 기간·영상 제작 옵션을 골라 참고 견적을 확인하세요. <b>모든 견적 금액은 VAT 포함 금액으로 표시합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료!</b></p>
+        <p class="mk-sec-lead">전국 18,705개 단지에서 엘리베이터TV(매체사·설치 위치·모니터 대수·단가)와 IPTV 기준 단가를 단지별로 안내합니다. 단지명을 검색해 담고, 그 단지에서 진행 가능한 영상 매체(엘리베이터TV·IPTV)와 기간·영상 제작 옵션을 골라 참고 견적을 확인하세요. <b>모든 견적 금액은 진행·운영비 포함 · VAT 포함 금액으로 표시합니다. 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료!</b></p>
       </div>
       <div class="mk-sim-notice" role="note">
         <div class="mk-sim-notice-main">
@@ -2014,7 +2014,7 @@ button,select,input,textarea{ font-family:inherit; }
                   <input type="number" id="cf-elev" min="0" step="1" inputmode="numeric" placeholder="비우면 세대수 ÷ 40 자동 추정">
                 </label>
               </div>
-              <p class="mini-note">직접 입력한 단지는 설치 정보가 확인되지 않아 3종 매체 모두 <b>확인 필요(상담 시 확정)</b> 배지로 열립니다. 견적 참고용으로만 활용해 주세요.</p>
+              <p class="mini-note">직접 입력한 단지는 설치 정보가 확인되지 않아 영상 매체 모두 <b>확인 필요(상담 시 확정)</b> 배지로 열립니다. 견적 참고용으로만 활용해 주세요.</p>
               <div class="cf-actions">
                 <button type="submit" class="btn btn--primary btn--sm">바구니에 추가</button>
                 <button type="button" class="btn btn--outline btn--sm" id="custom-cancel">취소</button>
@@ -2397,7 +2397,7 @@ button,select,input,textarea{ font-family:inherit; }
           <ul>
             <li><a href="#media">매체 안내</a></li>
             <li><a href="#designs">영상 시안 A·B·C·D</a></li>
-            <li><a href="#flyer-designs">전단 시안 4종</a></li>
+            <li hidden><a href="#flyer-designs">전단 시안 4종</a></li>
             <li><a href="#simulator">견적 시뮬레이터</a></li>
             <li><a href="#products">제작 상품</a></li>
             <li><a href="#faq">FAQ</a></li>
@@ -3521,13 +3521,13 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
         vbase = (cost - disc) + fee;
         sub = cost - disc + fee;
         costIncl = inclVat(cost - disc);
-        discIncl = inclVat(cost) - costIncl;
         feeIncl = inclVat(fee);
         costSupplyRow = cost - disc;
         costVatRow = costIncl - costSupplyRow;
         supplyRow = (cost - disc) + fee;
         vatRow = (costIncl + feeIncl) - supplyRow;
         subIncl = costIncl + feeIncl;
+        discIncl = Math.max(0, (inclVat(cost) + inclVat(Math.round(cost * MARKUP))) - subIncl);
       }
       rows.push({ key: key, c: c, cost: cost, disc: disc, fee: fee, sub: sub,
                   costIncl: costIncl, discIncl: discIncl, feeIncl: feeIncl,
@@ -4098,7 +4098,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var box = $('#flyer-detail');
     var st = state.flyer;
     var el = eligible('flyer');
-    if (!state.selected.flyer || el.complexes === 0) { box.hidden = true; box.innerHTML = ''; return; }
+    if ((MEDIA.flyer && MEDIA.flyer.hidden) || !state.selected.flyer || el.complexes === 0) { box.hidden = true; box.innerHTML = ''; return; }
     box.hidden = false;
     /* 현재 방식이 이 바구니에서 불가(예: 게시판 불가 단지·직투형)하면 가능한 방식으로 보정 */
     if (flyerMethodAgg(st.method).okCount === 0) {
@@ -4648,7 +4648,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       state.basket.push({ id: 'c' + Date.now() + Math.floor(Math.random() * 999), rowIdx: null, custom: true, name: name, regionText: region || '직접 입력', sggIdx: null, dong: region || '', hh: hh, elev: Math.max(0, elev), year: 0, flags: 0, qty: 1 });
       cf.reset(); cf.hidden = true; ct.setAttribute('aria-expanded', 'false');
       onBasketChanged();
-      toast('직접 입력 단지를 바구니에 추가했습니다 · 3종 매체 모두 확인 필요로 열립니다');
+      toast('직접 입력 단지를 바구니에 추가했습니다 · 영상 매체 모두 확인 필요로 열립니다');
     });
 
     // 매체 카드

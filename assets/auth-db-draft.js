@@ -470,6 +470,7 @@
     'height:44px;padding:0 18px;border:0;border-radius:999px;background:var(--navy,#0F172A);color:#fff;',
     'font:600 13.5px/1 inherit;cursor:pointer;box-shadow:0 16px 40px -14px rgba(15,23,42,.45)}',
     '.aoq-fab:hover{background:#1E293B}',
+    '@media (max-width:960px){.aoq-fab{left:12px;bottom:86px;height:38px;padding:0 14px;font-size:12.5px}}',
     '.aoq-backdrop{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.5);display:flex;align-items:center;justify-content:center;padding:16px}',
     '.aoq-backdrop[hidden]{display:none}',
     '.aoq-modal{width:100%;max-width:460px;max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;',
