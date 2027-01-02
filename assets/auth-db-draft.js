@@ -662,6 +662,7 @@
         '<button type="button" class="aoq-btn aoq-btn--primary aoq-btn--block" data-aoq="detail-submit" style="margin-top:8px">상세 문의 접수</button>' +
       '</div>' +
       '<button type="button" class="aoq-btn aoq-btn--outline aoq-btn--block" data-aoq="my-list">내 문의·견적 내역 보기</button>' +
+      '<a class="aoq-btn aoq-btn--outline aoq-btn--block" href="points.html" style="text-decoration:none;box-sizing:border-box">내 포인트 지갑 · 사용/교환 →</a>' +
       '<p class="aoq-msg" id="aoq-auth-msg" role="alert" hidden></p>' +
       '<div class="aoq-list" id="aoq-my-list"></div>';
     bindAuthButtons(area);

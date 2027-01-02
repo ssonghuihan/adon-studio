@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>포인트 지갑 · 리워드 교환 — 애드 온 스튜디오</title>
+<meta name="description" content="애드 온 스튜디오 100% 무상 적립 포인트 지갑 · 광고비 차감 계산 · 사업자 리워드 교환">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<style>
+:root{
+  --navy:#0F172A; --ink:#0F172A; --ink-2:#334155; --muted:#64748B; --faint:#94A3B8;
+  --line:#E2E8F0; --bg:#FFFFFF; --bg-soft:#F8FAFC;
+  --accent:#2563EB; --accent-dark:#1D4ED8; --accent-soft:#EFF6FF; --accent-border:#BFDBFE;
+  --green:#166534; --green-bg:#DCFCE7; --amber:#B45309; --amber-bg:#FEF3C7; --red:#B91C1C; --red-bg:#FEE2E2;
+  --font:'Pretendard Variable','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR',sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;font-family:var(--font);color:var(--ink);background:var(--bg-soft);line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+.hdr{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:15.5px;letter-spacing:-.02em}
+.brand-badge{width:30px;height:30px;border-radius:9px;background:var(--navy);color:#fff;display:grid;place-items:center;font-size:12px;font-weight:800}
+.nav{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:38px;padding:0 14px;border-radius:10px;border:1px solid transparent;font-size:13px;font-weight:700;cursor:pointer;transition:.15s}
+.btn--primary{background:var(--navy);color:#fff}
+.btn--primary:hover{background:#1E293B}
+.btn--accent{background:var(--accent);color:#fff}
+.btn--accent:hover{background:var(--accent-dark)}
+.btn--outline{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn--outline:hover{border-color:#CBD5E1;background:var(--bg-soft)}
+.btn--google{background:#fff;color:#1F1F1F;border-color:#DADCE0}
+.btn--kakao{background:#FEE500;color:#191600}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+.hero{padding:28px 0 18px}
+.eyebrow{display:inline-block;padding:3px 10px;border-radius:999px;background:var(--accent-soft);color:var(--accent-dark);font-size:11.5px;font-weight:700;margin-bottom:8px}
+h1{margin:0 0 6px;font-size:26px;font-weight:800;letter-spacing:-.025em}
+.lead{margin:0;color:var(--muted);font-size:14px}
+
+.banner{margin:14px 0;padding:12px 15px;border-radius:12px;border:1px solid var(--line);background:#fff;font-size:13px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.banner--warn{background:var(--amber-bg);border-color:#FDE68A;color:#92400E}
+.banner--info{background:var(--accent-soft);border-color:var(--accent-border);color:#1E3A8A}
+.banner--err{background:var(--red-bg);border-color:#FECACA;color:var(--red)}
+
+.tabs{display:flex;gap:8px;margin:16px 0 18px;flex-wrap:wrap}
+.tab{height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-2);font-size:13.5px;font-weight:700;cursor:pointer}
+.tab.is-on{background:var(--navy);color:#fff;border-color:var(--navy)}
+
+.grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}
+.grid-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
+@media(max-width:820px){.grid-3,.grid-2{grid-template-columns:1fr}}
+
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+.card h2{margin:0 0 4px;font-size:16.5px;font-weight:800;letter-spacing:-.02em}
+.card-sub{margin:0 0 14px;font-size:12.5px;color:var(--muted)}
+.kpi-label{font-size:12px;font-weight:700;color:var(--muted)}
+.kpi-val{margin-top:6px;font-size:26px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.kpi-sub{margin-top:4px;font-size:11.5px;color:var(--faint)}
+
+.form{display:grid;gap:12px}
+.row-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:640px){.row-2{grid-template-columns:1fr}}
+.field{display:grid;gap:5px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.field input,.field select{width:100%;height:40px;padding:0 11px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font-weight:500}
+.field input:focus,.field select:focus{outline:none;border-color:var(--accent)}
+
+.badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:700}
+.badge--ok{background:var(--green-bg);color:var(--green)}
+.badge--warn{background:var(--amber-bg);color:var(--amber)}
+.badge--mute{background:#F1F5F9;color:var(--ink-2)}
+
+.calc-box{background:var(--bg-soft);border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;gap:8px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+.calc-row.grand{padding-top:8px;border-top:1px solid var(--line);font-size:15.5px;font-weight:800}
+.notice-tax{padding:10px 12px;border-radius:10px;background:#FFFBEB;border:1px solid #FDE68A;color:#92400E;font-size:12px;font-weight:600}
+
+.cat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media(max-width:900px){.cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.cat-grid{grid-template-columns:1fr}}
+.cat-card{border:1px solid var(--line);border-radius:14px;padding:16px;background:#fff;display:flex;flex-direction:column;gap:8px;cursor:pointer;transition:.15s}
+.cat-card:hover{border-color:#CBD5E1}
+.cat-card.is-sel{border-color:var(--accent);box-shadow:0 0 0 2px rgba(37,99,235,.15)}
+.cat-brand{font-size:11px;font-weight:700;color:var(--muted)}
+.cat-name{font-size:14.5px;font-weight:800;color:var(--ink)}
+.cat-pts{margin-top:auto;font-size:17px;font-weight:800;color:var(--accent-dark)}
+.cat-terms{font-size:11px;color:var(--faint)}
+
+.agree{display:flex;gap:8px;align-items:flex-start;font-size:12px;color:var(--ink-2);line-height:1.5;background:var(--bg-soft);padding:11px 12px;border-radius:10px;border:1px solid var(--line)}
+.agree input{margin-top:2px;accent-color:var(--accent)}
+
+.tbl-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th,td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg-soft)}
+.num{text-align:right;font-variant-numeric:tabular-nums}
+.msg{font-size:12.5px;font-weight:700;margin:6px 0 0}
+.msg--err{color:var(--red)}
+.msg--ok{color:var(--green)}
+.foot{margin:36px 0 28px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+</style>
+</head>
+<body>
+<header class="hdr">
+  <div class="wrap hdr-in">
+    <a class="brand" href="index.html">
+      <span class="brand-badge">AD</span>
+      <span>애드 온 스튜디오 · 포인트 지갑</span>
+    </a>
+    <nav class="nav">
+      <a class="btn btn--outline" href="index.html#simulator">견적 시뮬레이터</a>
+      <a class="btn btn--outline" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡 상담</a>
+      <span id="hdr-auth"></span>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">100% 무상 적립 전용 · 2트랙 포인트 리워드</span>
+    <h1>내 포인트 지갑 &amp; 사용 · 교환</h1>
+    <p class="lead">광고 집행 시 <b>부가세 제외 금액의 10%</b>가 무상 포인트로 적립됩니다. 다음 광고 결제 시 <b>1P = 1원</b>으로 차감하거나 사업자 리워드로 교환할 수 있습니다.</p>
+  </section>
+
+  <div id="status-banner"></div>
+
+  <!-- 비로그인 안내 -->
+  <section class="card" id="login-card" hidden>
+    <h2>로그인 후 내 사업자 포인트 지갑을 확인하세요</h2>
+    <p class="card-sub">전화 상담 없이 카톡·채팅으로 안내되며, 적립·교환은 사업자 공식 대표번호·이메일로만 귀속됩니다.</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap">
+      <button type="button" class="btn btn--google" id="btn-google">구글로 계속하기</button>
+      <button type="button" class="btn btn--kakao" id="btn-kakao">카카오로 계속하기</button>
+      <button type="button" class="btn btn--outline" id="btn-preview">미리보기 모드로 화면 둘러보기</button>
+    </div>
+    <p class="msg msg--err" id="login-msg" hidden></p>
+  </section>
+
+  <!-- 메인 지갑 영역 -->
+  <div id="app-area" hidden>
+    <div class="grid-3">
+      <div class="card">
+        <div class="kpi-label">사용 가능 포인트</div>
+        <div class="kpi-val" id="k-avail">0 P</div>
+        <div class="kpi-sub">100% 무상 적립 · 유료 충전/출금/양도 불가</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">적립 예정 포인트</div>
+        <div class="kpi-val" id="k-pend">0 P</div>
+        <div class="kpi-sub">집행 확정 · 정산 완료 시 사용 가능 전환</div>
+      </div>
+      <div class="card">
+        <div class="kpi-label">교환 예약 포인트</div>
+        <div class="kpi-val" id="k-resv">0 P</div>
+        <div class="kpi-sub">리워드 발송 대기 중인 포인트</div>
+      </div>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab is-on" data-tab="wallet">사업자 정보 · 원장 내역</button>
+      <button type="button" class="tab" data-tab="track-a">트랙 A · 광고 결제 차감 (1P=1원)</button>
+      <button type="button" class="tab" data-tab="track-b">트랙 B · 리워드 교환 신청</button>
+    </div>
+
+    <!-- 탭 1: 사업자 정보 & 원장 -->
+    <section id="panel-wallet">
+      <div class="grid-2">
+        <div class="card">
+          <h2>사업자 공식 귀속 정보 <span class="badge badge--mute" id="bp-badge">미등록</span></h2>
+          <p class="card-sub">법인·사업자 공식 대표 번호·이메일로만 적립·발송됩니다. (담당자 개인 편취 방지)</p>
+          <div class="banner banner--warn" id="phone-warn" hidden>
+            <span><b>개인 휴대폰(010) 입력 감지</b> — 법인·사업자 공식 대표 번호·이메일로만 적립·발송되며, 개인 번호 입력 시 관리자 수동 검수 대상이 됩니다.</span>
+          </div>
+          <form class="form" id="bp-form">
+            <div class="row-2">
+              <label class="field">사업자명 / 상호<input type="text" id="bp-name" maxlength="120" placeholder="예: 주식회사 애드온" required></label>
+              <label class="field">사업자등록번호 (숫자 10자리)<input type="text" id="bp-reg" maxlength="12" placeholder="1234567890" required></label>
+            </div>
+            <div class="row-2">
+              <label class="field">공식 대표번호<input type="text" id="bp-phone" maxlength="20" placeholder="예: 02-1234-5678 / 1551-0541" required></label>
+              <label class="field">공식 대표이메일<input type="email" id="bp-email" maxlength="120" placeholder="official@company.co.kr" required></label>
+            </div>
+            <label class="field">과세유형
+              <select id="bp-tax">
+                <option value="general">일반과세자 / 법인</option>
+                <option value="simplified">간이과세자</option>
+                <option value="exempt">면세사업자</option>
+                <option value="unknown">확인 중</option>
+              </select>
+            </label>
+            <button type="submit" class="btn btn--primary" id="bp-save">사업자 정보 저장</button>
+            <p class="msg" id="bp-msg" hidden></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>포인트 적립 · 사용 원칙</h2>
+          <p class="card-sub">관계 법령 및 약관에 따라 투명하게 운영됩니다.</p>
+          <ul style="margin:0;padding-left:18px;font-size:13px;color:var(--ink-2);display:grid;gap:8px">
+            <li><b>100% 무상 적립 전용</b>: 광고 집행 금액(부가세 제외 공급가액)의 10%가 무상으로 적립되며, 유료 충전·현금 출금·타인 양도는 지원하지 않습니다.</li>
+            <li><b>유효기간</b>: 적립일로부터 12개월(365일)이며, 기간 만료 시 자동 소멸됩니다.</li>
+            <li><b>트랙 A (광고 결제 차감)</b>: 다음 광고 결제 시 <b>1P = 1원</b>으로 차감하며, <b>실결제 차액분만</b> 세금계산서·현금영수증이 발행됩니다.</li>
+            <li><b>트랙 B (리워드 교환)</b>: 사업자 공식 수신처로만 발송되며, 발송된 쿠폰은 <b>유효기간 30일 고정 · 연장/환불/취소 불가</b>입니다.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>포인트 원장 내역</h2>
+        <p class="card-sub">적립·사용·교환 예약 내역이 실시간으로 기록됩니다.</p>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>일시</th><th>구분</th><th>출처</th><th class="num">변동(P)</th><th class="num">잔액(P)</th><th>만료일</th><th>비고</th></tr></thead>
+            <tbody id="ledger-body"><tr><td colspan="7" style="color:var(--muted)">내역이 없습니다.</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 2: 트랙 A -->
+    <section id="panel-track-a" hidden>
+      <div class="grid-2">
+        <div class="card">
+          <h2>다음 광고 결제 포인트 차감 계산기 (1P = 1원)</h2>
+          <p class="card-sub">보유 중인 무상 포인트를 광고 계약 금액에서 차감해 실결제 차액을 계산합니다.</p>
+          <div class="form">
+            <label class="field">진행 중인 광고 주문 선택
+              <select id="ta-order">
+                <option value="">직접 금액 시뮬레이션</option>
+              </select>
+            </label>
+            <div class="row-2">
+              <label class="field">광고 계약 금액 (VAT 포함 · 원)<input type="number" id="ta-amount" min="0" step="1000" value="1430000"></label>
+              <label class="field">사용할 포인트 (P)<input type="number" id="ta-use" min="0" step="100" value="0"></label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn--outline" id="ta-max">보유 포인트 전액 적용</button>
+              <button type="button" class="btn btn--accent" id="ta-apply" disabled>선택 주문에 포인트 차감 확정</button>
+            </div>
+            <p class="msg" id="ta-msg" hidden></p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>실결제 차액 &amp; 증빙 안내</h2>
+          <p class="card-sub">자기적립마일리지 에누리 기준에 따라 실결제 차액분만 증빙이 발행됩니다.</p>
+          <div class="calc-box">
+            <div class="calc-row"><span>총 광고 계약 금액 (VAT 포함)</span><b id="ta-out-gross">1,430,000원</b></div>
+            <div class="calc-row"><span>무상 포인트 차감 (1P = 1원)</span><b id="ta-out-pts" style="color:var(--accent-dark)">−0 P</b></div>
+            <div class="calc-row grand"><span>실결제 차액 (VAT 포함)</span><b id="ta-out-pay">1,430,000원</b></div>
+            <div class="calc-row"><span>실결제 공급가액 (부가세 제외)</span><span id="ta-out-sup">1,300,000원</span></div>
+            <div class="calc-row"><span>실결제 기준 적립 예정 (10%)</span><b style="color:var(--green)" id="ta-out-earn">+130,000 P</b></div>
+          </div>
+          <div class="notice-tax" style="margin-top:12px">
+            포인트 사용분 증빙 제외, 실결제 차액분만 세금계산서·현금영수증 발행
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 탭 3: 트랙 B -->
+    <section id="panel-track-b" hidden>
+      <div class="card" style="margin-bottom:16px">
+        <h2>무상 포인트 리워드 교환</h2>
+        <p class="card-sub">현금 판매가가 아닌 자체 책정 무상 포인트 교환 단가(P)입니다. 사업자 공식 수신처로만 발송됩니다.</p>
+        <div class="cat-grid" id="cat-grid"></div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>교환 신청</h2>
+          <form class="form" id="tb-form">
+            <div class="row-2">
+              <label class="field">선택 상품<input type="text" id="tb-item" readonly placeholder="위 카탈로그에서 상품을 선택해 주세요"></label>
+              <label class="field">수량 (1~20)<input type="number" id="tb-qty" min="1" max="20" value="1"></label>
+            </div>
+            <label class="field">공식 수신처 선택 (사업자 등록 정보 연동)
+              <select id="tb-recv" required>
+                <option value="official_phone">사업자 공식 대표번호</option>
+                <option value="official_email">사업자 공식 대표이메일</option>
+              </select>
+            </label>
+            <div class="calc-box">
+              <div class="calc-row"><span>필요 포인트</span><b id="tb-need">0 P</b></div>
+              <div class="calc-row"><span>교환 후 잔여 포인트</span><b id="tb-after">0 P</b></div>
+            </div>
+            <label class="agree">
+              <input type="checkbox" id="tb-agree">
+              <span><b>유효기간 30일 · 연장/환불 불가 · 현금 환급/양도 불가 · 사업자 공식 수신처 발송 · 포인트 교환분 증빙 발행 불가</b>에 동의합니다.</span>
+            </label>
+            <button type="submit" class="btn btn--primary" id="tb-submit" disabled>교환 신청하기</button>
+            <p class="msg" id="tb-msg" hidden></p>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>내 리워드 교환 내역</h2>
+          <p class="card-sub">발송 완료 후에는 약관상 취소·환불이 불가합니다.</p>
+          <div class="tbl-wrap">
+            <table>
+              <thead><tr><th>신청번호</th><th>상품</th><th>수량</th><th class="num">포인트</th><th>상태</th><th>만료일</th></tr></thead>
+              <tbody id="red-body"><tr><td colspan="6" style="color:var(--muted)">교환 내역이 없습니다.</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="foot">
+    <span>애드 온 스튜디오 · 에이플로우 (사업자등록번호 708-16-02554 · 대표번호 1551-0541 · 전화 상담 미운영 / 카톡·채팅 전용)</span>
+    <span><a href="index.html">메인으로 돌아가기</a></span>
+  </footer>
+</main>
+
+<script>
+window.__SUPABASE_CONFIG__ = window.__SUPABASE_CONFIG__ || {
+  url: "https://oekjoriurejdxmlhxocg.supabase.co",
+  anonKey: "sb_publishable_lvkGZKNts7i6fNbvKMJBZw_EGMqAdOE",
+  enabled: true,
+  rewardsEnabled: true,
+  siteUrl: ""
+};
+</script>
+<script src="assets/vendor/supabase/supabase.min.js"></script>
+<script>
+(function () {
+  'use strict';
+  var CFG = window.__SUPABASE_CONFIG__ || {};
+  var TERMS_VERSION = '2027-01-v1';
+  var DEMO_CATALOG = [
+    { id: 1, sku: 'GIFT-AMERICANO', brand_name: '모바일 교환권', item_name: '아메리카노 (1잔)', point_price: 5000, validity_days: 30, terms_notice: '유효기간 30일 고정 · 연장/환불 불가' },
+    { id: 2, sku: 'GIFT-CHICKEN', brand_name: '모바일 교환권', item_name: '치킨 + 콜라 세트', point_price: 25000, validity_days: 30, terms_notice: '유효기간 30일 고정 · 연장/환불 불가' },
+    { id: 3, sku: 'GIFT-DEPT-50K', brand_name: '모바일 교환권', item_name: '모바일 상품권 5만', point_price: 55000, validity_days: 30, terms_notice: '유효기간 30일 고정 · 연장/환불 불가' }
+  ];
+
+  var client = null;
+  var session = null;
+  var previewMode = false;
+  var state = {
+    bp: null,
+    wallet: { available_balance: 0, pending_earn: 0, reserved_for_redemption: 0 },
+    ledger: [],
+    orders: [],
+    catalog: [],
+    redemptions: [],
+    selectedCatalogId: null
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function fmt(n) { return Math.round(+n || 0).toLocaleString('ko-KR'); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function uid() { return (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : ('id-' + Date.now() + '-' + Math.random().toString(36).slice(2)); }
+  function showMsg(el, txt, ok) { if (!el) return; el.textContent = txt || ''; el.hidden = !txt; el.className = 'msg ' + (ok ? 'msg--ok' : 'msg--err'); }
+  function showBanner(txt, cls) {
+    var b = $('status-banner');
+    if (!txt) { b.innerHTML = ''; return; }
+    b.innerHTML = '<div class="banner ' + (cls || 'banner--info') + '"><span>' + esc(txt) + '</span></div>';
+  }
+
+  if (CFG.rewardsEnabled === false) {
+    showBanner('포인트·리워드 시스템이 일시 점검 중입니다. 잠시 후 다시 이용해 주세요.', 'banner--warn');
+    return;
+  }
+
+  if (CFG.enabled && CFG.url && CFG.anonKey && window.supabase && window.supabase.createClient) {
+    client = window.supabase.createClient(CFG.url, CFG.anonKey, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce', storageKey: 'ao-auth' }
+    });
+  }
+
+  function siteReturnUrl() {
+    var u = window.location.href.split('#')[0];
+    return u;
+  }
+
+  function renderHeader() {
+    var h = $('hdr-auth');
+    if (session && session.user) {
+      h.innerHTML = '<span style="font-size:12.5px;color:var(--muted);margin-right:4px">' + esc(session.user.email || '로그인됨') + '</span>' +
+        '<button type="button" class="btn btn--outline" id="btn-logout">로그아웃</button>';
+      $('btn-logout').onclick = function () {
+        if (client) client.auth.signOut().then(function () { session = null; previewMode = false; bootView(); });
+      };
+    } else if (previewMode) {
+      h.innerHTML = '<button type="button" class="btn btn--primary" id="btn-exit-preview">로그인 화면으로</button>';
+      $('btn-exit-preview').onclick = function () { previewMode = false; bootView(); };
+    } else {
+      h.innerHTML = '';
+    }
+  }
+
+  function checkPhoneWarn(val) {
+    var digits = String(val || '').replace(/[^0-9]/g, '');
+    $('phone-warn').hidden = !/^010/.test(digits);
+  }
+
+  function renderAll() {
+    var w = state.wallet || { available_balance: 0, pending_earn: 0, reserved_for_redemption: 0 };
+    $('k-avail').textContent = fmt(w.available_balance) + ' P';
+    $('k-pend').textContent = fmt(w.pending_earn) + ' P';
+    $('k-resv').textContent = fmt(w.reserved_for_redemption) + ' P';
+
+    // business profile
+    var bp = state.bp;
+    var badge = $('bp-badge');
+    if (bp) {
+      $('bp-name').value = bp.business_name || '';
+      $('bp-reg').value = bp.business_reg_no || '';
+      $('bp-phone').value = bp.official_phone || '';
+      $('bp-email').value = bp.official_email || '';
+      $('bp-tax').value = bp.tax_type || 'unknown';
+      checkPhoneWarn(bp.official_phone);
+      var stMap = { verified: ['인증 완료', 'badge--ok'], pending: ['검수 중', 'badge--warn'], rejected: ['보완 필요', 'badge--warn'], unverified: ['미인증 (등록됨)', 'badge--mute'] };
+      var st = stMap[bp.verification_status] || stMap.unverified;
+      badge.textContent = st[0];
+      badge.className = 'badge ' + st[1];
+    } else {
+      badge.textContent = '미등록';
+      badge.className = 'badge badge--mute';
+    }
+
+    // ledger
+    var lb = $('ledger-body');
+    if (!state.ledger.length) {
+      lb.innerHTML = '<tr><td colspan="7" style="color:var(--muted)">아직 포인트 내역이 없습니다.</td></tr>';
+    } else {
+      lb.innerHTML = state.ledger.map(function (r) {
+        var dt = (r.created_at || '').slice(0, 10);
+        var exp = r.expires_at ? String(r.expires_at).slice(0, 10) : '—';
+        var sign = r.amount > 0 ? ('+' + fmt(r.amount)) : fmt(r.amount);
+        return '<tr><td>' + esc(dt) + '</td><td>' + esc(r.tx_type) + '</td><td>' + esc(r.source_type) + '</td>' +
+          '<td class="num" style="font-weight:700;color:' + (r.amount > 0 ? 'var(--green)' : 'var(--ink)') + '">' + sign + ' P</td>' +
+          '<td class="num">' + fmt(r.balance_after) + ' P</td><td>' + esc(exp) + '</td><td>' + esc(r.note || '') + '</td></tr>';
+      }).join('');
+    }
+
+    // Track A orders
+    var sel = $('ta-order');
+    var cur = sel.value;
+    sel.innerHTML = '<option value="">직접 금액 시뮬레이션</option>' + state.orders.map(function (o) {
+      return '<option value="' + o.id + '">' + esc(o.order_no) + ' · ' + fmt(o.contract_amount_vat) + '원 (' + esc(o.status) + ')</option>';
+    }).join('');
+    if (cur) sel.value = cur;
+    updateTrackA();
+
+    // Track B catalog
+    var cats = state.catalog.length ? state.catalog : DEMO_CATALOG;
+    $('cat-grid').innerHTML = cats.map(function (c) {
+      var isSel = state.selectedCatalogId === c.id;
+      return '<div class="cat-card' + (isSel ? ' is-sel' : '') + '" data-cat-id="' + c.id + '">' +
+        '<div class="cat-brand">' + esc(c.brand_name) + '</div>' +
+        '<div class="cat-name">' + esc(c.item_name) + '</div>' +
+        '<div class="cat-pts">' + fmt(c.point_price) + ' P</div>' +
+        '<div class="cat-terms">' + esc(c.terms_notice || '유효기간 30일 고정 · 연장/환불 불가') + '</div>' +
+        '</div>';
+    }).join('');
+    updateTrackB();
+
+    // Track B redemptions
+    var rb = $('red-body');
+    if (!state.redemptions.length) {
+      rb.innerHTML = '<tr><td colspan="6" style="color:var(--muted)">교환 신청 내역이 없습니다.</td></tr>';
+    } else {
+      rb.innerHTML = state.redemptions.map(function (r) {
+        return '<tr><td>' + esc(r.redemption_no) + '</td><td>' + esc(r.catalog_id) + '</td><td>' + fmt(r.quantity) + '</td>' +
+          '<td class="num">' + fmt(r.total_points) + ' P</td><td><span class="badge badge--mute">' + esc(r.status) + '</span></td>' +
+          '<td>' + (r.coupon_expires_at ? esc(String(r.coupon_expires_at).slice(0, 10)) : '—') + '</td></tr>';
+      }).join('');
+    }
+  }
+
+  function updateTrackA() {
+    var avail = +(state.wallet && state.wallet.available_balance) || 0;
+    var gross = Math.max(0, Math.round(+$('ta-amount').value || 0));
+    var use = Math.max(0, Math.min(avail, gross, Math.round(+$('ta-use').value || 0)));
+    var pay = Math.max(0, gross - use);
+    var sup = Math.round(pay / 1.1);
+    var earn = Math.max(0, Math.floor(sup * 0.10));
+    $('ta-out-gross').textContent = fmt(gross) + '원';
+    $('ta-out-pts').textContent = '−' + fmt(use) + ' P';
+    $('ta-out-pay').textContent = fmt(pay) + '원';
+    $('ta-out-sup').textContent = fmt(sup) + '원';
+    $('ta-out-earn').textContent = '+' + fmt(earn) + ' P';
+    $('ta-apply').disabled = previewMode || !$('ta-order').value || use <= 0;
+  }
+
+  function updateTrackB() {
+    var cats = state.catalog.length ? state.catalog : DEMO_CATALOG;
+    var cat = cats.filter(function (c) { return c.id === state.selectedCatalogId; })[0];
+    var qty = Math.max(1, Math.min(20, Math.round(+$('tb-qty').value || 1)));
+    var avail = +(state.wallet && state.wallet.available_balance) || 0;
+    var need = cat ? cat.point_price * qty : 0;
+    $('tb-item').value = cat ? (cat.item_name + ' (' + fmt(cat.point_price) + ' P)') : '';
+    $('tb-need').textContent = fmt(need) + ' P';
+    $('tb-after').textContent = fmt(Math.max(0, avail - need)) + ' P';
+    $('tb-submit').disabled = previewMode || !cat || !state.bp || need <= 0 || avail < need || !$('tb-agree').checked;
+  }
+
+  function loadLiveData() {
+    if (!client || !session || !session.user) return Promise.resolve();
+    var uidVal = session.user.id;
+    return Promise.all([
+      client.from('business_profiles').select('*').eq('user_id', uidVal).maybeSingle(),
+      client.from('point_wallets').select('*').eq('user_id', uidVal).maybeSingle(),
+      client.from('point_ledger').select('*').eq('user_id', uidVal).order('created_at', { ascending: false }).limit(50),
+      client.from('ad_orders').select('*').eq('user_id', uidVal).order('created_at', { ascending: false }).limit(20),
+      client.from('reward_catalog').select('*').eq('is_active', true).order('sort_order', { ascending: true }),
+      client.from('reward_redemptions').select('*').eq('user_id', uidVal).order('created_at', { ascending: false }).limit(30)
+    ]).then(function (res) {
+      var firstErr = res.find(function (r) { return r && r.error; });
+      if (firstErr && firstErr.error) {
+        var msg = String(firstErr.error.message || '');
+        if (/42P01|PGRST205|does not exist|schema cache/i.test(msg)) {
+          showBanner('포인트 DB 마이그레이션(002_points_rewards.sql) 적용 대기 중입니다. 적용 후 실시간 데이터가 연동됩니다.', 'banner--warn');
+          return;
+        }
+      }
+      showBanner('', '');
+      state.bp = (res[0] && res[0].data) || null;
+      state.wallet = (res[1] && res[1].data) || { available_balance: 0, pending_earn: 0, reserved_for_redemption: 0 };
+      state.ledger = (res[2] && res[2].data) || [];
+      state.orders = (res[3] && res[3].data) || [];
+      state.catalog = (res[4] && res[4].data) || [];
+      state.redemptions = (res[5] && res[5].data) || [];
+      renderAll();
+    });
+  }
+
+  function loadPreviewData() {
+    showBanner('미리보기 모드입니다. 샘플 데이터로 화면을 확인 중이며, 실제 저장·교환은 로그인 및 DB 적용 후 가능합니다.', 'banner--info');
+    state.bp = { business_name: '애드온 샘플 사업자', business_reg_no: '7081602554', official_phone: '1551-0541', official_email: 'aflow.songhui@gmail.com', tax_type: 'general', verification_status: 'verified' };
+    state.wallet = { available_balance: 130000, pending_earn: 50000, reserved_for_redemption: 0 };
+    state.ledger = [
+      { created_at: '2027-01-02', tx_type: 'earn', source_type: 'order_reward', amount: 130000, balance_after: 130000, expires_at: '2028-01-02', note: '광고 집행 적립 (공급가액의 10%)' }
+    ];
+    state.orders = [];
+    state.catalog = DEMO_CATALOG;
+    state.redemptions = [];
+    renderAll();
+  }
+
+  function bootView() {
+    renderHeader();
+    if (session && session.user) {
+      $('login-card').hidden = true;
+      $('app-area').hidden = false;
+      loadLiveData();
+    } else if (previewMode) {
+      $('login-card').hidden = true;
+      $('app-area').hidden = false;
+      loadPreviewData();
+    } else {
+      $('login-card').hidden = false;
+      $('app-area').hidden = true;
+      showBanner('', '');
+    }
+  }
+
+  // Events
+  document.querySelectorAll('.tab').forEach(function (t) {
+    t.onclick = function () {
+      document.querySelectorAll('.tab').forEach(function (x) { x.classList.remove('is-on'); });
+      t.classList.add('is-on');
+      var k = t.getAttribute('data-tab');
+      $('panel-wallet').hidden = k !== 'wallet';
+      $('panel-track-a').hidden = k !== 'track-a';
+      $('panel-track-b').hidden = k !== 'track-b';
+    };
+  });
+
+  $('btn-google').onclick = function () {
+    if (!client) return;
+    client.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: siteReturnUrl(), queryParams: { prompt: 'select_account' } } })
+      .then(function (r) { if (r.error) showMsg($('login-msg'), r.error.message, false); });
+  };
+  $('btn-kakao').onclick = function () {
+    if (!client) return;
+    client.auth.signInWithOAuth({ provider: 'kakao', options: { redirectTo: siteReturnUrl() } })
+      .then(function (r) { if (r.error) showMsg($('login-msg'), r.error.message, false); });
+  };
+  $('btn-preview').onclick = function () { previewMode = true; bootView(); };
+
+  $('bp-phone').oninput = function () { checkPhoneWarn($('bp-phone').value); };
+
+  $('bp-form').onsubmit = function (e) {
+    e.preventDefault();
+    if (previewMode) { showMsg($('bp-msg'), '미리보기 모드에서는 저장되지 않습니다.', false); return; }
+    if (!client || !session) return;
+    var reg = $('bp-reg').value.replace(/[^0-9]/g, '');
+    if (!/^[0-9]{10}$/.test(reg)) { showMsg($('bp-msg'), '사업자등록번호 숫자 10자리를 정확히 입력해 주세요.', false); return; }
+    var row = {
+      user_id: session.user.id,
+      business_name: $('bp-name').value.trim(),
+      business_reg_no: reg,
+      official_phone: $('bp-phone').value.trim(),
+      official_email: $('bp-email').value.trim(),
+      tax_type: $('bp-tax').value
+    };
+    $('bp-save').disabled = true;
+    client.from('business_profiles').upsert(row, { onConflict: 'user_id' }).select().single()
+      .then(function (r) {
+        if (r.error) throw r.error;
+        state.bp = r.data;
+        renderAll();
+        showMsg($('bp-msg'), '사업자 공식 정보가 저장되었습니다.', true);
+      })
+      .catch(function (err) { showMsg($('bp-msg'), err.message || '저장 실패', false); })
+      .then(function () { $('bp-save').disabled = false; });
+  };
+
+  $('ta-order').onchange = function () {
+    var o = state.orders.filter(function (x) { return String(x.id) === $('ta-order').value; })[0];
+    if (o) $('ta-amount').value = o.contract_amount_vat;
+    updateTrackA();
+  };
+  $('ta-amount').oninput = updateTrackA;
+  $('ta-use').oninput = updateTrackA;
+  $('ta-max').onclick = function () {
+    var avail = +(state.wallet && state.wallet.available_balance) || 0;
+    var gross = Math.max(0, Math.round(+$('ta-amount').value || 0));
+    $('ta-use').value = Math.min(avail, gross);
+    updateTrackA();
+  };
+  $('ta-apply').onclick = function () {
+    if (!client || previewMode) return;
+    var orderId = +$('ta-order').value;
+    var pts = Math.round(+$('ta-use').value || 0);
+    if (!orderId || pts <= 0) return;
+    $('ta-apply').disabled = true;
+    client.rpc('rpc_apply_order_point_discount', { p_order_id: orderId, p_points: pts, p_idempotency_key: 'disc-' + orderId + '-' + uid() })
+      .then(function (r) {
+        if (r.error) throw r.error;
+        showMsg($('ta-msg'), '주문 포인트 차감이 적용되었습니다.', true);
+        return loadLiveData();
+      })
+      .catch(function (err) { showMsg($('ta-msg'), err.message || '적용 실패', false); })
+      .then(function () { updateTrackA(); });
+  };
+
+  $('cat-grid').onclick = function (e) {
+    var card = e.target.closest('[data-cat-id]');
+    if (!card) return;
+    state.selectedCatalogId = +card.getAttribute('data-cat-id');
+    renderAll();
+  };
+  $('tb-qty').oninput = updateTrackB;
+  $('tb-agree').onchange = updateTrackB;
+  $('tb-form').onsubmit = function (e) {
+    e.preventDefault();
+    if (!client || previewMode || !state.selectedCatalogId) return;
+    $('tb-submit').disabled = true;
+    client.rpc('rpc_request_gift_redemption', {
+      p_catalog_id: state.selectedCatalogId,
+      p_qty: Math.max(1, Math.min(20, Math.round(+$('tb-qty').value || 1))),
+      p_receiver_channel: $('tb-recv').value,
+      p_terms_version: TERMS_VERSION,
+      p_idempotency_key: 'gift-' + uid()
+    }).then(function (r) {
+      if (r.error) throw r.error;
+      showMsg($('tb-msg'), '교환 신청이 접수되었습니다. (' + (r.data && r.data.redemption_no ? r.data.redemption_no : '완료') + ')', true);
+      $('tb-agree').checked = false;
+      return loadLiveData();
+    }).catch(function (err) {
+      showMsg($('tb-msg'), err.message || '교환 신청 실패', false);
+    }).then(function () { updateTrackB(); });
+  };
+
+  if (client) {
+    client.auth.getSession().then(function (r) {
+      session = (r && r.data && r.data.session) || null;
+      bootView();
+    });
+    client.auth.onAuthStateChange(function (_ev, s) {
+      session = s || null;
+      bootView();
+    });
+  } else {
+    bootView();
+  }
+})();
+</script>
+</body>
+</html>
