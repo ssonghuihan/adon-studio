@@ -1278,6 +1278,168 @@ body {
 }
 .qc-foot .btn--primary:hover { background: #EAB308 !important; }
 
+
+/* ═══════════════════════ B안 전 페이지(1~5단계) 통일 스타일 ═══════════════════════ */
+h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
+.inq-title, .flow-tab, .ind-tab, .mk-svc-num, .step-num, .mk-faq-q {
+  font-family: var(--font-display);
+}
+.mk-sec { background: #FFFFFF; }
+.mk-sec--soft { background: #EEF2F7; }
+.eyebrow {
+  color: #1D4ED8 !important;
+  font-weight: 800 !important;
+}
+.eyebrow::before { background: #FACC15 !important; width: 20px !important; height: 3px !important; }
+
+/* 프로모션 배너 & 안내 바 */
+.mk-promo-banner, .mk-sim-notice, .mk-map-notice {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, .12);
+}
+.mk-promo-banner b, .mk-sim-notice b, .mk-map-notice b { color: #FACC15 !important; }
+.mk-promo-banner span, .mk-sim-notice-main { color: #CBD5E1 !important; }
+.mk-sim-notice .btn--primary, .mk-map-notice .btn--primary {
+  background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important;
+}
+.mk-sim-notice .btn--outline, .mk-map-notice a {
+  color: #FDE047 !important; border-color: rgba(250, 204, 21, .45) !important;
+}
+
+/* 전 단계 공통 카드 (서비스 · 매체 · 업종전략 · 시안 · 제작상품 · 시뮬레이터 · FAQ) */
+.mk-svc-card, .mk-media-card, .ind-card, .mk-design-card, .mk-prod-card,
+.prep-item, .step-card, .mk-faq-item, .map-side {
+  background: #FFFFFF !important;
+  border: 2px solid #CBD5E1 !important;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, .06) !important;
+}
+.mk-svc-card:hover, .mk-media-card:hover, .mk-design-card:hover, .mk-prod-card:hover {
+  border-color: #1D4ED8 !important;
+  box-shadow: 0 14px 32px rgba(29, 78, 216, .12) !important;
+}
+.mk-svc-num, .mk-media-idx, .step-num, .mk-faq-q {
+  background: #0F172A !important;
+  color: #FACC15 !important;
+  font-weight: 800 !important;
+}
+
+/* 2단계: 업종 전략 · 시안 · 제작상품 */
+.ind-tab {
+  border: 1.5px solid #CBD5E1 !important;
+  font-weight: 700 !important;
+}
+.ind-tab.is-active {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FACC15 !important;
+}
+.ind-card-rec {
+  background: #0F172A !important;
+  color: #FACC15 !important;
+}
+.ind-msg {
+  background: #F8FAFC !important;
+  border: 1.5px solid #CBD5E1 !important;
+}
+.prep-item {
+  background: #F8FAFC !important;
+}
+.mk-design-badge {
+  background: #0F172A !important;
+  color: #FACC15 !important;
+}
+.mk-design-cta .btn--primary, .mk-prod-card .btn--primary {
+  background: #1D4ED8 !important;
+  color: #FFFFFF !important;
+  font-weight: 800 !important;
+}
+
+/* 3단계: 지도 탭/툴바 */
+.map-tab.is-on {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FACC15 !important;
+}
+.map-wrap {
+  border: 2px solid #0F172A !important;
+  border-radius: 16px !important;
+  overflow: hidden;
+}
+
+/* 4단계: 시뮬레이터 선택 강조 */
+.chip-quick.is-in {
+  background: #0F172A !important;
+  border-color: #0F172A !important;
+  color: #FACC15 !important;
+}
+.seg button[aria-checked="true"], .vcard[aria-checked="true"] {
+  background: #EFF6FF !important;
+  border: 2px solid #1D4ED8 !important;
+  box-shadow: 0 0 0 1px #1D4ED8 inset !important;
+}
+.seg button[aria-checked="true"] b, .vcard[aria-checked="true"] .vc-price {
+  color: #1D4ED8 !important;
+}
+
+/* 5단계: FAQ & 채팅 상담 */
+.mk-faq-item[open] {
+  border-color: #1D4ED8 !important;
+}
+.inquiry {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%) !important;
+  color: #FFFFFF !important;
+  border-top: 0 !important;
+}
+.inquiry .eyebrow { color: #FACC15 !important; }
+.inquiry .inq-title { color: #FFFFFF !important; }
+.inquiry .inq-title .accent { color: #FACC15 !important; }
+.inquiry .inq-lead, .inquiry .inq-points, .inquiry .inq-points li { color: #DBEAFE !important; }
+.inquiry .inq-points b { color: #FACC15 !important; }
+.inquiry .inq-channels .btn--primary {
+  background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important;
+}
+.inquiry .inq-channels .btn--outline {
+  background: rgba(255,255,255,.1) !important; border-color: rgba(255,255,255,.35) !important; color: #FFFFFF !important;
+}
+.inq-form {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 2px solid #FACC15 !important;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, .35) !important;
+}
+.inq-form .tag-neutral {
+  background: #0F172A !important; color: #FACC15 !important; font-weight: 800 !important;
+}
+
+/* 하단 단계 전환 바 & 푸터 */
+.flow-pager {
+  background: #0F172A !important;
+  border-top: 2px solid #1E293B !important;
+  color: #E2E8F0 !important;
+}
+.flow-pager-meta { color: #CBD5E1 !important; }
+.flow-pager-meta b { color: #FACC15 !important; }
+.flow-pager .btn--primary {
+  background: #FACC15 !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+.flow-pager .btn--outline {
+  background: rgba(255,255,255,.08) !important;
+  border-color: rgba(255,255,255,.3) !important;
+  color: #FFFFFF !important;
+}
+.site-footer {
+  background: #0F172A !important;
+  color: #CBD5E1 !important;
+  border-top: 1px solid #1E293B !important;
+}
+.site-footer .brand-name, .site-footer h4, .site-footer b { color: #FFFFFF !important; }
+.site-footer a:hover { color: #FACC15 !important; }
+.site-footer .footer-top, .site-footer .footer-bottom { border-color: #1E293B !important; }
+
 </style>
 <style id="marketing-style">
 /* ═══════════════════════════════════════════════════════════════════════
