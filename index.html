@@ -1279,49 +1279,73 @@ body {
 .qc-foot .btn--primary:hover { background: #EAB308 !important; }
 
 
-/* ═══════════════════════ B안 전 페이지(1~5단계) 통일 스타일 ═══════════════════════ */
+/* ═══════════════════════ B안 전 페이지(1~5단계) 통일 스타일 (로열 블루 메인 + 여백/정렬 보완) ═══════════════════════ */
 h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
-.inq-title, .flow-tab, .ind-tab, .mk-svc-num, .step-num, .mk-faq-q {
+.inq-title, .flow-tab, .ind-tab, .mk-svc-num, .step-num, .mk-faq-q, .mk-step-n {
   font-family: var(--font-display);
 }
 .mk-sec { background: #FFFFFF; }
-.mk-sec--soft { background: #EEF2F7; }
+.mk-sec--soft { background: #F1F5F9; }
 .eyebrow {
   color: #1D4ED8 !important;
   font-weight: 800 !important;
 }
-.eyebrow::before { background: #FACC15 !important; width: 20px !important; height: 3px !important; }
+.eyebrow::before { background: #2563EB !important; width: 20px !important; height: 3px !important; }
 
-/* 프로모션 배너 & 안내 바 */
+/* 안내 배너 (검정 박스 제거 -> 시원한 블루 틴트 + 블루 보더 + 420px 공백 버그 수정) */
 .mk-promo-banner, .mk-sim-notice, .mk-map-notice {
-  background: #0F172A !important;
-  color: #F8FAFC !important;
-  border: 2px solid #1E293B !important;
-  box-shadow: 0 10px 26px rgba(15, 23, 42, .12);
+  background: #EFF6FF !important;
+  color: #0F172A !important;
+  border: 2px solid #93C5FD !important;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, .08);
 }
-.mk-promo-banner b, .mk-sim-notice b, .mk-map-notice b { color: #FACC15 !important; }
-.mk-promo-banner span, .mk-sim-notice-main { color: #CBD5E1 !important; }
+.mk-promo-banner b, .mk-sim-notice b, .mk-map-notice b { color: #1D4ED8 !important; }
+.mk-promo-banner span, .mk-sim-notice-main { color: #334155 !important; }
+.mk-sim-notice-main { flex: 1 1 auto !important; }
 .mk-sim-notice .btn--primary, .mk-map-notice .btn--primary {
-  background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important;
+  background: #1D4ED8 !important; color: #FFFFFF !important; font-weight: 800 !important;
 }
 .mk-sim-notice .btn--outline, .mk-map-notice a {
-  color: #FDE047 !important; border-color: rgba(250, 204, 21, .45) !important;
+  background: #FFFFFF !important;
+  color: #1D4ED8 !important;
+  border: 1.5px solid #1D4ED8 !important;
+  font-weight: 700 !important;
+}
+@media (max-width: 900px) {
+  .mk-sim-notice { flex-direction: column; align-items: stretch; gap: 12px; }
+  .mk-sim-notice-main { flex: 0 0 auto !important; }
+  .mk-sim-notice-cta { width: 100%; }
 }
 
-/* 전 단계 공통 카드 (서비스 · 매체 · 업종전략 · 시안 · 제작상품 · 시뮬레이터 · FAQ) */
+/* 4단계 프로세스 카드: 숫자 배지 옆에 제목이 바로 오도록 정렬 */
+.mk-step {
+  display: grid !important;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 10px;
+  padding: 20px !important;
+  background: #FFFFFF !important;
+  border: 2px solid #CBD5E1 !important;
+  box-shadow: 0 6px 18px rgba(15, 23, 42, .05) !important;
+}
+.mk-step h3 { margin-top: 0 !important; font-size: 16.5px !important; }
+.mk-step p { grid-column: 1 / -1; margin-top: 0 !important; }
+
+/* 전 단계 공통 카드 (로열 블루 배지 + 깔끔한 보더) */
 .mk-svc-card, .mk-media-card, .ind-card, .mk-design-card, .mk-prod-card,
 .prep-item, .step-card, .mk-faq-item, .map-side {
   background: #FFFFFF !important;
   border: 2px solid #CBD5E1 !important;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, .06) !important;
+  box-shadow: 0 6px 20px rgba(15, 23, 42, .05) !important;
 }
 .mk-svc-card:hover, .mk-media-card:hover, .mk-design-card:hover, .mk-prod-card:hover {
-  border-color: #1D4ED8 !important;
-  box-shadow: 0 14px 32px rgba(29, 78, 216, .12) !important;
+  border-color: #2563EB !important;
+  box-shadow: 0 12px 28px rgba(37, 99, 235, .12) !important;
 }
-.mk-svc-num, .mk-media-idx, .step-num, .mk-faq-q {
-  background: #0F172A !important;
-  color: #FACC15 !important;
+.mk-svc-num, .mk-media-idx, .step-num, .mk-faq-q, .mk-step-n {
+  background: #1D4ED8 !important;
+  color: #FFFFFF !important;
   font-weight: 800 !important;
 }
 
@@ -1331,49 +1355,57 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   font-weight: 700 !important;
 }
 .ind-tab.is-active {
-  background: #0F172A !important;
-  border-color: #0F172A !important;
-  color: #FACC15 !important;
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
 }
 .ind-card-rec {
-  background: #0F172A !important;
-  color: #FACC15 !important;
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  border: 1px solid #BFDBFE;
 }
 .ind-msg {
   background: #F8FAFC !important;
   border: 1.5px solid #CBD5E1 !important;
 }
-.prep-item {
-  background: #F8FAFC !important;
-}
+.prep-item { background: #F8FAFC !important; }
 .mk-design-badge {
-  background: #0F172A !important;
-  color: #FACC15 !important;
+  background: #EFF6FF !important;
+  color: #1D4ED8 !important;
+  border: 1px solid #BFDBFE;
 }
-.mk-design-cta .btn--primary, .mk-prod-card .btn--primary {
+.mk-design-cta .btn--primary, .mk-design-cta .btn--dark, .mk-prod-card .btn--primary {
   background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
   color: #FFFFFF !important;
   font-weight: 800 !important;
 }
 
 /* 3단계: 지도 탭/툴바 */
 .map-tab.is-on {
-  background: #0F172A !important;
-  border-color: #0F172A !important;
-  color: #FACC15 !important;
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
 }
 .map-wrap {
-  border: 2px solid #0F172A !important;
+  border: 2px solid #2563EB !important;
   border-radius: 16px !important;
   overflow: hidden;
 }
 
-/* 4단계: 시뮬레이터 선택 강조 */
+/* 4단계: 시뮬레이터 선택 강조 & 이탈 방지 배너 (블루 톤) */
 .chip-quick.is-in {
-  background: #0F172A !important;
-  border-color: #0F172A !important;
-  color: #FACC15 !important;
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
 }
+.sim-bypass {
+  background: #EFF6FF !important;
+  color: #0F172A !important;
+  border: 2px solid #93C5FD !important;
+}
+.sim-bypass-text b { color: #1D4ED8 !important; }
+.sim-bypass .btn--primary { background: #1D4ED8 !important; color: #FFFFFF !important; }
 .seg button[aria-checked="true"], .vcard[aria-checked="true"] {
   background: #EFF6FF !important;
   border: 2px solid #1D4ED8 !important;
@@ -1383,43 +1415,59 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   color: #1D4ED8 !important;
 }
 
-/* 5단계: FAQ & 채팅 상담 */
-.mk-faq-item[open] {
-  border-color: #1D4ED8 !important;
+/* 우측 견적서: 로열 블루 헤더 & 총액 강조 */
+.quote-card {
+  border: 2px solid #1D4ED8 !important;
+  box-shadow: 0 14px 34px rgba(29, 78, 216, .14) !important;
 }
+.qc-head {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+}
+.qc-total {
+  background: linear-gradient(135deg, #1E3A8A 0%, #1D4ED8 100%) !important;
+  color: #F8FAFC !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+}
+.qc-total .grand b { color: #FACC15 !important; font-size: 22px !important; }
+
+/* 5단계: FAQ & 채팅 상담 (블루 그라데이션) */
+.mk-faq-item[open] { border-color: #1D4ED8 !important; }
 .inquiry {
-  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%) !important;
+  background: linear-gradient(135deg, #1E3A8A 0%, #2563EB 100%) !important;
   color: #FFFFFF !important;
   border-top: 0 !important;
 }
-.inquiry .eyebrow { color: #FACC15 !important; }
+.inquiry .eyebrow { color: #FDE047 !important; }
+.inquiry .eyebrow::before { background: #FACC15 !important; }
 .inquiry .inq-title { color: #FFFFFF !important; }
 .inquiry .inq-title .accent { color: #FACC15 !important; }
 .inquiry .inq-lead, .inquiry .inq-points, .inquiry .inq-points li { color: #DBEAFE !important; }
-.inquiry .inq-points b { color: #FACC15 !important; }
+.inquiry .inq-points b { color: #FDE047 !important; }
 .inquiry .inq-channels .btn--primary {
   background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important;
 }
 .inquiry .inq-channels .btn--outline {
-  background: rgba(255,255,255,.1) !important; border-color: rgba(255,255,255,.35) !important; color: #FFFFFF !important;
+  background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.4) !important; color: #FFFFFF !important;
 }
 .inq-form {
   background: #FFFFFF !important;
   color: #0F172A !important;
-  border: 2px solid #FACC15 !important;
-  box-shadow: 0 20px 44px rgba(15, 23, 42, .35) !important;
+  border: 2px solid #93C5FD !important;
+  box-shadow: 0 20px 44px rgba(15, 23, 42, .25) !important;
 }
 .inq-form .tag-neutral {
-  background: #0F172A !important; color: #FACC15 !important; font-weight: 800 !important;
+  background: #EFF6FF !important; color: #1D4ED8 !important; font-weight: 800 !important;
 }
 
-/* 하단 단계 전환 바 & 푸터 */
+/* 하단 단계 전환 바 (로열 블루) & 푸터 (깔끔한 라이트 슬레이트) */
 .flow-pager {
-  background: #0F172A !important;
-  border-top: 2px solid #1E293B !important;
+  background: #1E3A8A !important;
+  border-top: 2px solid #1D4ED8 !important;
   color: #E2E8F0 !important;
 }
-.flow-pager-meta { color: #CBD5E1 !important; }
+.flow-pager-meta { color: #DBEAFE !important; }
 .flow-pager-meta b { color: #FACC15 !important; }
 .flow-pager .btn--primary {
   background: #FACC15 !important;
@@ -1427,18 +1475,23 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   font-weight: 800 !important;
 }
 .flow-pager .btn--outline {
-  background: rgba(255,255,255,.08) !important;
-  border-color: rgba(255,255,255,.3) !important;
+  background: rgba(255,255,255,.12) !important;
+  border-color: rgba(255,255,255,.35) !important;
   color: #FFFFFF !important;
 }
 .site-footer {
-  background: #0F172A !important;
-  color: #CBD5E1 !important;
-  border-top: 1px solid #1E293B !important;
+  background: #F8FAFC !important;
+  color: #475569 !important;
+  border-top: 2px solid #CBD5E1 !important;
 }
-.site-footer .brand-name, .site-footer h4, .site-footer b { color: #FFFFFF !important; }
-.site-footer a:hover { color: #FACC15 !important; }
-.site-footer .footer-top, .site-footer .footer-bottom { border-color: #1E293B !important; }
+.site-footer .brand-name, .site-footer h4, .site-footer b { color: #0F172A !important; }
+.site-footer a:hover { color: #1D4ED8 !important; }
+.site-footer .footer-top, .site-footer .footer-bottom { border-color: #E2E8F0 !important; }
+
+/* 모바일에서 중복 플로팅 '10초 퀵 문의' 숨겨서 글자 가림 방지 */
+@media (max-width: 960px) {
+  #aoq-fab, .aoq-fab { display: none !important; }
+}
 
 </style>
 <style id="marketing-style">
