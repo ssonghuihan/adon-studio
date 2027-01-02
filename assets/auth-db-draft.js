@@ -548,7 +548,7 @@
           '<div><h3 id="aoq-title">애드 온 스튜디오 문의</h3></div>' +
           '<button type="button" class="aoq-close" data-aoq="close" aria-label="닫기">✕</button>' +
         '</div>' +
-        '<p class="aoq-sub">로그인 없이 10초면 접수됩니다 · 전화 상담 없이 카톡·채팅으로 안내드립니다.</p>' +
+        '<p class="aoq-sub">로그인 없이 10초면 접수됩니다 · 카카오톡·채팅 중심으로 빠르게 안내드립니다.</p>' +
         '<form class="aoq-form" id="aoq-quick-form" novalidate>' +
           '<div class="aoq-row">' +
             '<label class="aoq-field"><span>지역 <em>*</em></span>' +
@@ -565,7 +565,7 @@
           '<label class="aoq-field"><span>한 줄 메모 (선택)</span>' +
             '<textarea name="memo" maxlength="1000" placeholder="궁금한 점이나 원하는 매체를 적어 주세요"></textarea></label>' +
           '<label class="aoq-agree"><input type="checkbox" name="agree">' +
-            '<span>입력한 내용이 상담을 위해 담당자에게 전달되는 것에 동의합니다. (전화 연락은 하지 않습니다.)</span></label>' +
+            '<span>입력한 내용이 상담을 위해 담당자에게 전달되는 것에 동의합니다. (카카오톡·채팅으로 우선 안내드리며 필요 시 유선 연락드릴 수 있습니다.)</span></label>' +
           '<button type="submit" class="aoq-btn aoq-btn--primary aoq-btn--block">퀵 문의 접수</button>' +
           '<p class="aoq-msg" id="aoq-quick-msg" role="alert" hidden></p>' +
         '</form>' +

@@ -827,6 +827,132 @@ button,select,input,textarea{ font-family:inherit; }
 .qc-consult p b{ color:var(--ink-2); }
 .qc-consult .btn{ width:100%; justify-content:center; text-align:center; }
 
+
+/* ═══════════════════════ 단계별 전환 (5-Step Flow) ═══════════════════════ */
+.flow-bar {
+  position: sticky;
+  top: 64px;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid #e2e8f0;
+  padding: 10px 0;
+}
+.flow-bar-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.flow-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  padding: 2px 0;
+  flex: 1 1 auto;
+}
+.flow-tabs::-webkit-scrollbar { display: none; }
+.flow-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  border: 1px solid #e2e8f0;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 13px;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .16s ease;
+}
+.flow-tab:hover { border-color: #cbd5e1; color: #0f172a; background: #fff; }
+.flow-tab .ft-num {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  background: #e2e8f0;
+  color: #334155;
+  font-size: 11px;
+  font-weight: 800;
+}
+.flow-tab.is-active {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, .14);
+}
+.flow-tab.is-active .ft-num {
+  background: #2563eb;
+  color: #fff;
+}
+.flow-tab.is-done:not(.is-active) .ft-num {
+  background: #dcfce7;
+  color: #166534;
+}
+.flow-all-toggle {
+  flex: 0 0 auto;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid #cbd5e1;
+  background: #fff;
+  color: #334155;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all .15s ease;
+}
+.flow-all-toggle:hover { border-color: #0f172a; color: #0f172a; }
+body.flow-all .flow-all-toggle {
+  background: #eff6ff;
+  border-color: #2563eb;
+  color: #1d4ed8;
+}
+.flow-panel[hidden] { display: none !important; }
+body.flow-all .flow-panel[hidden] { display: block !important; }
+body.flow-all .flow-pager { display: none !important; }
+
+.flow-pager {
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  padding: 22px 0 30px;
+}
+.flow-pager-in {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.flow-pager-meta {
+  font-size: 13px;
+  color: #64748b;
+  font-weight: 600;
+}
+.flow-pager-meta b { color: #0f172a; }
+.flow-pager-btns {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+@media (max-width: 720px) {
+  .flow-bar { top: 56px; padding: 8px 0; }
+  .flow-tab { padding: 7px 11px; font-size: 12.5px; }
+  .flow-all-toggle { display: none; }
+  .flow-pager { padding: 18px 0 24px; }
+  .flow-pager-in { flex-direction: column; align-items: stretch; }
+  .flow-pager-btns { margin-left: 0; justify-content: space-between; }
+  .flow-pager-btns .btn { flex: 1 1 0; justify-content: center; }
+}
+
 </style>
 <style id="marketing-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1441,13 +1567,14 @@ button,select,input,textarea{ font-family:inherit; }
 
     <nav class="mk-nav" aria-label="주요 메뉴">
       <a href="#media">매체 안내</a>
+      <a href="#process">진행 절차</a>
       <a href="#designs">영상 시안</a>
       <a href="#flyer-designs" hidden>전단 시안</a>
+      <a href="#products">제작 상품</a>
       <a href="#map">단지 지도</a>
       <a href="#simulator">견적 시뮬레이터</a>
-      <a href="#products">제작 상품</a>
-      <a href="#process">진행 절차</a>
       <a href="#faq">FAQ</a>
+      <a href="#inquiry">상담 문의</a>
       <a href="points.html">포인트 지갑</a>
     </nav>
 
@@ -1468,16 +1595,16 @@ button,select,input,textarea{ font-family:inherit; }
 
   <div class="mk-mobile-menu" id="mk-mobile-menu">
     <nav aria-label="모바일 메뉴">
-      <a href="#media">매체 안내</a>
-      <a href="#designs">영상 시안 A·B·C·D</a>
+      <a href="#media">1. 매체 안내</a>
+      <a href="#process">1. 진행 절차</a>
+      <a href="#designs">2. 영상 시안 A·B·C·D</a>
       <a href="#flyer-designs" hidden>전단 시안 4종</a>
-      <a href="#map">전국 단지 지도</a>
-      <a href="#simulator">견적 시뮬레이터</a>
+      <a href="#products">2. 제작 상품 · 주문</a>
+      <a href="#map">3. 전국 단지 지도</a>
+      <a href="#simulator">4. 견적 시뮬레이터</a>
+      <a href="#faq">5. 자주 묻는 질문</a>
+      <a href="#inquiry">5. 카톡·채팅 상담</a>
       <a href="points.html">포인트 지갑 · 사용/교환</a>
-      <a href="#products">제작 상품 · 주문</a>
-      <a href="#process">진행 절차</a>
-      <a href="#faq">자주 묻는 질문</a>
-      <a href="#inquiry">카톡·채팅 상담</a>
     </nav>
     <div class="mk-mm-actions">
       <a class="btn btn--outline" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
@@ -1487,7 +1614,21 @@ button,select,input,textarea{ font-family:inherit; }
 </header>
 
 <main id="top" class="no-print">
+  <!-- ═══════════════════════ 단계별 진행 바 ═══════════════════════ -->
+  <div class="flow-bar no-print" id="flow-bar" role="navigation" aria-label="단계별 진행">
+    <div class="container flow-bar-in">
+      <div class="flow-tabs" role="tablist" aria-label="이용 단계">
+        <button type="button" class="flow-tab is-active" role="tab" aria-selected="true" data-flow-go="1"><span class="ft-num">1</span>안내 · 절차</button>
+        <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-go="2"><span class="ft-num">2</span>시안 · 제작상품</button>
+        <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-go="3"><span class="ft-num">3</span>단지 지도</button>
+        <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-go="4"><span class="ft-num">4</span>견적 시뮬레이터</button>
+        <button type="button" class="flow-tab" role="tab" aria-selected="false" data-flow-go="5"><span class="ft-num">5</span>FAQ · 상담신청</button>
+      </div>
+      <button type="button" class="flow-all-toggle" id="flow-all-toggle" aria-pressed="false">전체 한 번에 보기</button>
+    </div>
+  </div>
 
+  <div class="flow-panel is-active" data-flow-step="1">
   <!-- ═══════════════════════ HERO ═══════════════════════ -->
   <section class="mk-hero">
     <div class="container">
@@ -1509,7 +1650,7 @@ button,select,input,textarea{ font-family:inherit; }
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
           <a href="mailto:aflow.songhui@gmail.com">aflow.songhui@gmail.com</a>
         </span>
-        <span>전화 상담 미운영 · 카톡/채팅 전용</span>
+        <span>카톡·채팅 중심 응대</span>
       </div>
 
       <div class="mk-hero-stats">
@@ -1554,7 +1695,7 @@ button,select,input,textarea{ font-family:inherit; }
         <article class="mk-svc-card">
           <div class="mk-svc-top"><span class="mk-svc-num">03</span><span class="mk-svc-tag">Kakao Consulting</span></div>
           <h3>카톡·채팅 전용<br>간편 상담</h3>
-          <p>전화 통화 없이 카카오톡 1:1 채팅으로만 진행합니다. 시뮬레이터에서 만든 견적 요약을 그대로 붙여넣으면 가능 일정과 확정 견적을 5분 내 안내해 드립니다.</p>
+          <p>카카오톡 1:1 채팅 중심으로 빠르게 진행합니다. 시뮬레이터에서 만든 견적 요약을 그대로 붙여넣으면 가능 일정과 확정 견적을 5분 내 안내해 드립니다.</p>
           <a class="mk-svc-link" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡으로 상담하기 <span class="arr">→</span></a>
         </article>
       </div>
@@ -1614,6 +1755,47 @@ button,select,input,textarea{ font-family:inherit; }
     </div>
   </section>
 
+  <!-- ═══════════════════════ 4단계 프로세스 ═══════════════════════ -->
+  <section class="mk-sec mk-sec--soft" id="process">
+    <div class="container">
+      <div class="mk-sec-head">
+        <div class="eyebrow">Process · 진행 절차</div>
+        <h2 class="mk-sec-title">문의 → 단지·시안 선택 → 제작 → 송출</h2>
+        <p class="mk-sec-lead">네 단계면 끝납니다. 처음에는 업종과 지역만 알려 주셔도 됩니다.</p>
+      </div>
+      <div class="mk-process-grid">
+        <div class="mk-step">
+          <span class="mk-step-n">1</span>
+          <h3>문의</h3>
+          <p>카카오톡 1:1 채팅으로 업종·지역·예산을 알려 주세요. 시뮬레이터 견적서를 그대로 붙여넣어도 됩니다.</p>
+        </div>
+        <div class="mk-step">
+          <span class="mk-step-n">2</span>
+          <h3>단지 · 시안 선택</h3>
+          <p>시뮬레이터로 단지·매체·기간을 확인하고, A·B·C·D 중 우리 가게에 맞는 시안을 고릅니다.</p>
+        </div>
+        <div class="mk-step">
+          <span class="mk-step-n">3</span>
+          <h3>제작</h3>
+          <p>사진 3~5장과 문구를 바탕으로 15초 영상을 제작합니다. 베이직은 48시간 시안, 급행 24시간 옵션도 있습니다.</p>
+        </div>
+        <div class="mk-step">
+          <span class="mk-step-n">4</span>
+          <h3>입금 · 세금계산서 · 송출</h3>
+          <p>견적 확인 후 <b>무통장 입금(계좌이체)</b>하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). 입금 후 사업자정보를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드리며, 매체 집행 금액 110만 원 이상(VAT 포함) 시 영상 제작비 108,900원(VAT 포함)은 자동 무료입니다. (송출일 기준 <b>D-3 소재 전달 · D-2 편성 마감</b>)</p>
+        </div>
+      </div>
+    </div>
+  </section>
+    <div class="flow-pager no-print">
+      <div class="container flow-pager-in">
+        <div class="flow-pager-meta"><b>1 / 5 단계</b> · 순서대로 확인하고 다음 단계로 넘어가세요</div>
+        <div class="flow-pager-btns"><button type="button" class="btn btn--primary" data-flow-go="2">다음 단계: 시안 · 제작상품 →</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-panel" data-flow-step="2" hidden>
   <!-- ═══════════════════════ 영상 시안 A·B·C·D ═══════════════════════ -->
   <section class="mk-sec" id="designs">
     <div class="container">
@@ -1878,6 +2060,128 @@ button,select,input,textarea{ font-family:inherit; }
     </div>
   </section>
 
+  <!-- ═══════════════════════ 제작 상품 ═══════════════════════ -->
+  <section class="mk-sec" id="products">
+    <div class="container">
+      <div class="mk-sec-head">
+        <div class="eyebrow">Products · 영상 제작 상품</div>
+        <h2 class="mk-sec-title">15초 AI 광고영상, 세 가지 등급으로</h2>
+        <p class="mk-sec-lead">모든 상품은 사진 3~5장과 문구만으로 제작됩니다. 필요한 옵션만 골라 더할 수 있습니다.</p>
+      </div>
+
+      <div class="mk-promo-banner mk-promo-banner--products"><b>15초 기본 영상 A·B·C·D는 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료 제작!</b> <span>아래 스탠다드·프리미엄은 멀티포맷·시리즈 패키지 옵션입니다. 기본 15초 영상은 아래 베이직(108,900원 · VAT 포함) 주문 버튼으로 A·B·C·D 시안 중 골라 주세요.</span></div>
+
+      <p class="mk-pay-note" id="pay-note"><b>비대면 주문 · 입금 · 세금계산서 안내</b> — 견적 확인 후 <b>무통장 입금(계좌이체)</b>하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). <b>세금계산서 발행</b>이 필요한 경우 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 전자세금계산서를 발행해 드립니다.</p>
+
+      <div class="mk-prod-grid">
+        <article class="mk-prod-card">
+          <div class="mk-prod-tier">BASIC</div>
+          <h3 class="mk-prod-name">베이직 「15초 원컷」</h3>
+          <p class="mk-prod-for">처음 광고하는 매장에</p>
+          <div class="mk-prod-price"><b>108,900원</b><small>VAT 포함</small></div>
+          <ul class="mk-prod-features">
+            <li>사진 3~5장 · 문구 2줄로 제작</li>
+            <li>세로 1080×1920 · 15초</li>
+            <li>자막 · BGM 포함</li>
+            <li>수정 1회 · 48시간 시안</li>
+          </ul>
+          <div class="mk-prod-cta">
+            <a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--primary btn--block">주문·결제하기 <span class="arr">→</span></a>
+            <a class="mk-prod-subcta" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡으로 먼저 문의하기</a>
+          </div>
+        </article>
+
+        <article class="mk-prod-card">
+          <div class="mk-prod-tier">STANDARD</div>
+          <h3 class="mk-prod-name">스탠다드 「멀티포맷」</h3>
+          <p class="mk-prod-for">여러 매체에 한 번에 쓸 때</p>
+          <div class="mk-prod-price"><b>273,900원</b><small>VAT 포함</small></div>
+          <ul class="mk-prod-features">
+            <li>베이직 전체 포함</li>
+            <li>AI 성우 나레이션</li>
+            <li>3종 규격 (세로 · 가로 16:9 · 릴스/쇼츠 9:16)</li>
+            <li>로고 · 위치 엔딩 카드</li>
+            <li>수정 1회 · 48~72시간 시안</li>
+          </ul>
+          <div class="mk-prod-cta">
+            <a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=28" target="_blank" rel="noopener" class="btn btn--primary btn--block">주문·결제하기 <span class="arr">→</span></a>
+            <a class="mk-prod-subcta" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡으로 먼저 문의하기</a>
+          </div>
+        </article>
+
+        <article class="mk-prod-card">
+          <div class="mk-prod-tier">PREMIUM</div>
+          <h3 class="mk-prod-name">프리미엄 「시리즈 패키지」</h3>
+          <p class="mk-prod-for">브랜드 무드와 시리즈가 필요할 때</p>
+          <div class="mk-prod-price"><b>539,000원</b><small>VAT 포함</small></div>
+          <ul class="mk-prod-features">
+            <li>15초 광고영상 2편 (다른 첫 3초 훅)</li>
+            <li>AI 성우 · 3종 규격 · 로고·위치 엔딩 카드</li>
+            <li>수정 2회 · 카피 2안</li>
+            <li>심의 제출용 스틸컷·시안 파일</li>
+            <li>5~7영업일</li>
+          </ul>
+          <div class="mk-prod-cta">
+            <a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=29" target="_blank" rel="noopener" class="btn btn--primary btn--block">주문·결제하기 <span class="arr">→</span></a>
+            <a class="mk-prod-subcta" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡으로 먼저 문의하기</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="mk-opt-head">
+        <h3 class="mk-opt-title">추가 옵션 7종</h3>
+        <p class="mk-opt-sub">영상 제작 상품에 함께 담을 수 있는 옵션입니다. 표시 가격은 모두 VAT 포함 금액입니다.</p>
+      </div>
+      <div class="mk-opt-grid">
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">급행 24시간</div>
+          <p class="mk-opt-desc">24시간 우선 제작 · 하루 1건 한도</p>
+          <div class="mk-opt-price">42,900원 <small>VAT 포함</small></div>
+        </div>
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">추가 편 · 15초</div>
+          <p class="mk-opt-desc">같은 소재로 다른 훅·문구 1편 추가</p>
+          <div class="mk-opt-price">97,900원 <small>VAT 포함</small></div>
+        </div>
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">추가 규격 변환</div>
+          <p class="mk-opt-desc">1:1 · IPTV 등 추가 규격 1종 변환</p>
+          <div class="mk-opt-price">31,900원 <small>VAT 포함</small></div>
+        </div>
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">추가 수정 1회</div>
+          <p class="mk-opt-desc">문구·자막·사진 순서·색상·로고·음량</p>
+          <div class="mk-opt-price">20,900원 <small>VAT 포함</small></div>
+        </div>
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">AI 성우 나레이션</div>
+          <p class="mk-opt-desc">베이직에 AI 성우 나레이션만 추가</p>
+          <div class="mk-opt-price">42,900원 <small>VAT 포함</small></div>
+        </div>
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">정기 소재 구독 (월)</div>
+          <p class="mk-opt-desc">매월 새 15초 광고영상 1편 교체</p>
+          <div class="mk-opt-price">97,900원 / 월 <small>VAT 포함</small></div>
+        </div>
+        <div class="mk-opt-card">
+          <div class="mk-opt-name">의료광고 심의 대응</div>
+          <p class="mk-opt-desc">심의용 시안·근거 문구 정리 · 조건부 승인 수정 1회 대응</p>
+          <div class="mk-opt-price">108,900원 <small>VAT 포함</small></div>
+        </div>
+      </div>
+
+      <p class="mk-sec-note">※ 주문·결제하기 버튼은 카페24 「애드 온 스튜디오」 공식 상품 상세·결제 페이지로 연결됩니다(무통장 입금 즉시 가능, 카드결제 PG 심사 중). 표시 가격은 모두 <b>VAT 포함 금액</b>입니다. <b>시안 A·B·C·D 4종은 모두 108,900원(VAT 포함)</b>이며 4개 시안 카드의 주문 버튼도 모두 베이직 결제 페이지로 연결됩니다. 스탠다드(멀티포맷 · VAT 포함 273,900원)와 프리미엄(시리즈 패키지 · VAT 포함 539,000원)은 추가 옵션 상품입니다. <b>매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 영상 제작비 108,900원(VAT 포함) 무료(−108,900원)가 시뮬레이터 견적에 자동 적용됩니다.</b></p>
+    </div>
+  </section>
+    <div class="flow-pager no-print">
+      <div class="container flow-pager-in">
+        <div class="flow-pager-meta"><b>2 / 5 단계</b> · 순서대로 확인하고 다음 단계로 넘어가세요</div>
+        <div class="flow-pager-btns"><button type="button" class="btn btn--outline" data-flow-go="1">← 이전: 안내 · 절차</button><button type="button" class="btn btn--primary" data-flow-go="3">다음 단계: 단지 지도 →</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="flow-panel" data-flow-step="3" hidden>
   <!-- ═══════════════════════ 전국 단지 지도 ═══════════════════════ -->
   <section class="mk-sec" id="map">
     <div class="container">
@@ -1933,7 +2237,15 @@ button,select,input,textarea{ font-family:inherit; }
       <p class="map-foot-note">※ 지도 데이터: © OpenStreetMap contributors · 단지 위치는 공개 지도 좌표 기준이며 실제 출입구와 다를 수 있습니다. 표시 금액은 모두 VAT 포함 · 진행·운영비 포함 참고 견적입니다.</p>
     </div>
   </section>
+    <div class="flow-pager no-print">
+      <div class="container flow-pager-in">
+        <div class="flow-pager-meta"><b>3 / 5 단계</b> · 순서대로 확인하고 다음 단계로 넘어가세요</div>
+        <div class="flow-pager-btns"><button type="button" class="btn btn--outline" data-flow-go="2">← 이전: 시안 · 제작상품</button><button type="button" class="btn btn--primary" data-flow-go="4">다음 단계: 견적 시뮬레이터 →</button></div>
+      </div>
+    </div>
+  </div>
 
+  <div class="flow-panel" data-flow-step="4" hidden>
   <!-- ═══════════════════════ 견적 시뮬레이터 ═══════════════════════ -->
   <section class="mk-sec mk-sec--soft mk-sim-sec" id="simulator">
     <div class="container">
@@ -2104,161 +2416,22 @@ button,select,input,textarea{ font-family:inherit; }
 
     </div><!-- /sim-grid -->
   </section>
-
-  <!-- ═══════════════════════ 제작 상품 ═══════════════════════ -->
-  <section class="mk-sec" id="products">
-    <div class="container">
-      <div class="mk-sec-head">
-        <div class="eyebrow">Products · 영상 제작 상품</div>
-        <h2 class="mk-sec-title">15초 AI 광고영상, 세 가지 등급으로</h2>
-        <p class="mk-sec-lead">모든 상품은 사진 3~5장과 문구만으로 제작됩니다. 필요한 옵션만 골라 더할 수 있습니다.</p>
-      </div>
-
-      <div class="mk-promo-banner mk-promo-banner--products"><b>15초 기본 영상 A·B·C·D는 모두 108,900원(VAT 포함) · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료 제작!</b> <span>아래 스탠다드·프리미엄은 멀티포맷·시리즈 패키지 옵션입니다. 기본 15초 영상은 아래 베이직(108,900원 · VAT 포함) 주문 버튼으로 A·B·C·D 시안 중 골라 주세요.</span></div>
-
-      <p class="mk-pay-note" id="pay-note"><b>비대면 주문 · 입금 · 세금계산서 안내</b> — 견적 확인 후 <b>무통장 입금(계좌이체)</b>하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). <b>세금계산서 발행</b>이 필요한 경우 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 전자세금계산서를 발행해 드립니다.</p>
-
-      <div class="mk-prod-grid">
-        <article class="mk-prod-card">
-          <div class="mk-prod-tier">BASIC</div>
-          <h3 class="mk-prod-name">베이직 「15초 원컷」</h3>
-          <p class="mk-prod-for">처음 광고하는 매장에</p>
-          <div class="mk-prod-price"><b>108,900원</b><small>VAT 포함</small></div>
-          <ul class="mk-prod-features">
-            <li>사진 3~5장 · 문구 2줄로 제작</li>
-            <li>세로 1080×1920 · 15초</li>
-            <li>자막 · BGM 포함</li>
-            <li>수정 1회 · 48시간 시안</li>
-          </ul>
-          <div class="mk-prod-cta">
-            <a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=27" target="_blank" rel="noopener" class="btn btn--primary btn--block">주문·결제하기 <span class="arr">→</span></a>
-            <a class="mk-prod-subcta" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡으로 먼저 문의하기</a>
-          </div>
-        </article>
-
-        <article class="mk-prod-card">
-          <div class="mk-prod-tier">STANDARD</div>
-          <h3 class="mk-prod-name">스탠다드 「멀티포맷」</h3>
-          <p class="mk-prod-for">여러 매체에 한 번에 쓸 때</p>
-          <div class="mk-prod-price"><b>273,900원</b><small>VAT 포함</small></div>
-          <ul class="mk-prod-features">
-            <li>베이직 전체 포함</li>
-            <li>AI 성우 나레이션</li>
-            <li>3종 규격 (세로 · 가로 16:9 · 릴스/쇼츠 9:16)</li>
-            <li>로고 · 위치 엔딩 카드</li>
-            <li>수정 1회 · 48~72시간 시안</li>
-          </ul>
-          <div class="mk-prod-cta">
-            <a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=28" target="_blank" rel="noopener" class="btn btn--primary btn--block">주문·결제하기 <span class="arr">→</span></a>
-            <a class="mk-prod-subcta" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡으로 먼저 문의하기</a>
-          </div>
-        </article>
-
-        <article class="mk-prod-card">
-          <div class="mk-prod-tier">PREMIUM</div>
-          <h3 class="mk-prod-name">프리미엄 「시리즈 패키지」</h3>
-          <p class="mk-prod-for">브랜드 무드와 시리즈가 필요할 때</p>
-          <div class="mk-prod-price"><b>539,000원</b><small>VAT 포함</small></div>
-          <ul class="mk-prod-features">
-            <li>15초 광고영상 2편 (다른 첫 3초 훅)</li>
-            <li>AI 성우 · 3종 규격 · 로고·위치 엔딩 카드</li>
-            <li>수정 2회 · 카피 2안</li>
-            <li>심의 제출용 스틸컷·시안 파일</li>
-            <li>5~7영업일</li>
-          </ul>
-          <div class="mk-prod-cta">
-            <a href="https://ssonghui001.cafe24.com/shop2/product/detail.html?product_no=29" target="_blank" rel="noopener" class="btn btn--primary btn--block">주문·결제하기 <span class="arr">→</span></a>
-            <a class="mk-prod-subcta" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카톡으로 먼저 문의하기</a>
-          </div>
-        </article>
-      </div>
-
-      <div class="mk-opt-head">
-        <h3 class="mk-opt-title">추가 옵션 7종</h3>
-        <p class="mk-opt-sub">영상 제작 상품에 함께 담을 수 있는 옵션입니다. 표시 가격은 모두 VAT 포함 금액입니다.</p>
-      </div>
-      <div class="mk-opt-grid">
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">급행 24시간</div>
-          <p class="mk-opt-desc">24시간 우선 제작 · 하루 1건 한도</p>
-          <div class="mk-opt-price">42,900원 <small>VAT 포함</small></div>
-        </div>
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">추가 편 · 15초</div>
-          <p class="mk-opt-desc">같은 소재로 다른 훅·문구 1편 추가</p>
-          <div class="mk-opt-price">97,900원 <small>VAT 포함</small></div>
-        </div>
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">추가 규격 변환</div>
-          <p class="mk-opt-desc">1:1 · IPTV 등 추가 규격 1종 변환</p>
-          <div class="mk-opt-price">31,900원 <small>VAT 포함</small></div>
-        </div>
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">추가 수정 1회</div>
-          <p class="mk-opt-desc">문구·자막·사진 순서·색상·로고·음량</p>
-          <div class="mk-opt-price">20,900원 <small>VAT 포함</small></div>
-        </div>
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">AI 성우 나레이션</div>
-          <p class="mk-opt-desc">베이직에 AI 성우 나레이션만 추가</p>
-          <div class="mk-opt-price">42,900원 <small>VAT 포함</small></div>
-        </div>
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">정기 소재 구독 (월)</div>
-          <p class="mk-opt-desc">매월 새 15초 광고영상 1편 교체</p>
-          <div class="mk-opt-price">97,900원 / 월 <small>VAT 포함</small></div>
-        </div>
-        <div class="mk-opt-card">
-          <div class="mk-opt-name">의료광고 심의 대응</div>
-          <p class="mk-opt-desc">심의용 시안·근거 문구 정리 · 조건부 승인 수정 1회 대응</p>
-          <div class="mk-opt-price">108,900원 <small>VAT 포함</small></div>
-        </div>
-      </div>
-
-      <p class="mk-sec-note">※ 주문·결제하기 버튼은 카페24 「애드 온 스튜디오」 공식 상품 상세·결제 페이지로 연결됩니다(무통장 입금 즉시 가능, 카드결제 PG 심사 중). 표시 가격은 모두 <b>VAT 포함 금액</b>입니다. <b>시안 A·B·C·D 4종은 모두 108,900원(VAT 포함)</b>이며 4개 시안 카드의 주문 버튼도 모두 베이직 결제 페이지로 연결됩니다. 스탠다드(멀티포맷 · VAT 포함 273,900원)와 프리미엄(시리즈 패키지 · VAT 포함 539,000원)은 추가 옵션 상품입니다. <b>매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 영상 제작비 108,900원(VAT 포함) 무료(−108,900원)가 시뮬레이터 견적에 자동 적용됩니다.</b></p>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════ 4단계 프로세스 ═══════════════════════ -->
-  <section class="mk-sec mk-sec--soft" id="process">
-    <div class="container">
-      <div class="mk-sec-head">
-        <div class="eyebrow">Process · 진행 절차</div>
-        <h2 class="mk-sec-title">문의 → 단지·시안 선택 → 제작 → 송출</h2>
-        <p class="mk-sec-lead">네 단계면 끝납니다. 처음에는 업종과 지역만 알려 주셔도 됩니다.</p>
-      </div>
-      <div class="mk-process-grid">
-        <div class="mk-step">
-          <span class="mk-step-n">1</span>
-          <h3>문의</h3>
-          <p>카카오톡 1:1 채팅으로 업종·지역·예산을 알려 주세요. 시뮬레이터 견적서를 그대로 붙여넣어도 됩니다.</p>
-        </div>
-        <div class="mk-step">
-          <span class="mk-step-n">2</span>
-          <h3>단지 · 시안 선택</h3>
-          <p>시뮬레이터로 단지·매체·기간을 확인하고, A·B·C·D 중 우리 가게에 맞는 시안을 고릅니다.</p>
-        </div>
-        <div class="mk-step">
-          <span class="mk-step-n">3</span>
-          <h3>제작</h3>
-          <p>사진 3~5장과 문구를 바탕으로 15초 영상을 제작합니다. 베이직은 48시간 시안, 급행 24시간 옵션도 있습니다.</p>
-        </div>
-        <div class="mk-step">
-          <span class="mk-step-n">4</span>
-          <h3>입금 · 세금계산서 · 송출</h3>
-          <p>견적 확인 후 <b>무통장 입금(계좌이체)</b>하시면 제작·송출에 착수합니다(PG 심사 완료 후 카드 결제 순차 오픈). 입금 후 사업자정보를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드리며, 매체 집행 금액 110만 원 이상(VAT 포함) 시 영상 제작비 108,900원(VAT 포함)은 자동 무료입니다. (송출일 기준 <b>D-3 소재 전달 · D-2 편성 마감</b>)</p>
-        </div>
+    <div class="flow-pager no-print">
+      <div class="container flow-pager-in">
+        <div class="flow-pager-meta"><b>4 / 5 단계</b> · 순서대로 확인하고 다음 단계로 넘어가세요</div>
+        <div class="flow-pager-btns"><button type="button" class="btn btn--outline" data-flow-go="3">← 이전: 단지 지도</button><button type="button" class="btn btn--primary" data-flow-go="5">다음 단계: FAQ · 상담신청 →</button></div>
       </div>
     </div>
-  </section>
+  </div>
 
+  <div class="flow-panel" data-flow-step="5" hidden>
   <!-- ═══════════════════════ FAQ ═══════════════════════ -->
   <section class="mk-sec" id="faq">
     <div class="container">
       <div class="mk-sec-head">
         <div class="eyebrow">FAQ · 자주 묻는 질문</div>
         <h2 class="mk-sec-title">자주 묻는 질문</h2>
-        <p class="mk-sec-lead">더 궁금한 점은 카카오톡 1:1 채팅 또는 아래 상담 폼으로 편하게 물어보세요. 전화 상담은 운영하지 않습니다.</p>
+        <p class="mk-sec-lead">더 궁금한 점은 카카오톡 1:1 채팅 또는 아래 상담 폼으로 편하게 물어보세요. 카카오톡·채팅 중심으로 우선 안내드리며 필요 시 유선 연락도 가능합니다.</p>
       </div>
       <div class="mk-faq-list">
         <details class="mk-faq-item">
@@ -2290,8 +2463,8 @@ button,select,input,textarea{ font-family:inherit; }
           <div class="mk-faq-a">아파트 엘리베이터TV는 전 연령(어린이·청소년 포함)이 시청하는 매체이므로 <b>주류·일반 게임·대부업·국제결혼·고위험성 투자·과도한 노출/혐오·허위/과장</b> 광고는 송출이 제한되며, 의료광고는 의료광고 심의필증이 필요합니다. 모든 소재는 매체사 사전 심의(D-2) 후 송출됩니다.</div>
         </details>
         <details class="mk-faq-item">
-          <summary><span class="mk-faq-q">Q8</span><span class="mk-faq-qtext">전화로는 상담할 수 없나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
-          <div class="mk-faq-a">전화 상담은 운영하지 않습니다. 카카오톡 채널 1:1 채팅으로만 상담하며, 평일·주말 모두 접수 순서대로 5분 내 안내해 드립니다.</div>
+          <summary><span class="mk-faq-q">Q8</span><span class="mk-faq-qtext">유선 상담도 가능한가요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+          <div class="mk-faq-a">카카오톡 채널 1:1 채팅 중심으로 평일·주말 모두 접수 순서대로 5분 내 안내해 드리며, 필요 시 유선으로 연락드릴 수 있습니다.</div>
         </details>
         <details class="mk-faq-item" hidden>
           <summary><span class="mk-faq-q">Q9</span><span class="mk-faq-qtext">견적 금액에 포함된 진행·운영비는 어떻게 적용되나요?</span><svg class="mk-faq-chev" viewBox="0 0 20 20" aria-hidden="true"><path d="M5 7.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
@@ -2310,10 +2483,10 @@ button,select,input,textarea{ font-family:inherit; }
     <div class="container inq-grid">
       <div class="inq-copy">
         <div class="eyebrow">CHAT CONSULTING · 카톡·채팅 전용</div>
-        <h2 class="inq-title">전화 없이, <span class="accent">카톡·채팅으로</span><br>5분 내 견적 안내</h2>
+        <h2 class="inq-title">편하게, <span class="accent">카톡·채팅으로</span><br>5분 내 견적 안내</h2>
         <p class="inq-lead">시뮬레이터에서 고른 단지·매체·기간·옵션·총액이 아래 상담 내용에 자동으로 채워집니다. 시뮬레이터 금액은 참고 견적이며, 연락처와 간단한 내용만 남겨 주시면 <b>실제 진행 가능한 단지 조회</b>와 함께 채팅으로 가능 일정과 <b>확정 견적</b>을 안내해 드립니다.</p>
         <ul class="inq-points">
-          <li><b>전화 통화 없이</b> 카카오톡·채팅으로만 진행합니다.</li>
+          <li><b>카톡·채팅 중심 응대</b> — 카카오톡·채팅으로 우선 안내드리며 필요 시 유선 연락을 드릴 수 있습니다.</li>
           <li><b>견적서 자동 정리</b> — 선택한 단지·매체·기간·총액이 그대로 전달됩니다.</li>
           <li><b>실제 진행 가능 단지 조회</b> — 단지별 관리사무소 규정·매체 운영 현황에 따라 가능/불가 단지와 세부 조건(접수비·부착 방식·촬영비)이 달라, 상담 시 확인해 확정 견적을 안내해 드립니다.</li>
         </ul>
@@ -2330,7 +2503,7 @@ button,select,input,textarea{ font-family:inherit; }
       <form class="inq-form" id="inquiry-form" novalidate>
         <div class="inq-form-head">
           <h3>채팅 상담 신청</h3>
-          <span class="tag-neutral">전화 상담 미운영</span>
+          <span class="tag-neutral">카톡·채팅 중심 응대</span>
         </div>
         <div class="if-grid">
           <label class="field">
@@ -2356,7 +2529,7 @@ button,select,input,textarea{ font-family:inherit; }
         </div>
         <label class="check-field">
           <input type="checkbox" id="inq-agree">
-          <span>상담을 위해 입력한 내용이 담당자에게 전달되는 것에 동의합니다. (전화 연락은 하지 않습니다.)</span>
+          <span>상담을 위해 입력한 내용이 담당자에게 전달되는 것에 동의합니다. (카톡·채팅으로 우선 안내드리며 필요 시 유선 연락드릴 수 있습니다.)</span>
         </label>
         <div class="if-actions">
           <button type="submit" class="btn btn--primary btn--block btn--lg">채팅 상담 신청 접수</button>
@@ -2369,7 +2542,7 @@ button,select,input,textarea{ font-family:inherit; }
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
           </div>
           <h4>상담 신청 내용이 준비되었습니다</h4>
-          <p>아래 <b>견적 요약</b>을 복사한 뒤 카카오톡 채널 1:1 채팅 또는 이메일로 보내주시면 접수됩니다. 전화 없이 채팅으로 5분 내 안내해 드립니다.</p>
+          <p>아래 <b>견적 요약</b>을 복사한 뒤 카카오톡 채널 1:1 채팅 또는 이메일로 보내주시면 접수됩니다. 카톡·채팅으로 5분 내 안내해 드립니다.</p>
           <div class="ifs-actions">
             <button type="button" class="btn btn--primary" data-action="kakao">견적 요약 복사 · 카톡 보내기</button>
             <a class="btn btn--outline" id="ifs-mail" href="mailto:aflow.songhui@gmail.com">이메일로 보내기</a>
@@ -2381,7 +2554,13 @@ button,select,input,textarea{ font-family:inherit; }
       </form>
     </div>
   </section>
-
+    <div class="flow-pager no-print">
+      <div class="container flow-pager-in">
+        <div class="flow-pager-meta"><b>5 / 5 단계</b> · 순서대로 확인하고 다음 단계로 넘어가세요</div>
+        <div class="flow-pager-btns"><button type="button" class="btn btn--outline" data-flow-go="4">← 이전: 견적 시뮬레이터</button><button type="button" class="btn btn--outline" data-flow-go="1">처음으로 (1단계)</button></div>
+      </div>
+    </div>
+  </div>
 </main>
 
 <!-- ═══════════════════════ 플로팅 상담 바 (PC) ═══════════════════════ -->
@@ -2425,7 +2604,7 @@ button,select,input,textarea{ font-family:inherit; }
           <ul>
             <li><a href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡 1:1 채팅</a></li>
             <li><a href="mailto:aflow.songhui@gmail.com">aflow.songhui@gmail.com</a></li>
-            <li><span>전화 상담 미운영 · 카톡/채팅 전용</span></li>
+            <li><span>카톡·채팅 중심 응대</span></li>
           </ul>
         </div>
       </div>
@@ -2436,7 +2615,7 @@ button,select,input,textarea{ font-family:inherit; }
       <span><b>사업자등록번호</b> 708-16-02554</span>
       <span><b>통신판매업 신고</b> 2026-전북순창-22호</span>
       <span><b>사업장 주소</b> 56001 전북특별자치도 순창군 복흥면 화양로 285 1층</span>
-      <span><b>대표 전화</b> 1551-0541 <small>(전화 상담 미운영 · 카톡/채팅 전용)</small></span>
+      <span><b>대표 전화</b> 1551-0541 <small>(카톡·채팅 중심 응대)</small></span>
       <span><b>이메일</b> <a href="mailto:aflow.songhui@gmail.com">aflow.songhui@gmail.com</a></span>
     </div>
     <div class="footer-bottom">
@@ -4324,7 +4503,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       '<a class="btn btn--primary btn--block" href="' + esc(CFG.KAKAO_CHAT_URL || 'https://pf.kakao.com/_xoHMkX/chat') + '" target="_blank" rel="noopener">카카오톡으로 실제 진행 가능 단지 조회 · 확정 견적 문의</a>' +
       '<button type="button" class="btn btn--outline btn--block" data-action="inquire">문의폼으로 확정 견적 문의 (견적 자동 첨부)</button>' +
       '</div>' +
-      '<div class="qc-chatline">전화 없이 카톡·채팅으로 5분 내 견적 안내</div>' +
+      '<div class="qc-chatline">카톡·채팅으로 5분 내 견적 안내</div>' +
       '</div>' +
       '<div class="qc-foot">' +
       '<div class="qc-actions">' +
@@ -4434,7 +4613,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       (q.promoDisc > 0 ? '<div><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
       '<div class="grand"><span>최종 예상 총액 (VAT 포함)</span><b>' + fmt(q.total) + '원</b></div></div>' +
       '<div class="pd-note">※ 본 견적은 매체별 기준 단가를 바탕으로 계산한 <b>참고 견적(예상 견적)</b>입니다. 표시 금액은 모두 <b>진행·운영비 포함 · VAT 포함</b> 금액으로 안내합니다. 매일 <b>06:00~24:00 (18시간 운영 · 일 90~100회↑)</b> 송출되며, 포커스미디어(ELEVATOR TV)는 <b>4주(매주 월요일 시작~4째주 일요일 종료)를 1달 기준</b>으로, 타운보드 등 그 외 매체는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다(소재 마감 D-3~D-2 영업일). 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 자동 무료(−108,900원)가 적용됩니다. 실제 설치 여부, 최소 집행 금액(엘리베이터TV 매체사별 30만원), 최종 확정 단가는 상담 시 안내됩니다(강남·서초·송파 타운보드S는 구 단위 패키지 판매만 가능).<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다.</div>' +
-      '<div class="pd-foot"><span>애드 온 스튜디오 · 에이플로우 (사업자등록번호 708-16-02554 · 통신판매업 2026-전북순창-22호)</span><span>전화 상담 미운영 · 카톡/채팅 전용 · ' + esc(CFG.EMAIL || 'aflow.songhui@gmail.com') + '</span></div>' +
+      '<div class="pd-foot"><span>애드 온 스튜디오 · 에이플로우 (사업자등록번호 708-16-02554 · 통신판매업 2026-전북순창-22호)</span><span>카톡·채팅 중심 응대 · ' + esc(CFG.EMAIL || 'aflow.songhui@gmail.com') + '</span></div>' +
       '</div>';
   }
 
@@ -4540,7 +4719,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       var mailto = 'mailto:' + (CFG.EMAIL || 'aflow.songhui@gmail.com') + '?subject=' + encodeURIComponent('[애드 온 스튜디오] 견적 상담 ' + quoteNo) + '&body=' + encodeURIComponent(summary);
       openModal('견적 요약 복사 · 카톡 보내기',
         '<p><b>견적 요약을 클립보드에 ' + (ok ? '복사했습니다' : '준비했습니다') + '.</b> 카카오톡 상담 채널이 연결되면 이 버튼으로 바로 채팅이 열립니다.</p>' +
-        '<p>지금은 아래 <b>견적 요약을 복사해</b> 카카오톡 채널 ‘애드 온 스튜디오’(또는 이메일)에 붙여넣어 보내주시면 <b>전화 없이 채팅으로 5분 내</b> 가능 일정과 확정 견적을 안내해 드립니다.</p>' +
+        '<p>지금은 아래 <b>견적 요약을 복사해</b> 카카오톡 채널 ‘애드 온 스튜디오’(또는 이메일)에 붙여넣어 보내주시면 <b>카톡·채팅으로 5분 내</b> 가능 일정과 확정 견적을 안내해 드립니다.</p>' +
         '<div class="modal-actions">' +
         '<a class="btn btn--primary btn--sm" href="' + mailto + '">이메일로 보내기</a>' +
         '<button type="button" class="btn btn--outline btn--sm" data-action="copy-again">견적 요약 다시 복사</button>' +
@@ -4560,6 +4739,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     $$('.if-grid, #inquiry-form > .field, .check-field, .if-actions', form).forEach(function (el) { el.hidden = false; });
     toast('선택한 견적이 상담 내용에 자동 입력되었습니다');
     closeSheet();
+    if (window.__adonFlow) window.__adonFlow.goTo('#inquiry');
     var target = $('#inquiry');
     if (target && target.scrollIntoView) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
     setTimeout(function () { var c = $('#inq-contact'); if (c) c.focus({ preventScroll: true }); }, 350);
@@ -4984,5 +5164,134 @@ window.__SUPABASE_CONFIG__ = {
 </script>
 <script src="assets/vendor/supabase/supabase.min.js"></script>
 <script src="assets/auth-db-draft.js"></script>
+
+<script>
+(function () {
+  var panels = Array.prototype.slice.call(document.querySelectorAll('.flow-panel[data-flow-step]'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.flow-tab[data-flow-go]'));
+  var allBtn = document.getElementById('flow-all-toggle');
+  if (!panels.length) return;
+
+  var currentStep = 1;
+  var showAll = false;
+
+  function stepOfHash(hash) {
+    if (!hash || hash === '#top') return 1;
+    var id = hash.replace(/^#/, '');
+    var el = document.getElementById(id);
+    if (!el) return null;
+    var panel = el.closest ? el.closest('.flow-panel[data-flow-step]') : null;
+    return panel ? Number(panel.getAttribute('data-flow-step')) : null;
+  }
+
+  function activateMap() {
+    if (window.__PUBLIC_MAP__ && window.__PUBLIC_MAP__.ensure) {
+      window.__PUBLIC_MAP__.ensure();
+      setTimeout(function () {
+        var m = window.__PUBLIC_MAP__.state && window.__PUBLIC_MAP__.state.map;
+        if (m && m.invalidateSize) m.invalidateSize();
+      }, 90);
+    }
+    setTimeout(function () { window.dispatchEvent(new Event('resize')); }, 100);
+  }
+
+  function setStep(step, opts) {
+    opts = opts || {};
+    step = Math.max(1, Math.min(5, Number(step) || 1));
+    currentStep = step;
+    if (showAll) {
+      showAll = false;
+      document.body.classList.remove('flow-all');
+      if (allBtn) { allBtn.setAttribute('aria-pressed', 'false'); allBtn.textContent = '전체 한 번에 보기'; }
+    }
+    panels.forEach(function (p) {
+      var s = Number(p.getAttribute('data-flow-step'));
+      var active = (s === step);
+      p.hidden = !active;
+      p.classList.toggle('is-active', active);
+    });
+    tabs.forEach(function (t) {
+      var s = Number(t.getAttribute('data-flow-go'));
+      var active = (s === step);
+      t.classList.toggle('is-active', active);
+      t.classList.toggle('is-done', s < step);
+      t.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    if (step === 3) activateMap();
+    if (!opts.noScroll) {
+      var bar = document.getElementById('flow-bar');
+      var topY = bar ? Math.max(0, bar.offsetTop - 70) : 0;
+      window.scrollTo({ top: opts.targetEl ? undefined : topY, behavior: 'smooth' });
+      if (opts.targetEl && opts.targetEl.scrollIntoView) {
+        setTimeout(function () { opts.targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 40);
+      }
+    }
+  }
+
+  function goTo(hash) {
+    var step = stepOfHash(hash);
+    if (!step) return false;
+    var id = (hash || '').replace(/^#/, '');
+    var el = id && id !== 'top' ? document.getElementById(id) : null;
+    setStep(step, { targetEl: el });
+    return true;
+  }
+
+  document.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('[data-flow-go]') : null;
+    if (btn) {
+      e.preventDefault();
+      setStep(Number(btn.getAttribute('data-flow-go')));
+      return;
+    }
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (a) {
+      var href = a.getAttribute('href');
+      if (href && href.length > 1) {
+        var step = stepOfHash(href);
+        if (step) {
+          e.preventDefault();
+          var mm = document.getElementById('mk-mobile-menu');
+          var mt = document.getElementById('mk-nav-toggle');
+          if (mm && mm.classList.contains('is-open')) {
+            mm.classList.remove('is-open');
+            if (mt) mt.setAttribute('aria-expanded', 'false');
+          }
+          goTo(href);
+          if (history && history.replaceState) history.replaceState(null, '', href);
+        }
+      }
+    }
+  });
+
+  if (allBtn) {
+    allBtn.addEventListener('click', function () {
+      showAll = !showAll;
+      document.body.classList.toggle('flow-all', showAll);
+      allBtn.setAttribute('aria-pressed', showAll ? 'true' : 'false');
+      allBtn.textContent = showAll ? '단계별로 보기' : '전체 한 번에 보기';
+      if (showAll) {
+        panels.forEach(function (p) { p.hidden = false; });
+        activateMap();
+      } else {
+        setStep(currentStep, { noScroll: true });
+      }
+    });
+  }
+
+  window.addEventListener('hashchange', function () {
+    if (location.hash) goTo(location.hash);
+  });
+
+  if (location.hash && stepOfHash(location.hash)) {
+    goTo(location.hash);
+  } else {
+    setStep(1, { noScroll: true });
+  }
+
+  window.__adonFlow = { setStep: setStep, goTo: goTo, getStep: function () { return currentStep; } };
+})();
+</script>
+
 </body>
 </html>
