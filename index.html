@@ -24,6 +24,7 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Organization","name":"애드 온 스튜디오","alternateName":"에이플로우","legalName":"에이플로우","description":"아파트 엘리베이터TV 송출 견적과 15초 AI 광고영상 제작을 한 곳에서 제공하는 스튜디오. 상담은 카카오톡·채팅 전용입니다.","email":"aflow.songhui@gmail.com","address":{"@type":"PostalAddress","postalCode":"56001","streetAddress":"전북특별자치도 순창군 복흥면 화양로 285 1층","addressCountry":"KR"}}
 </script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style id="sim-style">
 /* ═══════════════════════════════════════════════════════════════════════
    애드 온 스튜디오 — 지역·단지 직접 선택 견적 시뮬레이터
@@ -1123,6 +1124,160 @@ body.flow-all .flow-pager { display: none !important; }
   .ind-msgs { grid-template-columns: 1fr; }
 }
 
+
+/* ═══════════════════════ B안: 볼드 미디어 하이콘트라스트 + GmarketSans/Pretendard ═══════════════════════ */
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --font-display: 'GmarketSans', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', sans-serif;
+  --signal-yellow: #FACC15;
+  --signal-yellow-hover: #EAB308;
+}
+body {
+  font-family: "Pretendard Variable", Pretendard, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  font-size: 15.5px;
+  background: #F1F5F9;
+}
+.mk-hero-title, .mk-sec-title, .brand-name, .step-title, .qc-total .grand b,
+.mk-hero-stat b, .ind-card-title, .mk-svc-card h3, .mk-media-card h3 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+}
+.site-header {
+  background: rgba(255, 255, 255, .97);
+  border-bottom: 2px solid #E2E8F0;
+}
+
+/* B안 히어로: 딥네이비→일렉트릭블루 + 시그널 옐로우 */
+.mk-hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 48%, #1D4ED8 100%) !important;
+  color: #FFFFFF !important;
+  border-bottom: 0 !important;
+  padding: 44px 0 38px !important;
+}
+.mk-hero-eyebrow {
+  background: rgba(255, 255, 255, .12) !important;
+  border-color: rgba(255, 255, 255, .24) !important;
+  color: #FDE047 !important;
+}
+.mk-hero-eyebrow i { background: #FACC15 !important; }
+.mk-hero-title { color: #FFFFFF !important; font-weight: 700 !important; }
+.mk-hero-title .accent { color: #FACC15 !important; }
+.mk-hero-lead { color: #DBEAFE !important; font-size: 15.5px !important; }
+.mk-hero-badge {
+  background: rgba(255, 255, 255, .14) !important;
+  border: 1px solid rgba(255, 255, 255, .28) !important;
+  color: #FFFFFF !important;
+}
+.mk-hero-badge b { color: #FDE047 !important; }
+.mk-hero-cta .btn--primary {
+  background: #FACC15 !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px rgba(250, 204, 21, .28);
+}
+.mk-hero-cta .btn--primary:hover { background: #EAB308 !important; }
+.mk-hero-cta .btn--outline {
+  background: rgba(255, 255, 255, .1) !important;
+  border-color: rgba(255, 255, 255, .36) !important;
+  color: #FFFFFF !important;
+}
+.mk-hero-cta .btn--outline:hover { background: rgba(255, 255, 255, .2) !important; }
+.mk-hero-contact { color: #CBD5E1 !important; }
+.mk-hero-contact a { color: #FFFFFF !important; }
+.mk-hero-quick {
+  background: rgba(15, 23, 42, .62) !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+  color: #FFFFFF !important;
+}
+.mk-hq-tag { color: #FACC15 !important; }
+.mk-hq-title { color: #FFFFFF !important; }
+.mk-hq-sub { color: #CBD5E1 !important; }
+.mk-hero-quick .btn--primary { background: #FACC15 !important; color: #0F172A !important; font-weight: 800 !important; }
+.mk-hero-quick .btn--outline { background: transparent !important; border-color: rgba(255,255,255,.35) !important; color: #fff !important; }
+.mk-hero-stats { gap: 10px; }
+.mk-hero-stat {
+  background: rgba(255, 255, 255, .1) !important;
+  border: 1px solid rgba(255, 255, 255, .2) !important;
+}
+.mk-hero-stat b { color: #FACC15 !important; }
+.mk-hero-stat span { color: #E2E8F0 !important; }
+.mk-hero-asof { color: #CBD5E1 !important; }
+
+/* B안 단계 진행 바 */
+.flow-bar {
+  background: rgba(255, 255, 255, .97) !important;
+  border-bottom: 2px solid #E2E8F0 !important;
+}
+.flow-tab {
+  border-radius: 10px !important;
+  border: 1.5px solid #CBD5E1 !important;
+  font-weight: 800 !important;
+}
+.flow-tab.is-active {
+  background: #1D4ED8 !important;
+  border-color: #1D4ED8 !important;
+  color: #FFFFFF !important;
+}
+.flow-tab.is-active .ft-num {
+  background: #FACC15 !important;
+  color: #0F172A !important;
+}
+
+/* B안 견적 카드 다크 강조 + 시크릿 혜택 */
+.quote-card {
+  border: 2px solid #0F172A !important;
+  box-shadow: 0 14px 34px rgba(15, 23, 42, .12) !important;
+}
+.qc-head {
+  background: #0F172A !important;
+  color: #FFFFFF !important;
+}
+.qc-head h3, .qc-head span { color: #FFFFFF !important; }
+.qc-total {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border-radius: 12px !important;
+  padding: 14px !important;
+}
+.qc-total > div span { color: #CBD5E1 !important; }
+.qc-total > div b { color: #FFFFFF !important; }
+.qc-total .grand { border-top-color: rgba(255,255,255,.16) !important; }
+.qc-total .grand span { color: #FFFFFF !important; }
+.qc-total .grand b { color: #FACC15 !important; font-size: 22px !important; }
+.qc-secret {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: rgba(250, 204, 21, .14);
+  border: 1px solid rgba(250, 204, 21, .4);
+  font-size: 12px;
+  color: #FEF08A;
+}
+.qc-secret b { color: #FACC15; font-weight: 800; white-space: nowrap; }
+.qc-foot .btn--primary {
+  background: #FACC15 !important;
+  color: #0F172A !important;
+  font-weight: 800 !important;
+}
+.qc-foot .btn--primary:hover { background: #EAB308 !important; }
+
 </style>
 <style id="marketing-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -1741,7 +1896,7 @@ body.flow-all .flow-pager { display: none !important; }
       <a href="#map">단지 지도</a>
       <a href="#simulator">견적 계산</a>
       <a href="#inquiry">FAQ · 상담</a>
-      <a href="points.html">포인트 지갑</a>
+      <a href="points.html">시크릿 혜택</a>
     </nav>
 
     <div class="header-actions">
@@ -1770,7 +1925,7 @@ body.flow-all .flow-pager { display: none !important; }
       <a href="#simulator">4. 견적 시뮬레이터</a>
       <a href="#faq">5. 자주 묻는 질문</a>
       <a href="#inquiry">5. 카톡·채팅 상담</a>
-      <a href="points.html">포인트 지갑 · 사용/교환</a>
+      <a href="points.html">시크릿 혜택 (계약 고객 전용)</a>
     </nav>
     <div class="mk-mm-actions">
       <a class="btn btn--outline" href="https://pf.kakao.com/_xoHMkX/chat" target="_blank" rel="noopener">카카오톡 1:1 상담</a>
@@ -1897,7 +2052,7 @@ body.flow-all .flow-pager { display: none !important; }
         <p class="mk-sec-lead">승강기 내부·대기공간의 디지털 모니터에 15초 광고영상을 반복 송출합니다. 전국 6,326개 매칭 단지의 설치 대수와 단가를 바로 확인하세요.</p>
       </div>
 
-      <div class="mk-promo-banner"><b>시안 A·B·C·D 모두 108,900원 (VAT 포함)</b> · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 <b>영상 제작비 108,900원(VAT 포함) 무료!</b> <span>엘리베이터TV 매체 집행 금액이 110만 원 이상(VAT 포함)이면 시뮬레이터 견적에서 자동 적용되며, <b>부가세 제외 10% 무상 포인트 적립과 중복 적용</b>됩니다.</span></div>
+      <div class="mk-promo-banner"><b>시안 A·B·C·D 모두 108,900원 (VAT 포함)</b> · 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 <b>영상 제작비 108,900원(VAT 포함) 무료!</b> <span>엘리베이터TV 매체 집행 금액이 110만 원 이상(VAT 포함)이면 시뮬레이터 견적에서 자동 적용되며, <b>계약 확정 고객님께는 비공개 시크릿 혜택이 별도 제공됩니다(상담 시 안내).</b></span></div>
 
       <div class="mk-media-grid">
         <article class="mk-media-card">
@@ -4713,6 +4868,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       (q.addonList > 0 ? '<div><span>③ 영상 제작 · 옵션 <small>VAT 포함</small></span><b>' + fmt(q.addonListIncl) + '원</b></div>' : '') +
       (q.promoDisc > 0 ? '<div class="qc-promo-row"><span>🎁 매체 집행 금액 110만 원 이상(VAT 포함) 프로모션 (영상 제작비 무료)</span><b>−' + fmt(q.promoIncl) + '원</b></div>' : '') +
       '<div class="grand"><span>최종 예상 총액 <small>VAT 포함</small></span><b>' + fmt(q.total) + '원</b></div>' +
+      '<div class="qc-secret"><span>🔒 계약 확정 고객 시크릿 혜택</span><b>상담 시 별도 안내</b></div>' +
       '</div>' +
       '<p class="qc-note"><b>참고 견적 안내</b> — 표시 금액과 조건은 <b>참고 견적</b>이며, 모든 금액은 <b>진행·운영비 포함 · VAT 포함</b> 금액입니다. 매일 <b>06:00~24:00 (18시간 운영 · 일 90~100회↑)</b> 송출되며, 포커스미디어는 <b>4주(매주 월요일 시작~4째주 일요일 종료)</b>, 타운보드 등 그 외 매체는 <b>1개월(예: 1일 시작 시 말일, 3일 시작 시 익월 2일 종료)</b> 기준으로 산정합니다(소재 마감 D-3~D-2 영업일). 영상 제작은 시안 A·B·C·D 모두 108,900원(VAT 포함)이며, 매체 집행 금액 110만 원 이상(VAT 포함) 집행 시 무료(−108,900원)가 자동 적용됩니다.<br><b>입금 · 세금계산서 안내</b> — 결제는 <b>무통장 입금(계좌이체)</b>으로 진행되며(카드 결제는 PG 심사 후 오픈), 입금 후 카카오톡·채팅으로 사업자정보(사업자등록증 또는 사업자번호·상호·대표자·수신 이메일)를 전달해 주시면 <b>전자세금계산서</b>를 발행해 드립니다. 강남·서초·송파 타운보드S는 구 단위 패키지 상담 후 진행합니다.</p>' +
       '<div class="qc-consult">' +

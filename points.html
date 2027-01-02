@@ -8,6 +8,7 @@
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
 <style>
 :root{
   --navy:#0F172A; --ink:#0F172A; --ink-2:#334155; --muted:#64748B; --faint:#94A3B8;
@@ -102,6 +103,36 @@ th{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg-soft)
 .msg--err{color:var(--red)}
 .msg--ok{color:var(--green)}
 .foot{margin:36px 0 28px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansMedium.woff') format('woff');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'GmarketSans';
+  src: url('https://cdn.jsdelivr.net/gh/projectnoonnu/noonfonts_2001@1.1/GmarketSansBold.woff') format('woff');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+h1, .card h2, .brand { font-family: 'GmarketSans', 'Pretendard Variable', sans-serif; }
+.hero {
+  background: linear-gradient(135deg, #0F172A 0%, #1E3A8A 55%, #1D4ED8 100%);
+  color: #fff;
+  padding: 28px 24px;
+  border-radius: 20px;
+  margin-top: 18px;
+}
+.hero .eyebrow { background: rgba(250, 204, 21, .18); color: #FDE047; border: 1px solid rgba(250, 204, 21, .4); }
+.hero h1 { color: #fff; }
+.hero .lead { color: #DBEAFE; }
+.tab.is-on { background: #1D4ED8; border-color: #1D4ED8; color: #fff; }
+.btn--accent { background: #FACC15; color: #0F172A; font-weight: 800; }
+.btn--accent:hover { background: #EAB308; }
+
 </style>
 </head>
 <body>
@@ -121,7 +152,7 @@ th{font-size:11.5px;font-weight:700;color:var(--muted);background:var(--bg-soft)
 
 <main class="wrap">
   <section class="hero">
-    <span class="eyebrow">100% 무상 적립 전용 · 2트랙 포인트 리워드</span>
+    <span class="eyebrow">계약 고객 전용 · 비공개 시크릿 혜택 포털</span>
     <h1>내 포인트 지갑 &amp; 사용 · 교환</h1>
     <p class="lead">광고 집행 시 <b>부가세 제외 금액의 10%</b>가 무상 포인트로 적립됩니다. 다음 광고 결제 시 <b>1P = 1원</b>으로 차감하거나 사업자 리워드로 교환할 수 있습니다.</p>
   </section>
