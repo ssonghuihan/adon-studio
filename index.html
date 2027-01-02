@@ -1508,6 +1508,101 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
   #aoq-fab, .aoq-fab { display: none !important; }
 }
 
+
+/* ═══════════════════════ 단지 선택 3단계 칩 + 동별 묶음 + 체크박스 행 + 내 위치 주변 ═══════════════════════ */
+.sim-pick-sec { margin-bottom: 14px; }
+.sim-pick-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.sim-pick-label {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 800; color: #0F172A;
+}
+.sim-pick-badge {
+  display: inline-block; padding: 2px 7px; border-radius: 6px;
+  background: #EFF6FF; color: #1D4ED8; font-size: 11px; font-weight: 800;
+}
+.sim-chip-grid {
+  display: flex; flex-wrap: wrap; gap: 6px;
+}
+.sim-chip {
+  padding: 7px 12px; border-radius: 10px;
+  border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #334155;
+  font-size: 12.5px; font-weight: 700; cursor: pointer;
+  transition: all .14s ease;
+}
+.sim-chip:hover { border-color: #2563EB; color: #1D4ED8; }
+.sim-chip.is-on {
+  background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF;
+  box-shadow: 0 4px 10px rgba(29, 78, 216, .2);
+}
+.sim-near-btn, .map-near-btn {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid #1D4ED8; background: #EFF6FF; color: #1D4ED8;
+  font-size: 12px; font-weight: 800; cursor: pointer; white-space: nowrap;
+}
+.sim-near-btn.is-on, .map-near-btn.is-on {
+  background: #1D4ED8; color: #FFFFFF;
+}
+.sim-media-tabs {
+  display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 8px;
+}
+.sim-media-tab {
+  padding: 6px 12px; border-radius: 999px;
+  border: 1.5px solid #CBD5E1; background: #FFFFFF; color: #475569;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+}
+.sim-media-tab.is-on {
+  background: #1D4ED8; border-color: #1D4ED8; color: #FFFFFF;
+}
+.dong-group-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; margin-top: 8px;
+  background: #F1F5F9; border-radius: 10px; border: 1px solid #CBD5E1;
+}
+.dong-group-head:first-child { margin-top: 0; }
+.dong-group-title { font-size: 13px; font-weight: 800; color: #0F172A; }
+.dong-group-title small { font-weight: 600; color: #64748B; margin-left: 4px; }
+.dong-all-btn {
+  padding: 4px 10px; border-radius: 8px;
+  border: 1.5px solid #1D4ED8; background: #FFFFFF; color: #1D4ED8;
+  font-size: 11.5px; font-weight: 800; cursor: pointer;
+}
+.dong-all-btn.is-all { background: #1D4ED8; color: #FFFFFF; }
+.result-item.is-checkrow {
+  display: flex; align-items: flex-start; justify-content: space-between; gap: 10px;
+  padding: 11px 12px; border-radius: 12px;
+  border: 1.5px solid #E2E8F0; background: #FFFFFF; cursor: pointer;
+}
+.result-item.is-checkrow.is-in {
+  border-color: #1D4ED8; background: #EFF6FF;
+}
+.rc-left { display: flex; align-items: flex-start; gap: 10px; min-width: 0; flex: 1; }
+.rc-chk {
+  flex: none; width: 18px; height: 18px; margin-top: 2px; border-radius: 5px;
+  border: 2px solid #94A3B8; background: #FFFFFF;
+  display: inline-grid; place-items: center; font-size: 12px; font-weight: 900; color: #FFFFFF;
+}
+.result-item.is-in .rc-chk {
+  background: #1D4ED8; border-color: #1D4ED8;
+}
+.rc-info { min-width: 0; }
+.rc-name { font-size: 13.5px; font-weight: 800; color: #0F172A; line-height: 1.35; }
+.rc-sub { font-size: 11.5px; color: #64748B; margin-top: 2px; }
+.rc-badges { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+.rc-badge {
+  display: inline-block; padding: 2px 7px; border-radius: 6px;
+  background: #DBEAFE; color: #1E40AF; font-size: 11px; font-weight: 700;
+}
+.rc-badge--dist { background: #FEF3C7; color: #92400E; }
+.rc-right { text-align: right; flex: none; }
+.rc-dong { font-size: 11.5px; font-weight: 700; color: #475569; }
+.rc-unit { font-size: 11px; color: #64748B; margin-top: 1px; }
+.rc-price { font-size: 14px; font-weight: 800; color: #1D4ED8; margin-top: 2px; }
+.rc-price small { font-size: 10.5px; font-weight: 600; color: #64748B; display: block; }
+
 </style>
 <style id="marketing-style">
 /* ═══════════════════════════════════════════════════════════════════════
@@ -2801,10 +2896,12 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
         </div>
         <div class="map-tabs" role="group" aria-label="매체별 보기">
           <button type="button" class="map-tab is-on" data-map-media="all" aria-pressed="true">전체</button>
-          <button type="button" class="map-tab" data-map-media="ev" aria-pressed="false">엘리베이터TV</button>
-          <button type="button" class="map-tab" data-map-media="post" aria-pressed="false" hidden>우편함 전단</button>
-          <button type="button" class="map-tab" data-map-media="board" aria-pressed="false" hidden>게시판 전단</button>
+          <button type="button" class="map-tab" data-map-media="tb" aria-pressed="false">타운보드</button>
+          <button type="button" class="map-tab" data-map-media="fm" aria-pressed="false">포커스미디어</button>
+          <button type="button" class="map-tab" data-map-media="mm" aria-pressed="false">미디어믿</button>
+          <button type="button" class="map-tab" data-map-media="ht" aria-pressed="false">현대HT</button>
         </div>
+        <button type="button" class="map-near-btn" id="map-near-btn" aria-pressed="false">📍 내 위치 주변</button>
       </div>
 
       <div class="map-legend" aria-label="핀 색상 범례">
@@ -2873,19 +2970,40 @@ h1, h2, h3, .mk-sec-title, .step-title, .mk-design-card h3, .mk-prod-card h3,
             <span class="step-meta" id="s1-meta"></span>
           </div>
 
-          <div class="filters">
-            <label class="sel">
-              <span class="sr-only">시·도 선택</span>
+          <div class="sim-pick-sec">
+            <div class="sim-pick-head">
+              <span class="sim-pick-label"><span class="sim-pick-badge">STEP 1</span> 광고할 지역을 선택하세요</span>
+              <button type="button" class="sim-near-btn" id="sim-near-btn" aria-pressed="false">📍 내 위치 주변 단지</button>
+            </div>
+            <div class="sim-chip-grid" id="sido-chips" role="group" aria-label="시·도 선택"></div>
+          </div>
+
+          <div class="sim-pick-sec" id="sgg-pick-sec">
+            <div class="sim-pick-head">
+              <span class="sim-pick-label"><span class="sim-pick-badge">STEP 2</span> 구·시를 선택하세요</span>
+            </div>
+            <div class="sim-chip-grid" id="sgg-chips" role="group" aria-label="시·군·구 선택"></div>
+          </div>
+
+          <div class="sim-pick-sec">
+            <div class="sim-pick-head">
+              <span class="sim-pick-label"><span class="sim-pick-badge">STEP 3</span> 광고할 아파트를 담으세요</span>
+            </div>
+            <div class="sr-only">
               <select id="f-sido" aria-label="시·도 선택"></select>
-            </label>
-            <label class="sel">
-              <span class="sr-only">시·군·구 선택</span>
               <select id="f-sgg" aria-label="시·군·구 선택"></select>
-            </label>
+            </div>
             <div class="search-box">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
-              <input id="f-q" type="search" placeholder="단지명·동 이름 검색 (예: 잠실리센츠, 목동)" autocomplete="off" aria-label="단지명 검색">
+              <input id="f-q" type="search" placeholder="아파트 이름·동 이름 검색 (예: 잠실리센츠, 면목동)" autocomplete="off" aria-label="단지명 검색">
               <button type="button" class="search-clear" id="f-clear" hidden aria-label="검색어 지우기">✕</button>
+            </div>
+            <div class="sim-media-tabs" id="sim-media-tabs" role="group" aria-label="매체사 필터">
+              <button type="button" class="sim-media-tab is-on" data-sim-media="all">전체</button>
+              <button type="button" class="sim-media-tab" data-sim-media="tb">타운보드</button>
+              <button type="button" class="sim-media-tab" data-sim-media="fm">포커스미디어</button>
+              <button type="button" class="sim-media-tab" data-sim-media="mm">미디어믿</button>
+              <button type="button" class="sim-media-tab" data-sim-media="ht">현대HT</button>
             </div>
           </div>
 
@@ -3341,7 +3459,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
 
   function computeInfo(i, AD, EVT) {
     var r = S.ROWS[i];
-    var info = { flags: 0, cat: 'none', ev: null, post: null, board: null, evPkg: false };
+    var info = { flags: 0, cat: 'none', ev: null, evProds: { tb: false, fm: false, mm: false, ht: false }, post: null, board: null, evPkg: false };
     /* 엘리베이터TV */
     if (EVT && EVT.d && EVT.d[i] && EVT.d[i].length) {
       var opts = EVT.d[i];
@@ -3350,10 +3468,13 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
         var m = 0, hasFocus = false, hasMonth = false;
         usable.forEach(function (o) {
           m += (+o.m || 0);
-          if (o.p === 'ev') hasFocus = true;
-          else hasMonth = true;
+          if (o.p === 'ev') { hasFocus = true; info.evProds.fm = true; }
+          else { hasMonth = true; }
+          if (o.p === 'ts' || o.p === 'tl') info.evProds.tb = true;
+          if (o.p === 'mm') info.evProds.mm = true;
+          if (o.p === 'ht') info.evProds.ht = true;
         });
-        if (m > 0) {
+        if (m > 0 || usable.length) {
           var fee = Math.round(m * MARKUP);
           info.ev = { monthly: inclVat(m) + inclVat(fee), hasFocus: hasFocus, hasMonth: hasMonth };
           info.flags |= 1;
@@ -3457,13 +3578,24 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   }
 
   /* ── 필터 ── */
+  function haversineKm(lat1, lon1, lat2, lon2) {
+    var R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function fmtDist(km) { return km < 1 ? Math.round(km * 1000) + 'm' : (Math.round(km * 10) / 10) + 'km'; }
+
   function matches(i) {
     var r = S.ROWS[i], inf = S.INFO[i], f = S.filter;
-    if (f.sido >= 0 && S.SGGS[r[1]][0] !== f.sido) return false;
-    if (f.sgg >= 0 && r[1] !== f.sgg) return false;
-    if (f.media === 'ev' && !(inf.flags & 1)) return false;
-    if (f.media === 'post' && !(inf.flags & 2)) return false;
-    if (f.media === 'board' && !(inf.flags & 4)) return false;
+    if (!(inf.flags & 1)) return false; // 매체 없는 단지 숨김
+    if (!S.near) {
+      if (f.sido >= 0 && S.SGGS[r[1]][0] !== f.sido) return false;
+      if (f.sgg >= 0 && r[1] !== f.sgg) return false;
+    }
+    if (f.media === 'tb' && !(inf.evProds && inf.evProds.tb)) return false;
+    if (f.media === 'fm' && !(inf.evProds && inf.evProds.fm)) return false;
+    if (f.media === 'mm' && !(inf.evProds && inf.evProds.mm)) return false;
+    if (f.media === 'ht' && !(inf.evProds && inf.evProds.ht)) return false;
     if (f.q) {
       var q = f.q;
       var hay = normQ(r[0]) + '|' + normQ(r[2]) + '|' + normQ(regionLabel(i));
@@ -3479,6 +3611,29 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var out = [];
     for (var i = 0; i < S.ROWS.length; i++) {
       if (S.COORDS[i] && matches(i)) out.push(i);
+    }
+    if (S.near) {
+      var dists = {};
+      out.forEach(function (idx) {
+        var c = S.COORDS[idx];
+        dists[idx] = haversineKm(S.near.lat, S.near.lng, c[0], c[1]);
+      });
+      out = out.filter(function (idx) { return dists[idx] <= 5; });
+      if (out.length < 10) {
+        out = [];
+        for (var j = 0; j < S.ROWS.length; j++) {
+          if (S.COORDS[j] && matches(j)) {
+            var cj = S.COORDS[j];
+            dists[j] = haversineKm(S.near.lat, S.near.lng, cj[0], cj[1]);
+            out.push(j);
+          }
+        }
+      }
+      out.sort(function (a, b) { return dists[a] - dists[b]; });
+      if (out.length > 60) out = out.slice(0, 60);
+      S.nearDists = dists;
+    } else {
+      S.nearDists = null;
     }
     S.filtered = out;
     var layers = [];
@@ -3507,6 +3662,36 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   }
 
   function renderList(list) {
+    var nearBtn = $('#map-near-btn');
+    if (nearBtn) {
+      nearBtn.addEventListener('click', function () {
+        if (S.near) {
+          S.near = null;
+          nearBtn.classList.remove('is-on');
+          nearBtn.setAttribute('aria-pressed', 'false');
+          if (S.nearMarker && S.map) { S.map.removeLayer(S.nearMarker); S.nearMarker = null; }
+          applyFilter({ fit: false });
+          return;
+        }
+        if (!navigator.geolocation) { alert('이 브라우저에서는 위치 기능을 지원하지 않습니다.'); return; }
+        nearBtn.textContent = '위치 확인 중…';
+        navigator.geolocation.getCurrentPosition(function (pos) {
+          nearBtn.textContent = '📍 내 위치 주변 (해제)';
+          nearBtn.classList.add('is-on');
+          nearBtn.setAttribute('aria-pressed', 'true');
+          S.near = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+          if (S.map) {
+            if (S.nearMarker) S.map.removeLayer(S.nearMarker);
+            S.nearMarker = L.circleMarker([S.near.lat, S.near.lng], { radius: 9, color: '#1D4ED8', fillColor: '#FACC15', fillOpacity: 1, weight: 3 }).addTo(S.map).bindPopup('내 현재 위치');
+            S.map.setView([S.near.lat, S.near.lng], 14);
+          }
+          applyFilter({ fit: false });
+        }, function () {
+          nearBtn.textContent = '📍 내 위치 주변';
+          alert('위치 권한을 허용해 주시면 내 주변 단지를 바로 찾아드립니다.');
+        }, { enableHighAccuracy: true, timeout: 8000 });
+      });
+    }
     var ul = $('#map-result-list');
     if (!ul) return;
     if (!list.length) { ul.innerHTML = '<li class="map-empty">조건에 맞는 단지가 없습니다. 검색어나 필터를 바꿔 보세요.</li>'; return; }
@@ -3522,7 +3707,8 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var max = 30;
     var html = arr.slice(0, max).map(function (i) {
       var r = S.ROWS[i];
-      return '<li><button type="button" data-map-row="' + i + '"><b>' + esc(r[0]) + '</b><span>' + esc(regionLabel(i)) + (r[2] ? ' · ' + esc(r[2]) : '') + ' · ' + fmt(r[3]) + '세대</span></button></li>';
+      var dTxt = (S.nearDists && S.nearDists[i] != null) ? ' · 📍 ' + fmtDist(S.nearDists[i]) : '';
+      return '<li><button type="button" data-map-row="' + i + '"><b>' + esc(r[0]) + dTxt + '</b><span>' + esc(regionLabel(i)) + (r[2] ? ' · ' + esc(r[2]) : '') + ' · ' + fmt(r[3]) + '세대</span></button></li>';
     }).join('');
     if (arr.length > max) html += '<li class="map-empty">… 외 ' + fmt(arr.length - max) + '곳 (검색어를 입력하면 좁혀집니다)</li>';
     ul.innerHTML = html;
@@ -4401,18 +4587,152 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
   }
 
   /* ── 렌더: 검색 필터/결과 ── */
+  state.evMedia = 'all';
+  state.near = null;
+  state.nearDists = null;
+  var SIM_COORDS = null;
+
+  function rowHasEv(i) {
+    var r = ROWS[i];
+    return avail({ rowIdx: i, custom: false, hh: r[3], flags: r[6] }, 'ev_tv').ok;
+  }
+  function rowMatchesEvMedia(i, filterKey) {
+    if (!filterKey || filterKey === 'all') return true;
+    var opts = evRaw({ rowIdx: i, custom: false, flags: ROWS[i][6] }) || [];
+    return opts.some(function (o) {
+      if (o.x) return false;
+      if (filterKey === 'tb') return o.p === 'ts' || o.p === 'tl';
+      if (filterKey === 'fm') return o.p === 'ev';
+      if (filterKey === 'mm') return o.p === 'mm';
+      if (filterKey === 'ht') return o.p === 'ht';
+      return true;
+    });
+  }
+  function simHaversine(lat1, lon1, lat2, lon2) {
+    var R = 6371, dLat = (lat2 - lat1) * Math.PI / 180, dLon = (lon2 - lon1) * Math.PI / 180;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) + Math.cos(lat1 * Math.PI / 180) * Math.cos(lat2 * Math.PI / 180) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function simFmtDist(km) { return km < 1 ? Math.round(km * 1000) + 'm' : (Math.round(km * 10) / 10) + 'km'; }
+
+  function renderSidoChips() {
+    var box = $('#sido-chips');
+    if (!box) return;
+    var hasEvSido = {};
+    for (var i = 0; i < ROWS.length; i++) {
+      if (rowHasEv(i)) hasEvSido[SGGS[ROWS[i][1]][0]] = true;
+    }
+    var h = '<button type="button" class="sim-chip' + (state.sido < 0 && !state.near ? ' is-on' : '') + '" data-sido="-1">전체</button>';
+    SIDOS.forEach(function (s, idx) {
+      if (!hasEvSido[idx]) return;
+      h += '<button type="button" class="sim-chip' + (state.sido === idx && !state.near ? ' is-on' : '') + '" data-sido="' + idx + '">' + esc(s) + '</button>';
+    });
+    box.innerHTML = h;
+  }
+
+  function renderSggChips() {
+    var sec = $('#sgg-pick-sec'), box = $('#sgg-chips');
+    if (!box || !sec) return;
+    if (state.near || state.sido < 0) {
+      sec.hidden = true;
+      box.innerHTML = '';
+      return;
+    }
+    sec.hidden = false;
+    var hasEvSgg = {};
+    for (var i = 0; i < ROWS.length; i++) {
+      if (SGGS[ROWS[i][1]][0] === state.sido && rowHasEv(i)) hasEvSgg[ROWS[i][1]] = true;
+    }
+    var sggIdxList = Object.keys(hasEvSgg).map(Number).sort(function (a, b) { return SGGS[a][1].localeCompare(SGGS[b][1], 'ko'); });
+    var h = '<button type="button" class="sim-chip' + (state.sgg < 0 ? ' is-on' : '') + '" data-sgg="-1">' + esc(SIDOS[state.sido]) + ' 전체</button>';
+    sggIdxList.forEach(function (idx) {
+      h += '<button type="button" class="sim-chip' + (state.sgg === idx ? ' is-on' : '') + '" data-sgg="' + idx + '">' + esc(SGGS[idx][1]) + '</button>';
+    });
+    box.innerHTML = h;
+  }
+
   function initFilters() {
     var selSido = $('#f-sido'), selSgg = $('#f-sgg');
     var h1 = '<option value="-1">전체 시·도</option>';
     SIDOS.forEach(function (s, i) { h1 += '<option value="' + i + '">' + esc(s) + '</option>'; });
     selSido.innerHTML = h1;
     fillSgg();
-    selSido.addEventListener('change', function () { state.sido = +this.value; state.sgg = -1; state.limit = 12; fillSgg(); renderResults(); });
-    selSgg.addEventListener('change', function () { state.sgg = +this.value; state.limit = 12; renderResults(); });
+    renderSidoChips();
+    renderSggChips();
+
+    var sidoBox = $('#sido-chips'), sggBox = $('#sgg-chips');
+    if (sidoBox) sidoBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sido]'); if (!b) return;
+      state.near = null; state.nearDists = null;
+      var nb = $('#sim-near-btn'); if (nb) { nb.classList.remove('is-on'); nb.setAttribute('aria-pressed', 'false'); nb.textContent = '📍 내 위치 주변 단지'; }
+      state.sido = +b.getAttribute('data-sido');
+      state.sgg = -1;
+      state.limit = 24;
+      selSido.value = String(state.sido);
+      fillSgg();
+      renderSidoChips();
+      renderSggChips();
+      renderResults();
+    });
+    if (sggBox) sggBox.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sgg]'); if (!b) return;
+      state.sgg = +b.getAttribute('data-sgg');
+      state.limit = 30;
+      selSgg.value = String(state.sgg);
+      renderSggChips();
+      renderResults();
+    });
+    var mediaTabs = $('#sim-media-tabs');
+    if (mediaTabs) mediaTabs.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-sim-media]'); if (!b) return;
+      $$('.sim-media-tab', mediaTabs).forEach(function (x) { x.classList.remove('is-on'); });
+      b.classList.add('is-on');
+      state.evMedia = b.getAttribute('data-sim-media') || 'all';
+      state.limit = 30;
+      renderResults();
+    });
+    var nearBtn = $('#sim-near-btn');
+    if (nearBtn) nearBtn.addEventListener('click', function () {
+      if (state.near) {
+        state.near = null; state.nearDists = null;
+        nearBtn.classList.remove('is-on'); nearBtn.setAttribute('aria-pressed', 'false'); nearBtn.textContent = '📍 내 위치 주변 단지';
+        renderSidoChips(); renderSggChips(); renderResults();
+        return;
+      }
+      if (!navigator.geolocation) { toast('이 브라우저에서는 위치 기능을 지원하지 않습니다'); return; }
+      nearBtn.textContent = '위치 확인 중…';
+      function loadCoordsAndFind(lat, lng) {
+        var pCoords = SIM_COORDS ? Promise.resolve(SIM_COORDS) : fetch('data/complexes.coords.json', { cache: 'force-cache' }).then(function (r) { return r.json(); }).then(function (d) { SIM_COORDS = d.coords || d; return SIM_COORDS; });
+        pCoords.then(function (coords) {
+          var dists = {};
+          for (var i = 0; i < ROWS.length; i++) {
+            if (coords[i] && rowHasEv(i)) dists[i] = simHaversine(lat, lng, coords[i][0], coords[i][1]);
+          }
+          state.near = { lat: lat, lng: lng };
+          state.nearDists = dists;
+          state.limit = 30;
+          nearBtn.textContent = '📍 내 위치 주변 (해제)';
+          nearBtn.classList.add('is-on'); nearBtn.setAttribute('aria-pressed', 'true');
+          renderSidoChips(); renderSggChips(); renderResults();
+        }).catch(function () {
+          nearBtn.textContent = '📍 내 위치 주변 단지';
+          toast('위치 좌표를 불러오지 못했습니다');
+        });
+      }
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        loadCoordsAndFind(pos.coords.latitude, pos.coords.longitude);
+      }, function () {
+        nearBtn.textContent = '📍 내 위치 주변 단지';
+        toast('위치 권한을 허용해 주시면 주변 단지를 바로 찾아드립니다');
+      }, { enableHighAccuracy: true, timeout: 8000 });
+    });
+
+    selSido.addEventListener('change', function () { state.sido = +this.value; state.sgg = -1; state.limit = 24; fillSgg(); renderSidoChips(); renderSggChips(); renderResults(); });
+    selSgg.addEventListener('change', function () { state.sgg = +this.value; state.limit = 30; renderSggChips(); renderResults(); });
     var inp = $('#f-q');
-    inp.addEventListener('input', function () { state.q = this.value; state.limit = 12; $('#f-clear').hidden = !this.value; renderResults(); });
-    $('#f-clear').addEventListener('click', function () { inp.value = ''; state.q = ''; this.hidden = true; state.limit = 12; renderResults(); inp.focus(); });
-    $('#result-more').addEventListener('click', function () { state.limit += 12; renderResults(); });
+    inp.addEventListener('input', function () { state.q = this.value; state.limit = 24; $('#f-clear').hidden = !this.value; renderResults(); });
+    $('#f-clear').addEventListener('click', function () { inp.value = ''; state.q = ''; this.hidden = true; state.limit = 24; renderResults(); inp.focus(); });
+    $('#result-more').addEventListener('click', function () { state.limit += 24; renderResults(); });
   }
   function fillSgg() {
     var sel = $('#f-sgg');
@@ -4428,20 +4748,34 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var out = [];
     for (var i = 0; i < ROWS.length; i++) {
       var r = ROWS[i];
-      if (state.sido >= 0 && SGGS[r[1]][0] !== state.sido) continue;
-      if (state.sgg >= 0 && r[1] !== state.sgg) continue;
+      if (!rowHasEv(i)) continue; // 매체 없는 단지 숨김
+      if (!rowMatchesEvMedia(i, state.evMedia)) continue;
+      if (state.near && state.nearDists) {
+        if (state.nearDists[i] == null) continue;
+      } else {
+        if (state.sido >= 0 && SGGS[r[1]][0] !== state.sido) continue;
+        if (state.sgg >= 0 && r[1] !== state.sgg) continue;
+      }
       if (q) {
         var hay = normQ(r[0] + ' ' + r[2] + ' ' + SIDOS[SGGS[r[1]][0]] + ' ' + SGGS[r[1]][1]);
         if (hay.indexOf(q) === -1) continue;
       }
       out.push(i);
     }
-    if (q) {
+    if (state.near && state.nearDists) {
+      out.sort(function (a, b) { return state.nearDists[a] - state.nearDists[b]; });
+    } else if (q) {
       out.sort(function (a, b) {
         var an = normQ(ROWS[a][0]), bn = normQ(ROWS[b][0]);
         var ap = an.indexOf(q) === 0 ? 0 : 1, bp = bn.indexOf(q) === 0 ? 0 : 1;
         if (ap !== bp) return ap - bp;
         return ROWS[b][3] - ROWS[a][3];
+      });
+    } else if (state.sgg >= 0) {
+      out.sort(function (a, b) {
+        var da = ROWS[a][2] || 'ㅎ', db = ROWS[b][2] || 'ㅎ';
+        var cmp = da.localeCompare(db, 'ko');
+        return cmp !== 0 ? cmp : (ROWS[b][3] - ROWS[a][3]);
       });
     } else {
       out.sort(function (a, b) { return ROWS[b][3] - ROWS[a][3]; });
@@ -4598,30 +4932,68 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     var inBasket = {};
     state.basket.forEach(function (b) { if (b.rowIdx != null) inBasket[b.rowIdx] = true; });
     if (!shown.length) {
-      list.innerHTML = '<li class="result-empty">검색 결과가 없습니다. 다른 지역·단지명으로 찾아보시거나 아래 <b>직접 입력 추가</b>를 이용해 주세요.</li>';
+      list.innerHTML = '<li class="result-empty">조건에 맞는 엘리베이터TV 단지가 없습니다. 다른 지역·매체 탭으로 찾아보세요.</li>';
     } else {
-      list.innerHTML = shown.map(function (idx) {
+      var groups = [];
+      var groupMap = {};
+      shown.forEach(function (idx) {
         var r = ROWS[idx];
-        var it = { rowIdx: idx, name: r[0], sggIdx: r[1], dong: r[2], hh: r[3], custom: false, flags: r[6] };
-        var on = !!inBasket[idx];
-        var nOk = mediaCount(it);
-        var evs = evSearchLine(it);
-        return '<li class="result-item' + (on ? ' is-in' : '') + '" data-row="' + idx + '" tabindex="0" role="button" aria-label="' + esc(r[0]) + ' 담기">' +
-          '<div class="ri-main"><div class="ri-name">' + esc(r[0]) + '</div>' +
-          '<div class="ri-meta">' + esc(SIDOS[SGGS[r[1]][0]] + ' ' + SGGS[r[1]][1]) + (r[2] ? ' · ' + esc(r[2]) : '') + ' · ' + fmt(r[3]) + '세대 · 승강기 ' + (r[4] > 0 ? r[4] : Math.ceil(r[3] / HOUSEHOLDS_PER_ELEV)) + '대' + (r[5] ? ' · ' + r[5] + '년' : '') + '</div>' +
-          (evs ? '<div class="ri-ev' + (evs.off ? ' ri-ev--off' : '') + '">' + esc(evs.text) + '</div>' : '') + '</div>' +
-          '<span class="ri-media">' + mediaDots(it) + '<span class="ri-count">' + nOk + '/' + MEDIA_ORDER.length + '</span></span>' +
-          '<button type="button" class="ri-add" data-add="' + idx + '">' + (on ? '담김' : '+ 담기') + '</button>' +
-          '</li>';
-      }).join('');
+        var dongKey = (state.near ? '내 주변 단지' : (r[2] || '기타'));
+        if (!groupMap[dongKey]) { groupMap[dongKey] = { dong: dongKey, items: [] }; groups.push(groupMap[dongKey]); }
+        groupMap[dongKey].items.push(idx);
+      });
+      var outHtml = [];
+      groups.forEach(function (g) {
+        var allIn = g.items.every(function (idx) { return !!inBasket[idx]; });
+        outHtml.push('<li class="dong-group-head">' +
+          '<span class="dong-group-title">📍 ' + esc(g.dong) + '<small>' + g.items.length + '개 단지</small></span>' +
+          '<button type="button" class="dong-all-btn' + (allIn ? ' is-all' : '') + '" data-dong-idxs="' + g.items.join(',') + '">' + (allIn ? '✓ 전체 담김' : '전체 담기') + '</button>' +
+          '</li>');
+        g.items.forEach(function (idx) {
+          var r = ROWS[idx];
+          var it = { rowIdx: idx, name: r[0], sggIdx: r[1], dong: r[2], hh: r[3], custom: false, flags: r[6] };
+          var on = !!inBasket[idx];
+          var opts = (evOpts(it) || []).filter(function (o) { return !o.x; });
+          var mon = 0, unitP = 0, perTxt = '월';
+          var badges = [];
+          opts.forEach(function (o) {
+            mon += (+o.c || 0);
+            var mt = EVP[o.p] || {};
+            if (mt.n && badges.indexOf(mt.n) === -1) badges.push(mt.n);
+            if (!unitP && o.u) unitP = evUnitIncl(o);
+            if (o.p === 'ev') perTxt = '4주';
+          });
+          var totalMonPrice = opts.reduce(function (acc, o) { return acc + evMonthlyIncl(o); }, 0);
+          var distBadge = (state.near && state.nearDists && state.nearDists[idx] != null)
+            ? '<span class="rc-badge rc-badge--dist">📍 ' + simFmtDist(state.nearDists[idx]) + '</span>' : '';
+          outHtml.push('<li class="result-item is-checkrow' + (on ? ' is-in' : '') + '" data-row="' + idx + '" tabindex="0" role="checkbox" aria-checked="' + (on ? 'true' : 'false') + '">' +
+            '<div class="rc-left">' +
+              '<span class="rc-chk" aria-hidden="true">' + (on ? '✓' : '') + '</span>' +
+              '<div class="rc-info">' +
+                '<div class="rc-name">' + esc(r[0]) + '</div>' +
+                '<div class="rc-sub">모니터 ' + fmt(mon || evMonitorsFor(it)) + '대 · ' + fmt(r[3]) + '세대</div>' +
+                '<div class="rc-badges">' + distBadge + badges.map(function (bn) { return '<span class="rc-badge">' + esc(bn) + '</span>'; }).join('') + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="rc-right">' +
+              '<div class="rc-dong">' + esc(r[2] || sgName(r[1])) + '</div>' +
+              (unitP ? '<div class="rc-unit">대당 ' + fmt(unitP) + '원</div>' : '') +
+              '<div class="rc-price">' + (totalMonPrice > 0 ? fmt(totalMonPrice) + '원<small>' + perTxt + ' · VAT 포함</small>' : '상담 확인') + '</div>' +
+            '</div>' +
+          '</li>');
+        });
+      });
+      list.innerHTML = outHtml.join('');
     }
-    $('#result-summary').innerHTML = state.q
-      ? '‘' + esc(state.q.trim()) + '’ 검색 결과 <b>' + fmt(total) + '</b>곳'
-      : (state.sido < 0 ? '전국 단지' : esc(SIDOS[state.sido]) + (state.sgg >= 0 ? ' ' + esc(sgName(state.sgg)) : ' 전체')) + ' <b>' + fmt(total) + '</b>곳';
+    $('#result-summary').innerHTML = state.near
+      ? '내 위치 주변 엘리베이터TV 단지 <b>' + fmt(total) + '</b>곳'
+      : (state.q
+        ? '‘' + esc(state.q.trim()) + '’ 검색 결과 <b>' + fmt(total) + '</b>곳'
+        : (state.sido < 0 ? '엘리베이터TV 전체' : esc(SIDOS[state.sido]) + (state.sgg >= 0 ? ' ' + esc(sgName(state.sgg)) : ' 전체')) + ' <b>' + fmt(total) + '</b>곳');
     var more = $('#result-more');
     more.hidden = total <= state.limit;
     more.textContent = '결과 더 보기 (' + fmt(Math.max(0, total - state.limit)) + '곳 더)';
-    $('#s1-meta').textContent = '전국 ' + fmt(META.complexCount) + '개 단지 기본정보';
+    $('#s1-meta').textContent = '엘리베이터TV 매칭 단지';
   }
 
   /* ── 렌더: 바구니 ── */
@@ -4664,7 +5036,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
     state.basket.forEach(function (b) { if (b.rowIdx === idx) ex = b; });
     if (ex) { ex.qty = (ex.qty || 1) + 1; toast('이미 담긴 단지입니다 · 수량을 ' + ex.qty + '로 늘렸습니다'); }
     else {
-      if (state.basket.length >= 12) { toast('단지는 최대 12곳까지 담을 수 있습니다'); return; }
+      if (state.basket.length >= 30) { toast('단지는 최대 30곳까지 담을 수 있습니다'); return; }
       state.basket.push(makeItem(idx));
     }
     onBasketChanged();
@@ -5411,17 +5783,39 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
 
   /* ── 이벤트 ── */
   function initEvents() {
-    // 검색 결과 담기
+    function basketToggleRow(idx) {
+      var found = -1;
+      for (var i = 0; i < state.basket.length; i++) { if (state.basket[i].rowIdx === idx) { found = i; break; } }
+      if (found >= 0) {
+        state.basket.splice(found, 1);
+        onBasketChanged();
+      } else {
+        basketAddRow(idx);
+      }
+    }
+    // 검색 결과 담기 / 동 전체 담기
     $('#result-list').addEventListener('click', function (e) {
-      var add = e.target.closest('[data-add]');
+      var dongBtn = e.target.closest('[data-dong-idxs]');
+      if (dongBtn) {
+        var idxs = dongBtn.getAttribute('data-dong-idxs').split(',').map(Number);
+        var added = 0;
+        idxs.forEach(function (idx) {
+          if (!state.basket.some(function (b) { return b.rowIdx === idx; }) && state.basket.length < 30) {
+            state.basket.push(makeItem(idx));
+            added++;
+          }
+        });
+        if (added > 0) { onBasketChanged(); toast(added + '개 단지를 담았습니다'); }
+        else if (state.basket.length >= 30) toast('단지는 최대 30곳까지 담을 수 있습니다');
+        return;
+      }
       var li = e.target.closest('.result-item');
-      if (add) { e.stopPropagation(); basketAddRow(+add.getAttribute('data-add')); return; }
-      if (li) basketAddRow(+li.getAttribute('data-row'));
+      if (li) basketToggleRow(+li.getAttribute('data-row'));
     });
     $('#result-list').addEventListener('keydown', function (e) {
       if (e.key !== 'Enter' && e.key !== ' ') return;
       var li = e.target.closest('.result-item');
-      if (li) { e.preventDefault(); basketAddRow(+li.getAttribute('data-row')); }
+      if (li) { e.preventDefault(); basketToggleRow(+li.getAttribute('data-row')); }
     });
 
     // 빠른 예시
@@ -5465,7 +5859,7 @@ window.__COMPLEX_FALLBACK__ = {"v":1,"meta":{"complexCount":4,"households":24044
       var elev = $('#cf-elev').value === '' ? 0 : Math.round(+$('#cf-elev').value);
       if (!name) { toast('단지명을 입력해 주세요'); $('#cf-name').focus(); return; }
       if (!(hh > 0)) { toast('세대수를 입력해 주세요'); $('#cf-hh').focus(); return; }
-      if (state.basket.length >= 12) { toast('단지는 최대 12곳까지 담을 수 있습니다'); return; }
+      if (state.basket.length >= 30) { toast('단지는 최대 30곳까지 담을 수 있습니다'); return; }
       state.basket.push({ id: 'c' + Date.now() + Math.floor(Math.random() * 999), rowIdx: null, custom: true, name: name, regionText: region || '직접 입력', sggIdx: null, dong: region || '', hh: hh, elev: Math.max(0, elev), year: 0, flags: 0, qty: 1 });
       cf.reset(); cf.hidden = true; ct.setAttribute('aria-expanded', 'false');
       onBasketChanged();
